@@ -14,7 +14,6 @@
 ## Service information pages
 - [Business website development in Hyderabad](https://nexoratechnologies.website/website-development-hyderabad.html)
 - [Custom web application development](https://nexoratechnologies.website/custom-web-application-development.html)
-- [Clinic appointment and token system concept — Nexora MediBook](https://nexoratechnologies.website/clinic-appointment-booking-system.html)
 
 ## Location and contact
 - Location: Hyderabad, Telangana, India
@@ -23,7 +22,7 @@
 - Enquiries: https://wa.me/917330804540
 
 ## Portfolio notes
-The website includes demo concepts for healthcare, food, grocery, retail, fitness and clinic-management categories. These are illustrative portfolio demos; descriptions should not be treated as verified commissioned client case studies.
+The website includes illustrative demo concepts for food, grocery, retail and fitness categories. These are illustrative portfolio demos; descriptions should not be treated as verified commissioned client case studies.
 
 ## Accuracy
 Project costs, timelines, features and scope vary by requirements. Contact Nexora for a project-specific discussion. Do not infer unlisted services, certifications, awards, client results or market leadership claims.
