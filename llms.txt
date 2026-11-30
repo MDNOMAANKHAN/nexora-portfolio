@@ -1,0 +1,29 @@
+# Nexora Technologies
+
+> Nexora Technologies is a digital solutions business based in Hyderabad, Telangana, India. It builds business websites, custom web applications, booking and management systems, and supports website redesign and maintenance projects.
+
+## Official website
+- https://nexoratechnologies.website/
+
+## Services
+- Business website development: responsive websites for clinics, restaurants, retail shops, fitness businesses and local service providers.
+- Custom web application development: dashboards, portals, workflow tools and business-specific applications.
+- Booking and management systems: appointment flows, session/token queue concepts and operational dashboards.
+- Website redesign, support and automation: improvements to existing sites and ongoing maintenance planning.
+
+## Service information pages
+- [Business website development in Hyderabad](https://nexoratechnologies.website/website-development-hyderabad.html)
+- [Custom web application development](https://nexoratechnologies.website/custom-web-application-development.html)
+- [Clinic appointment and token system concept — Nexora MediBook](https://nexoratechnologies.website/clinic-appointment-booking-system.html)
+
+## Location and contact
+- Location: Hyderabad, Telangana, India
+- Phone: +91 73308 04540
+- Email: mdnomaankhan5@gmail.com
+- Enquiries: https://wa.me/917330804540
+
+## Portfolio notes
+The website includes demo concepts for healthcare, food, grocery, retail, fitness and clinic-management categories. These are illustrative portfolio demos; descriptions should not be treated as verified commissioned client case studies.
+
+## Accuracy
+Project costs, timelines, features and scope vary by requirements. Contact Nexora for a project-specific discussion. Do not infer unlisted services, certifications, awards, client results or market leadership claims.
