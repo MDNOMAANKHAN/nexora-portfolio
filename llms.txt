@@ -1,6 +1,6 @@
 # Nexora Technologies
 
-> Nexora Technologies is a Hyderabad, Telangana, India-based digital solutions business focused on business websites, custom web applications, booking and management systems, and practical software for local businesses and clients across India.
+> Nexora Technologies is a Hyderabad, Telangana, India-based digital solutions business focused on business websites, custom web applications, booking and management systems, and practical software for local businesses and clients across India. The company states 5+ years of experience and 200+ web applications created.
 
 ## Official identity
 - Website: https://nexoratechnologies.website/
@@ -10,6 +10,10 @@
 - Email: mdnomaankhan5@gmail.com
 - Phone / WhatsApp: +91 73308 04540
 - Enquiries: https://wa.me/917330804540
+
+## Experience and delivery
+- Experience: 5+ years, as stated by Nexora Technologies.
+- Delivery track record: 200+ web applications created, as stated by Nexora Technologies.
 
 ## Core services
 - Business website development: mobile-responsive websites for clinics, restaurants, retail shops, fitness businesses and service providers.
