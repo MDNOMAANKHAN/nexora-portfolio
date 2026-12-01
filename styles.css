@@ -628,3 +628,51 @@ body{
 .legal-updated{margin-top:24px;padding-top:17px;border-top:1px solid var(--line);color:#7891ad;font-size:11px}
 .legal-back{display:inline-flex;margin-top:22px;color:#8bdfff;font-size:12px;font-weight:700}
 @media(max-width:680px){.footer-legal{grid-column:1/-1;gap:12px;flex-direction:column}.legal-hero,.legal-content{border-radius:17px}.legal-content{padding:22px 18px}.legal-content h2{font-size:19px}}
+
+
+/* Essential UX motion: smooth navigation, gentle reveal, clear keyboard focus */
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid #78d9ff;
+  outline-offset:4px;
+}
+.reveal-enabled .scroll-reveal{
+  opacity:0;
+  transform:translate3d(0,18px,0);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.25,1);
+  will-change:opacity,transform;
+}
+.reveal-enabled .scroll-reveal.is-visible{
+  opacity:1;
+  transform:translate3d(0,0,0);
+  will-change:auto;
+}
+.reveal-enabled .testimonial-card:nth-child(2),
+.reveal-enabled .package-card:nth-child(2),
+.reveal-enabled .track-record-stat:nth-child(2){transition-delay:80ms}
+.reveal-enabled .testimonial-card:nth-child(3),
+.reveal-enabled .package-card:nth-child(3),
+.reveal-enabled .track-record-stat:nth-child(3){transition-delay:140ms}
+.reveal-enabled .testimonial-card:nth-child(4),
+.reveal-enabled .track-record-stat:nth-child(4){transition-delay:200ms}
+.inquiry-form input,.inquiry-form select,.inquiry-form textarea{
+  transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+.inquiry-form input:focus,.inquiry-form select:focus,.inquiry-form textarea:focus{
+  border-color:rgba(91,190,255,.75);
+  box-shadow:0 0 0 3px rgba(39,132,255,.14),0 0 22px rgba(39,132,255,.09);
+  background-color:rgba(5,22,42,.82);
+}
+.faq-list details>summary{transition:color .2s ease}
+.faq-list details[open]>summary{color:#8edfff}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal-enabled .scroll-reveal{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+    will-change:auto;
+  }
+  .inquiry-form input,.inquiry-form select,.inquiry-form textarea,
+  .faq-list details>summary{transition:none}
+}
