@@ -77,3 +77,28 @@ if (inquiryForm) {
     window.setTimeout(() => target.classList.remove('nexora-tapped'), 1100);
   }, {passive:true});
 })();
+
+
+/* Subtle, performance-friendly scroll reveals; content stays visible without JS. */
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+  const targets = document.querySelectorAll(
+    '.section-heading, .trust-heading, .project-card, .service-row, .process-grid > div, .value-strip > div, .product-tile, .solution-card, .case-card, .package-card, .testimonial-card, .faq-list details, .contact-panel, .inquiry-panel, .track-record-stat'
+  );
+  if (!targets.length) return;
+
+  targets.forEach((element) => element.classList.add('scroll-reveal'));
+  document.documentElement.classList.add('reveal-enabled');
+
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      currentObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+  targets.forEach((element) => observer.observe(element));
+})();
