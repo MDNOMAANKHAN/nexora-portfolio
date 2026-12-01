@@ -106,11 +106,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What kind of businesses do you work with?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We focus on local businesses such as clinics, restaurants, retail shops, fitness centres and service providers. Tell us about your business and we can discuss a suitable solution."
-            }
+            "name": "How is the project price decided?",
+            "acceptedAnswer": { "@type": "Answer", "text": "We prepare a written quotation after understanding the pages, features, integrations and delivery requirements. The quotation identifies the agreed scope, price, payment milestones and applicable third-party costs before work begins." }
+          },
+          {
+            "@type": "Question",
+            "name": "Who owns the website and source code?",
+            "acceptedAnswer": { "@type": "Answer", "text": "After all agreed project payments are received, ownership or licence rights for commissioned deliverables are transferred as stated in the written agreement. Third-party components remain subject to their own licences." }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I request a privacy or data-related action?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Contact Nexora at mdnomaankhan5@gmail.com. See the Privacy Policy for enquiry data handling and privacy or grievance contact details." }
           },
           {
             "@type": "Question",
@@ -327,12 +334,15 @@
     <section class="faq section-wrap" id="faq">
       <div class="section-heading"><div><div class="section-kicker">10 / COMMON QUESTIONS</div><h2>Before we<br><span class="muted">start building.</span></h2></div><p>A few helpful details about how a website project can work with Nexora.</p></div>
       <div class="faq-list">
-        <details><summary>Can I work with a nearby website developer?<span>＋</span></summary><p>Yes. Nexora Technologies is based in Hyderabad, Telangana, and works with businesses in nearby areas as well as clients across India. If you are searching for a website developer near you or need website or application development, contact us to discuss your location and requirements.</p></details>
-        <details><summary>What kind of businesses do you work with?<span>＋</span></summary><p>We focus on local businesses such as clinics, restaurants, retail shops, fitness centres and service providers. Tell us about your business and we can discuss a suitable solution.</p></details>
-        <details><summary>Can you build a custom web application?<span>＋</span></summary><p>Yes. Depending on the requirements, this can include booking flows, dashboards, portals and business management tools. Features and scope are agreed before development begins.</p></details>
-        <details><summary>How long does a website take?<span>＋</span></summary><p>Timelines depend on the number of pages, features, content and feedback. We discuss a realistic delivery schedule after understanding the project.</p></details>
-        <details><summary>Do you provide domain, hosting and maintenance?<span>＋</span></summary><p>We can discuss domain and hosting setup, deployment and ongoing maintenance as part of your project quotation. The exact inclusions are agreed in advance.</p></details>
-        <details><summary>How much does a project cost?<span>＋</span></summary><p>Pricing depends on the design, functionality and scope. Share your requirements and we can prepare a project-specific quotation.</p></details>
+        <details><summary>Can I work with a nearby website developer?<span>＋</span></summary><p>Yes. Nexora Technologies is based in Hyderabad, Telangana, and works with businesses in nearby areas as well as clients across India. Contact us with your location and requirements.</p></details>
+        <details><summary>How is the project price decided?<span>＋</span></summary><p>We prepare a written quotation after understanding the pages, features, integrations and delivery requirements. The quotation identifies the agreed scope, price, payment milestones and any applicable taxes or third-party costs before work begins.</p></details>
+        <details><summary>How do payments work?<span>＋</span></summary><p>Payment milestones are agreed in writing in the proposal or work order, commonly an advance followed by milestone or delivery payments. We share the payment details and applicable invoice or receipt information before payment. Do not send payment to an unverified account.</p></details>
+        <details><summary>How many revisions are included?<span>＋</span></summary><p>The number and type of revision rounds are stated in your quotation. A revision within the agreed scope is handled in that plan; new pages, features or major scope changes may require a revised estimate and timeline, which we will confirm before proceeding.</p></details>
+        <details><summary>Who owns the website and source code?</summary><p>After all agreed project payments are received, ownership or licence rights for the specifically commissioned deliverables are transferred as stated in the written agreement. Third-party software, fonts, stock assets, open-source components and platform services remain subject to their own licences.</p></details>
+        <details><summary>How long will the project take?</summary><p>The delivery schedule is agreed after requirements are understood. Timelines depend on scope, timely access to content and feedback, third-party approvals and integrations. Any material change to the schedule will be discussed with you.</p></details>
+        <details><summary>Do you provide hosting and ongoing maintenance?</summary><p>Hosting, domain renewals, paid tools, security updates, backups and ongoing maintenance are included only if listed in your proposal or a separate support agreement. We explain recurring third-party charges before you approve them.</p></details>
+        <details><summary>What happens if a project is cancelled?</summary><p>Cancellation, work completed, committed third-party costs and any eligible balance or refund are handled under the written project agreement and applicable Indian law. Nexora does not intend to exclude consumer rights or retain amounts where a refund is legally due.</p></details>
+        <details><summary>How can I request a privacy or data-related action?</summary><p>Write to mdnomaankhan5@gmail.com with the details of your request. We may ask for reasonable information to verify the enquiry. See our Privacy Policy for how enquiry details are handled and how to contact our privacy/grievance contact.</p></details>
       </div>
     </section>
 
@@ -341,12 +351,15 @@
       <div class="inquiry-panel">
         <div class="inquiry-copy"><span class="section-kicker">PROJECT ENQUIRY</span><h3>Tell us what<br><span class="gradient-text">you have in mind.</span></h3><p>Share a few project details. Your message will open in WhatsApp so you can review it and send it to Nexora.</p><div class="inquiry-note"><span>✦</span> No account or sign-up required</div></div>
         <form class="inquiry-form" id="project-inquiry">
-          <div class="form-field"><label for="inquiry-name">Your name</label><input id="inquiry-name" name="name" autocomplete="name" placeholder="How should we address you?" required></div>
-          <div class="form-field"><label for="inquiry-business">Business name <span>(optional)</span></label><input id="inquiry-business" name="business" placeholder="Your business or brand"></div>
+          <div class="form-field"><label for="inquiry-name">Your name</label><input id="inquiry-name" name="name" autocomplete="name" maxlength="100" placeholder="How should we address you?" required></div>
+          <div class="form-field"><label for="inquiry-business">Business name <span>(optional)</span></label><input id="inquiry-business" name="business" maxlength="120" placeholder="Your business or brand"></div>
+          <div class="form-field"><label for="inquiry-email">Email address <span>(optional)</span></label><input id="inquiry-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com"></div>
+          <div class="form-field"><label for="inquiry-budget">Estimated budget <span>(optional)</span></label><select id="inquiry-budget" name="budget"><option value="">Prefer to discuss</option><option>Under ₹15,000</option><option>₹15,000–₹30,000</option><option>₹30,000–₹60,000</option><option>₹60,000–₹1,00,000</option><option>Above ₹1,00,000</option></select></div>
           <div class="form-field form-field-wide"><label for="inquiry-type">What do you need?</label><select id="inquiry-type" name="project" required><option value="">Choose a project type</option><option>Business website</option><option>Custom web application</option><option>Booking or management system</option><option>Website redesign</option><option>Not sure yet — let's discuss</option></select></div>
-          <div class="form-field form-field-wide"><label for="inquiry-details">A little about your project</label><textarea id="inquiry-details" name="details" rows="4" placeholder="What would you like your website or application to do?"></textarea></div>
+          <div class="form-field form-field-wide"><label for="inquiry-details">A little about your project <span>(optional)</span></label><textarea id="inquiry-details" name="details" rows="4" maxlength="1500" placeholder="What would you like your website or application to do? Please do not include passwords, financial account details or sensitive personal information."></textarea></div>
+          <label class="privacy-consent form-field-wide"><input type="checkbox" name="privacyConsent" value="yes" required><span>I agree that Nexora Technologies may use the details I provide to respond to this project enquiry. I have read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label>
           <button class="button button-primary inquiry-submit" type="submit">Continue to WhatsApp <span>↗</span></button>
-          <small class="form-note">Your details are not submitted to or stored by this website. WhatsApp opens with a draft message for you to review.</small>
+          <small class="form-note">This form prepares a WhatsApp draft on your device. Nothing is sent until you review and press Send in WhatsApp. The website does not store form submissions.</small>
         </form>
       </div>
       <div class="contact-details"><div><small>FOUNDER & IT CONSULTANT</small><strong>MD Nomaan Khan</strong></div><a href="tel:+917330804540">+91 73308 04540</a><a href="mailto:mdnomaankhan5@gmail.com">mdnomaankhan5@gmail.com</a><a href="https://nexoratechnologies.website/" target="_blank" rel="noopener noreferrer">
@@ -354,7 +367,7 @@
 </a><span>Hyderabad, Telangana, India</span></div>
     </section>
   </main>
-  <footer class="footer section-wrap"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 39V9l32 30V9" /><path d="M8 9l12 11M28 28l12 11" /></svg></span><span class="brand-copy"><strong>NEXORA</strong><small>TECHNOLOGIES</small></span></a><span>Websites · Web Apps · Business Growth</span><a href="#home">Back to top ↑</a><small>© <span id="year"></span> Nexora Technologies. All rights reserved.</small></footer>
+  <footer class="footer section-wrap"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 39V9l32 30V9" /><path d="M8 9l12 11M28 28l12 11" /></svg></span><span class="brand-copy"><strong>NEXORA</strong><small>TECHNOLOGIES</small></span></a><span>Websites · Web Apps · Business Growth</span><nav class="footer-legal" aria-label="Legal information"><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms-and-conditions.html">Terms & Conditions</a></nav><a href="#home">Back to top ↑</a><small>© <span id="year"></span> Nexora Technologies. All rights reserved.</small></footer>
   <script src="script.js"></script>
 </body>
 </html>
