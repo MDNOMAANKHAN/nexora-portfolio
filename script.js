@@ -26,15 +26,21 @@ if (inquiryForm) {
     const formData = new FormData(inquiryForm);
     const name = String(formData.get('name') || '').trim();
     const business = String(formData.get('business') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const budget = String(formData.get('budget') || '').trim();
     const project = String(formData.get('project') || '').trim();
     const details = String(formData.get('details') || '').trim();
+    const consent = formData.get('privacyConsent') === 'yes';
     const lines = [
       'Hi Nexora Technologies, I would like to discuss a project.',
       '',
       'Name: ' + name,
       business ? 'Business: ' + business : '',
+      email ? 'Email: ' + email : '',
+      budget ? 'Estimated budget: ' + budget : '',
       'Project type: ' + project,
-      details ? 'Project details: ' + details : ''
+      details ? 'Project details: ' + details : '',
+      consent ? 'Privacy notice: I have agreed that Nexora may use these details to respond to this enquiry.' : ''
     ].filter(Boolean);
     const url = 'https://wa.me/917330804540?text=' + encodeURIComponent(lines.join('\n'));
     window.open(url, '_blank', 'noopener,noreferrer');
