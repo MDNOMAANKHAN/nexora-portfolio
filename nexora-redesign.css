@@ -161,7 +161,3 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
     to{transform:translate(-50%,-50%) rotate(540deg) translateX(143px) rotate(-540deg)}
   }
 }
-@media(prefers-reduced-motion:reduce){
-  .hero-art .card-web,
-  .hero-art .card-growth{animation:none;transform:none;position:relative;top:auto;left:auto}
-}
