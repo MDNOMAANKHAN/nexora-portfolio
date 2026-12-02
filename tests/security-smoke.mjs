@@ -79,15 +79,26 @@ try {
       continue;
     }
     const browserAudit = await page.evaluate(async (checkFonts) => {
-      if (checkFonts) await document.fonts.ready;
+      let loadedFonts = null;
+      if (checkFonts) {
+        const [dmSansFaces, spaceGroteskFaces] = await Promise.all([
+          document.fonts.load('400 16px "DM Sans"'),
+          document.fonts.load('700 32px "Space Grotesk"'),
+        ]);
+        await document.fonts.ready;
+        loadedFonts = {
+          dmSans: dmSansFaces.length > 0 && dmSansFaces.every((face) => face.status === 'loaded'),
+          spaceGrotesk: spaceGroteskFaces.length > 0 && spaceGroteskFaces.every((face) => face.status === 'loaded'),
+        };
+      }
       const mixedContent = [...document.querySelectorAll('[src], [href]')]
         .map((element) => element.getAttribute('src') || element.getAttribute('href'))
         .filter((value) => value && value.startsWith('http://'));
       const unsafeBlankLinks = [...document.querySelectorAll('a[target="_blank"]')]
         .filter((anchor) => !/\bnoopener\b/.test(anchor.rel));
       return {
-        dmSans: checkFonts ? document.fonts.check('400 16px "DM Sans"') : null,
-        spaceGrotesk: checkFonts ? document.fonts.check('700 32px "Space Grotesk"') : null,
+        dmSans: checkFonts ? loadedFonts.dmSans : null,
+        spaceGrotesk: checkFonts ? loadedFonts.spaceGrotesk : null,
         bodyFont: checkFonts ? getComputedStyle(document.body).fontFamily : null,
         displayFont: checkFonts ? getComputedStyle(document.querySelector('h1, .brand-copy strong') || document.body).fontFamily : null,
         cspViolations: window.__cspViolations || [],
