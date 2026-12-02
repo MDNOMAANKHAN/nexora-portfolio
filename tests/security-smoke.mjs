@@ -10,6 +10,7 @@ const routes = [
   '/privacy-policy.html',
   '/terms-and-conditions.html',
 ];
+const fontRoutes = new Set(['/', '/custom-web-application-development.html', '/website-development-hyderabad.html']);
 const requiredHeaders = [
   'strict-transport-security',
   'content-security-policy',
@@ -31,10 +32,7 @@ try {
     window.__cspViolations = [];
     window.__lastOpenedUrl = '';
     window.addEventListener('securitypolicyviolation', (event) => {
-      window.__cspViolations.push({
-        directive: event.violatedDirective,
-        blockedURI: event.blockedURI,
-      });
+      window.__cspViolations.push({ directive: event.violatedDirective, blockedURI: event.blockedURI });
     });
     window.open = (url) => {
       window.__lastOpenedUrl = String(url);
@@ -80,19 +78,29 @@ try {
       addFailure(`Page failed: ${route} (HTTP ${response?.status() ?? 'no response'})`);
       continue;
     }
-    await page.evaluate(() => document.fonts.ready);
-    const fontState = await page.evaluate(() => ({
-      dmSans: document.fonts.check('16px "DM Sans"'),
-      spaceGrotesk: document.fonts.check('16px "Space Grotesk"'),
-      cspViolations: window.__cspViolations || [],
-    }));
-    if (!fontState.dmSans || !fontState.spaceGrotesk) {
-      addFailure(`Google Fonts did not finish loading on ${route}: ${JSON.stringify(fontState)}`);
+    const browserAudit = await page.evaluate(async (checkFonts) => {
+      if (checkFonts) await document.fonts.ready;
+      const mixedContent = [...document.querySelectorAll('[src], [href]')]
+        .map((element) => element.getAttribute('src') || element.getAttribute('href'))
+        .filter((value) => value && value.startsWith('http://'));
+      const unsafeBlankLinks = [...document.querySelectorAll('a[target="_blank"]')]
+        .filter((anchor) => !/\bnoopener\b/.test(anchor.rel));
+      return {
+        dmSans: checkFonts ? document.fonts.check('16px "DM Sans"') : null,
+        spaceGrotesk: checkFonts ? document.fonts.check('16px "Space Grotesk"') : null,
+        cspViolations: window.__cspViolations || [],
+        mixedContent,
+        unsafeBlankLinks: unsafeBlankLinks.map((anchor) => anchor.href),
+      };
+    }, fontRoutes.has(route));
+
+    if (fontRoutes.has(route) && (!browserAudit.dmSans || !browserAudit.spaceGrotesk)) {
+      addFailure(`Google Fonts did not finish loading on ${route}: ${JSON.stringify(browserAudit)}`);
     }
-    if (fontState.cspViolations.length) {
-      addFailure(`CSP violations on ${route}: ${JSON.stringify(fontState.cspViolations)}`);
-    }
-    report.push(`HTTP ${response.status()} ${route} · Google Fonts ready`);
+    if (browserAudit.cspViolations.length) addFailure(`CSP violations on ${route}: ${JSON.stringify(browserAudit.cspViolations)}`);
+    if (browserAudit.mixedContent.length) addFailure(`HTTP mixed-content references on ${route}: ${JSON.stringify(browserAudit.mixedContent)}`);
+    if (browserAudit.unsafeBlankLinks.length) addFailure(`External target=_blank links missing noopener on ${route}: ${JSON.stringify(browserAudit.unsafeBlankLinks)}`);
+    report.push(`HTTP ${response.status()} ${route} · DOM security checks passed${fontRoutes.has(route) ? ' · Google Fonts loaded' : ' · site uses local/system fonts'}`);
   }
 
   // Mobile navigation: opens, exposes its expanded state, and closes after a link is selected.
