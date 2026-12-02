@@ -1,0 +1,137 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+
+const baseUrl = (process.env.BASE_URL || 'https://nexoratechnologies.website').replace(/\/$/, '');
+const requireSecurityHeaders = process.env.REQUIRE_SECURITY_HEADERS === 'true';
+const routes = [
+  '/',
+  '/custom-web-application-development.html',
+  '/website-development-hyderabad.html',
+  '/privacy-policy.html',
+  '/terms-and-conditions.html',
+];
+const requiredHeaders = [
+  'strict-transport-security',
+  'content-security-policy',
+  'x-content-type-options',
+  'x-frame-options',
+  'referrer-policy',
+  'permissions-policy',
+];
+
+const browser = await chromium.launch({ headless: true });
+const failures = [];
+const report = [];
+const addFailure = (message) => failures.push(message);
+
+try {
+  const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    window.__cspViolations = [];
+    window.__lastOpenedUrl = '';
+    window.addEventListener('securitypolicyviolation', (event) => {
+      window.__cspViolations.push({
+        directive: event.violatedDirective,
+        blockedURI: event.blockedURI,
+      });
+    });
+    window.open = (url) => {
+      window.__lastOpenedUrl = String(url);
+      return null;
+    };
+  });
+  page.on('pageerror', (error) => addFailure(`Uncaught browser error: ${error.message}`));
+
+  let homeHeaders;
+  for (let attempt = 0; attempt < (requireSecurityHeaders ? 24 : 1); attempt += 1) {
+    const response = await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+    assert(response, 'Homepage did not return an HTTP response');
+    homeHeaders = response.headers();
+    if (!requireSecurityHeaders || requiredHeaders.every((name) => name in homeHeaders)) break;
+    await new Promise((resolve) => setTimeout(resolve, 15000));
+  }
+
+  if (requireSecurityHeaders) {
+    for (const name of requiredHeaders) {
+      if (!(name in homeHeaders)) addFailure(`Missing deployed security header: ${name}`);
+    }
+    const csp = homeHeaders['content-security-policy'] || '';
+    for (const directive of ["default-src 'self'", "script-src 'self'", "object-src 'none'", "frame-ancestors 'none'"]) {
+      if (!csp.includes(directive)) addFailure(`CSP missing directive: ${directive}`);
+    }
+    if (!/max-age=\d+/.test(homeHeaders['strict-transport-security'] || '')) {
+      addFailure('HSTS header is missing a max-age');
+    }
+    report.push('Production security response headers checked');
+  } else {
+    const fs = await import('node:fs/promises');
+    const vercelConfig = JSON.parse(await fs.readFile('vercel.json', 'utf8'));
+    const configured = new Map((vercelConfig.headers?.[0]?.headers || []).map((h) => [h.key.toLowerCase(), h.value]));
+    for (const name of requiredHeaders) {
+      if (!configured.has(name)) addFailure(`vercel.json does not configure ${name}`);
+    }
+    report.push('PR source security-header configuration checked (deployment pending)');
+  }
+
+  for (const route of routes) {
+    const response = await page.goto(baseUrl + route, { waitUntil: 'networkidle', timeout: 45000 });
+    if (!response || !response.ok()) {
+      addFailure(`Page failed: ${route} (HTTP ${response?.status() ?? 'no response'})`);
+      continue;
+    }
+    await page.evaluate(() => document.fonts.ready);
+    const fontState = await page.evaluate(() => ({
+      dmSans: document.fonts.check('16px "DM Sans"'),
+      spaceGrotesk: document.fonts.check('16px "Space Grotesk"'),
+      cspViolations: window.__cspViolations || [],
+    }));
+    if (!fontState.dmSans || !fontState.spaceGrotesk) {
+      addFailure(`Google Fonts did not finish loading on ${route}: ${JSON.stringify(fontState)}`);
+    }
+    if (fontState.cspViolations.length) {
+      addFailure(`CSP violations on ${route}: ${JSON.stringify(fontState.cspViolations)}`);
+    }
+    report.push(`HTTP ${response.status()} ${route} · Google Fonts ready`);
+  }
+
+  // Mobile navigation: opens, exposes its expanded state, and closes after a link is selected.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(baseUrl + '/', { waitUntil: 'networkidle' });
+  const menu = page.locator('.menu-toggle');
+  await menu.click();
+  assert.equal(await menu.getAttribute('aria-expanded'), 'true', 'Mobile menu did not open');
+  assert(await page.locator('.nav.open').count(), 'Mobile navigation panel did not open');
+  await page.locator('.nav a[href="#services"]').click();
+  assert.equal(await menu.getAttribute('aria-expanded'), 'false', 'Mobile menu did not close after navigation');
+  report.push('Mobile navigation opens and closes correctly');
+
+  // Submit a harmless test enquiry. window.open is intercepted; no WhatsApp message is sent.
+  await page.locator('#inquiry-name').fill('Browser Test');
+  await page.locator('#inquiry-business').fill('Nexora QA');
+  await page.locator('#inquiry-phone').fill('+91 98765 43210');
+  await page.locator('#inquiry-type').selectOption({ label: 'Business website' });
+  await page.locator('input[name="privacyConsent"]').check();
+  await page.locator('#project-inquiry button[type="submit"]').click();
+  const whatsappUrl = await page.evaluate(() => window.__lastOpenedUrl);
+  assert(whatsappUrl.startsWith('https://wa.me/917330804540?text='), 'Enquiry did not prepare the expected WhatsApp draft');
+  const message = decodeURIComponent(whatsappUrl.split('?text=')[1] || '');
+  for (const expected of ['Browser Test', 'Nexora QA', '+91 98765 43210', 'Business website']) {
+    assert(message.includes(expected), `WhatsApp draft missing field: ${expected}`);
+  }
+  report.push('WhatsApp enquiry draft contains required fields (send action intercepted; nothing sent)');
+
+  const cspViolations = await page.evaluate(() => window.__cspViolations || []);
+  if (cspViolations.length) addFailure(`CSP violations on homepage interaction: ${JSON.stringify(cspViolations)}`);
+
+  console.log('NEXORA BROWSER SECURITY REPORT');
+  for (const item of report) console.log(`PASS  ${item}`);
+  if (failures.length) {
+    for (const failure of failures) console.error(`FAIL  ${failure}`);
+    process.exitCode = 1;
+  } else {
+    console.log('PASS  No captured uncaught JavaScript errors or CSP violations');
+  }
+} finally {
+  await browser.close();
+}
