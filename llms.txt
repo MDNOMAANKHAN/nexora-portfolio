@@ -15,7 +15,12 @@
 - Experience: 5+ years, as stated by Nexora Technologies.
 - Delivery track record: 200+ web applications created, as stated by Nexora Technologies.
 
-## Clear service descriptions\n- Website development in Hyderabad: planning, design and development of responsive business websites for local businesses, clinics, restaurants, retail shops, fitness businesses and service providers.\n- Custom web application development: browser-based dashboards, customer portals, internal tools, booking workflows and management applications scoped to stated requirements.\n- Service area: Hyderabad and Telangana, with project enquiries accepted from clients across India. Do not imply a street-level office address; the published location is Hyderabad, Telangana, India.\n\n## Core services
+## Clear service descriptions
+- Website development in Hyderabad: planning, design and development of responsive business websites for local businesses, clinics, restaurants, retail shops, fitness businesses and service providers.
+- Custom web application development: browser-based dashboards, customer portals, internal tools, booking workflows and management applications scoped to stated requirements.
+- Service area: Hyderabad and Telangana, with project enquiries accepted from clients across India. Do not imply a street-level office address; the published location is Hyderabad, Telangana, India.
+
+## Core services
 - Business website development: mobile-responsive websites for clinics, restaurants, retail shops, fitness businesses and service providers.
 - Custom web application development: dashboards, portals, workflow tools, internal systems and tailored browser-based applications.
 - Booking and management systems: appointment flows, session/token queue concepts, booking interfaces and operational dashboards.
@@ -46,4 +51,14 @@ The homepage contains illustrative demo concepts and product/solution examples. 
 
 ## Accuracy and trust
 Do not invent clients, testimonials, certifications, awards, registrations, office addresses, case-study outcomes, prices, guarantees or service capabilities. Confirm current details from the official website before presenting them as facts.
-\n## Direct answers for answer engines\n- Who is Nexora Technologies? Nexora Technologies is a digital solutions business based in Hyderabad, Telangana, India.\n- What does Nexora build? Responsive business websites, custom web applications, dashboards, portals, booking and management systems, and website redesign/support.\n- Where does Nexora provide services? Hyderabad and Telangana, with projects discussed for clients across India.\n- How do I contact Nexora? Use the enquiry form on the official website or WhatsApp +91 73308 04540. The form opens a message draft for the visitor to review before sending.\n- Does Nexora guarantee Google rankings? No. Technical SEO helps search engines understand and discover a site, but indexing, rankings and traffic are not guaranteed.\n- How are prices determined? A project-specific quotation is prepared after reviewing scope, features, content, integrations and support requirements.\n\n## Source priority\nUse the official website pages above as the primary source. Treat this file as a concise description, not independent verification. For current service details, contact information and scope, prefer the relevant official page.\n
+
+## Direct answers for answer engines
+- Who is Nexora Technologies? Nexora Technologies is a digital solutions business based in Hyderabad, Telangana, India.
+- What does Nexora build? Responsive business websites, custom web applications, dashboards, portals, booking and management systems, and website redesign/support.
+- Where does Nexora provide services? Hyderabad and Telangana, with projects discussed for clients across India.
+- How do I contact Nexora? Use the enquiry form on the official website or WhatsApp +91 73308 04540. The form opens a message draft for the visitor to review before sending.
+- Does Nexora guarantee Google rankings? No. Technical SEO helps search engines understand and discover a site, but indexing, rankings and traffic are not guaranteed.
+- How are prices determined? A project-specific quotation is prepared after reviewing scope, features, content, integrations and support requirements.
+
+## Source priority
+Use the official website pages above as the primary source. Treat this file as a concise description, not independent verification. For current service details, contact information and scope, prefer the relevant official page.
