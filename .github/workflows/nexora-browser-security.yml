@@ -12,6 +12,8 @@ on:
       - 'script.js'
       - 'styles.css'
       - 'service-pages.css'
+      - 'nexora-redesign.css'
+      - 'nexora-motion.js'
       - 'vercel.json'
       - '.github/workflows/nexora-browser-security.yml'
       - 'tests/**'
@@ -41,6 +43,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Validate redesign source and preserved requirements
+        run: node tests/redesign-source-smoke.mjs
       - name: Install Chromium test runner
         run: |
           npm init -y
