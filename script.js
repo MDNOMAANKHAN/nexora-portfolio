@@ -105,3 +105,105 @@ if (inquiryForm) {
 
   targets.forEach((element) => observer.observe(element));
 })();
+
+
+/* Nexora Smart Project Advisor — transparent, local guided matching (no external AI/API call). */
+(() => {
+  const form = document.querySelector('.recommendation-panel');
+  if (!form) return;
+  const business = document.getElementById('advisor-business');
+  const goal = document.getElementById('advisor-goal');
+  const complexity = document.getElementById('advisor-complexity');
+  const submit = document.getElementById('advisor-submit');
+  const result = document.getElementById('advisor-result');
+  const reset = document.getElementById('advisor-reset');
+  const contact = document.getElementById('advisor-contact');
+  const title = document.getElementById('advisor-result-title');
+  const summary = document.getElementById('advisor-result-summary');
+  const reasons = document.getElementById('advisor-result-reasons');
+  const includes = document.getElementById('advisor-result-includes');
+  const enquiryType = document.getElementById('inquiry-type');
+  const enquiryDetails = document.getElementById('inquiry-details');
+
+  const recommendations = {
+    website: {
+      title: 'Business Website',
+      summary: 'A polished, mobile-first website is the strongest starting point for making your business easier to discover and contact.',
+      reasons: ['Your priority is a clear online presence and a straightforward customer journey.', 'A focused website can explain your services, answer common questions and make contacting you simple.'],
+      includes: ['Up to 5 agreed pages with responsive layouts', 'Clear contact, call or WhatsApp enquiry actions', 'Page titles, metadata and essential technical SEO setup']
+    },
+    growth: {
+      title: 'Business Plus Website',
+      summary: 'A broader website with stronger content structure and enquiry paths can support customer discovery as your business grows.',
+      reasons: ['Your goal needs more than a basic online brochure.', 'Dedicated service, product or location content can help visitors find the information relevant to them.'],
+      includes: ['Up to 8 agreed pages and expanded content sections', 'Service or location pages and a useful FAQ section', 'Enhanced enquiry calls to action and launch handover']
+    },
+    application: {
+      title: 'Custom Web Application',
+      summary: 'A purpose-built application is a better fit when customers or staff need to complete tasks, manage information or follow a defined workflow.',
+      reasons: ['Your answers point to interactive tasks or repeatable business processes.', 'A custom application can be scoped around the way your team actually works instead of forcing a generic template.'],
+      includes: ['Requirements and workflow discovery', 'Custom screens, forms and role-based access where needed', 'Database, integrations, security, testing and deployment planning']
+    },
+    booking: {
+      title: 'Booking & Management System',
+      summary: 'A booking-focused system can help customers request a slot while giving your team a clearer way to manage appointments or daily operations.',
+      reasons: ['Online bookings or appointment handling are central to your goal.', 'A workflow-led solution can reduce manual coordination and keep booking information organised.'],
+      includes: ['Customer booking or enquiry flow', 'Staff-facing schedule or management view', 'Notifications and integrations defined during scoping']
+    },
+    redesign: {
+      title: 'Website Redesign',
+      summary: 'A considered redesign can improve clarity, mobile usability and the path from first visit to customer enquiry.',
+      reasons: ['You already have a website but want it to work harder for your business.', 'The first step is reviewing the current content, structure and conversion journey before deciding what to rebuild.'],
+      includes: ['Review of existing pages and user journeys', 'Updated responsive interface and clearer calls to action', 'SEO-aware migration and launch checks where applicable']
+    }
+  };
+
+  function recommend() {
+    if (!business.value || !goal.value || !complexity.value) {
+      [business, goal, complexity].forEach(field => {
+        field.setAttribute('aria-invalid', field.value ? 'false' : 'true');
+      });
+      const firstMissing = [business, goal, complexity].find(field => !field.value);
+      firstMissing?.focus();
+      return;
+    }
+    [business, goal, complexity].forEach(field => field.setAttribute('aria-invalid', 'false'));
+
+    let key = 'website';
+    if (goal.value === 'redesign') key = 'redesign';
+    else if (goal.value === 'booking') key = 'booking';
+    else if (goal.value === 'operations' || complexity.value === 'workflow' || complexity.value === 'interactive') key = 'application';
+    else if (goal.value === 'leads' || goal.value === 'commerce' || (goal.value === 'presence' && business.value !== 'other')) key = 'growth';
+    if (complexity.value === 'simple' && ['presence', 'leads', 'commerce'].includes(goal.value) && goal.value !== 'leads') key = 'website';
+
+    const item = recommendations[key];
+    const businessLabel = business.options[business.selectedIndex].text;
+    const goalLabel = goal.options[goal.selectedIndex].text;
+    title.textContent = item.title;
+    summary.textContent = item.summary;
+    reasons.replaceChildren(...item.reasons.map(text => {
+      const li = document.createElement('li'); li.textContent = text; return li;
+    }));
+    includes.replaceChildren(...item.includes.map(text => {
+      const li = document.createElement('li'); li.textContent = text; return li;
+    }));
+    const enquiryValue = key === 'booking' ? 'Booking or management system' : key === 'application' ? 'Custom web application' : key === 'redesign' ? 'Website redesign' : 'Business website';
+    const detailsText = 'Smart project advisor starting point: ' + item.title + '. Business type: ' + businessLabel + '. Main goal: ' + goalLabel + '. Preferred complexity: ' + complexity.options[complexity.selectedIndex].text + '. Suggested direction: ' + item.summary;
+    contact.dataset.project = enquiryValue;
+    contact.dataset.details = detailsText;
+    result.hidden = false;
+    result.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});
+  }
+
+  submit.addEventListener('click', recommend);
+  reset.addEventListener('click', () => {
+    result.hidden = true;
+    [business, goal, complexity].forEach(field => { field.value = ''; field.removeAttribute('aria-invalid'); });
+    business.focus();
+  });
+  contact.addEventListener('click', () => {
+    if (enquiryType && contact.dataset.project) enquiryType.value = contact.dataset.project;
+    if (enquiryDetails && contact.dataset.details) enquiryDetails.value = contact.dataset.details;
+  });
+  [business, goal, complexity].forEach(field => field.addEventListener('change', () => field.removeAttribute('aria-invalid')));
+})();
