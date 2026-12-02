@@ -1,0 +1,50 @@
+name: Nexora browser security smoke
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'custom-web-application-development.html'
+      - 'website-development-hyderabad.html'
+      - 'privacy-policy.html'
+      - 'terms-and-conditions.html'
+      - 'script.js'
+      - 'styles.css'
+      - 'service-pages.css'
+      - 'vercel.json'
+      - '.github/workflows/nexora-browser-security.yml'
+      - 'tests/**'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexora-browser-security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chromium-smoke:
+    name: Chromium pages, fonts, navigation and enquiry
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE_URL: https://nexoratechnologies.website
+      REQUIRE_SECURITY_HEADERS: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' }}
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test runner
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run browser smoke and security checks
+        run: node tests/security-smoke.mjs
