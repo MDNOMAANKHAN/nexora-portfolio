@@ -676,3 +676,61 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
   .inquiry-form input,.inquiry-form select,.inquiry-form textarea,
   .faq-list details>summary{transition:none}
 }
+
+/* Nexora enquiry refresh — split gradient introduction and clean proposal form */
+.enquiry-shell{display:grid;grid-template-columns:minmax(0,.95fr) minmax(360px,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative;overflow:hidden;padding:clamp(28px,5vw,68px);border:1px solid rgba(117,177,255,.3);border-radius:26px;background:linear-gradient(115deg,#071b70 0%,#092cba 58%,#075be8 100%);box-shadow:0 28px 80px rgba(0,48,145,.24),inset 0 1px 0 rgba(255,255,255,.22)}
+.enquiry-shell:before{content:"";position:absolute;width:390px;height:390px;right:20%;top:-270px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025);pointer-events:none}
+.enquiry-intro,.enquiry-form-card{position:relative;z-index:1;min-width:0}
+.enquiry-kicker,.enquiry-form-heading>span{font-size:9px;letter-spacing:.19em;font-weight:800;color:#b9d7ff}
+.enquiry-intro h2{font-size:clamp(38px,4.8vw,58px);line-height:1.04;letter-spacing:-.055em;margin:18px 0}
+.enquiry-intro h2 span{color:#9de8ff}
+.enquiry-lead{max-width:440px;color:#d4e4ff;font-size:14px;line-height:1.85}
+.enquiry-benefits{list-style:none;padding:0;margin:25px 0 28px;display:grid;gap:12px}
+.enquiry-benefits li{display:flex;align-items:center;gap:10px;color:#e4efff;font-size:12px}
+.enquiry-benefits li span{width:19px;height:19px;display:grid;place-items:center;border:1px solid #b5e9ff99;border-radius:50%;font-size:11px;color:#b5f0ff;flex:0 0 19px}
+.enquiry-contact-card{display:flex;align-items:center;gap:12px;max-width:430px;padding:13px;border:1px solid rgba(255,255,255,.19);border-radius:14px;background:rgba(3,17,69,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(12px)}
+.enquiry-avatar{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#d9f6ff,#78baff);color:#073078;font:700 22px var(--display)}
+.enquiry-contact-person{display:flex;flex-direction:column;gap:3px;min-width:0}
+.enquiry-contact-person strong{font-size:12px;color:white}
+.enquiry-contact-person small{font-size:10px;color:#c0d8ff}
+.enquiry-whatsapp{margin-left:auto;padding:9px 13px;border-radius:999px;background:#17b86a;color:white;font-size:10px;font-weight:800;white-space:nowrap}
+.enquiry-email{display:flex;flex-direction:column;gap:4px;margin-top:22px}
+.enquiry-email small{font-size:8px;letter-spacing:.17em;color:#b7d5ff}
+.enquiry-email a{width:max-content;max-width:100%;color:#fff;font-size:11px;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.enquiry-form-card{padding:clamp(20px,3vw,32px);border:1px solid rgba(255,255,255,.75);border-radius:18px;background:#fff;box-shadow:0 22px 55px rgba(0,10,45,.2);color:#101a2a}
+.enquiry-form-heading{text-align:center;margin-bottom:22px}
+.enquiry-form-heading>span{color:#2567d9;font-size:8px}
+.enquiry-form-heading h3{font:700 clamp(22px,2.5vw,28px)/1.15 var(--display);letter-spacing:-.04em;color:#101a2a;margin:9px 0}
+.enquiry-form-heading p{font-size:11px;line-height:1.6;color:#65748a;margin:0}
+.enquiry-form-card .inquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.enquiry-form-card .form-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.enquiry-form-card .form-field-wide{grid-column:1/-1}
+.enquiry-form-card .form-field label{font-size:10px;font-weight:700;color:#34445b}
+.enquiry-form-card .form-field label span{font-weight:400;color:#8995a5}
+.enquiry-form-card .inquiry-form input:not([type=checkbox]),.enquiry-form-card .inquiry-form select,.enquiry-form-card .inquiry-form textarea{width:100%;min-width:0;min-height:43px;margin:0;padding:11px 13px;border:1px solid #e2e8f0;border-radius:10px;background:#f7f9fc;color:#172235;font:500 11px var(--font);outline:none}
+.enquiry-form-card .inquiry-form textarea{min-height:82px;resize:vertical}
+.enquiry-form-card .inquiry-form input::placeholder,.enquiry-form-card .inquiry-form textarea::placeholder{color:#9aa6b6}
+.enquiry-form-card .privacy-consent{display:flex;align-items:flex-start;gap:9px;margin:2px 0 0;padding:11px;border:1px solid #e6edf5;border-radius:10px;background:#f8fafc;color:#5c6878;font-size:9px;line-height:1.55}
+.enquiry-form-card .privacy-consent input{flex:0 0 15px;width:15px;height:15px;margin:1px 0 0;accent-color:#155ee8}
+.enquiry-form-card .privacy-consent a{color:#1459c8;text-decoration:underline;text-underline-offset:2px}
+.enquiry-form-card .inquiry-submit{width:100%;min-height:45px;margin:0;border:0;border-radius:999px;background:linear-gradient(100deg,#0759f5,#1648d8);box-shadow:0 8px 20px rgba(15,83,225,.2);font-size:11px}
+.enquiry-form-card .form-note{display:block;color:#8290a2;font-size:9px;line-height:1.6;text-align:center}
+.contact .contact-details{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px;padding:20px 4px}
+.contact .contact-details>*{min-width:0}
+.faq{padding-top:90px;padding-bottom:100px}
+.faq .section-heading{align-items:center}
+.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.faq-intro{grid-column:1/-1;padding:0 0 12px}
+.faq-intro>span{display:block;margin-bottom:9px;color:#65c9f1;font-size:9px;letter-spacing:.18em;font-weight:800}
+.faq-intro strong{display:block;color:#edf5ff;font:600 23px var(--display);letter-spacing:-.035em}
+.faq-intro p{margin:7px 0 0;color:#91a5bf;font-size:11px}
+.faq-list details{padding:19px 20px;border:1px solid rgba(139,185,235,.18);border-radius:14px;background:linear-gradient(145deg,rgba(13,35,61,.86),rgba(7,20,38,.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .2s,background .2s,transform .2s}
+.faq-list details:hover,.faq-list details[open]{border-color:rgba(76,172,255,.52);background:linear-gradient(145deg,rgba(15,47,83,.94),rgba(7,24,46,.92))}
+.faq-list details>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;color:#eaf3ff;font:600 13px/1.45 var(--display)}
+.faq-list details>summary::-webkit-details-marker{display:none}
+.faq-list details>summary:after{content:"+";flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border:1px solid rgba(104,190,255,.32);border-radius:50%;color:#83dfff;font:400 17px var(--font)}
+.faq-list details[open]>summary:after{content:"−";background:rgba(30,128,255,.16)}
+.faq-list details>p{margin:13px 0 0;padding-top:12px;border-top:1px solid rgba(145,184,225,.14);color:#a9bad0;font-size:11px;line-height:1.8}
+@media(max-width:850px){.enquiry-shell{grid-template-columns:1fr;gap:28px}.enquiry-intro{max-width:650px}.enquiry-form-card{width:100%}}
+@media(max-width:680px){.enquiry-shell{padding:27px 18px;border-radius:20px;gap:25px}.enquiry-intro h2{font-size:42px}.enquiry-contact-card{flex-wrap:wrap}.enquiry-whatsapp{margin-left:auto}.enquiry-form-card{padding:21px 16px;border-radius:15px}.enquiry-form-card .inquiry-form{grid-template-columns:1fr;gap:11px}.enquiry-form-card .form-field-wide{grid-column:auto}.faq{padding-top:65px;padding-bottom:70px}.faq-list{grid-template-columns:1fr;gap:10px}.faq-intro{grid-column:auto}.faq-intro strong{font-size:21px}.faq-list details{padding:16px}.faq-list details>summary{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.faq-list details{transition:none}}
