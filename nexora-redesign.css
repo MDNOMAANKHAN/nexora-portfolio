@@ -108,3 +108,60 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .nexora-tilt{transform:none!important}
 }
+
+
+/* Hero value cards orbit around the central Nexora N mark. */
+.hero-art .float-card{
+  top:50%;
+  left:50%;
+  right:auto;
+  bottom:auto;
+  transform-origin:center;
+  will-change:transform;
+  z-index:3;
+}
+.hero-art .card-web{
+  animation:hero-card-orbit-a 22s linear infinite;
+}
+.hero-art .card-growth{
+  animation:hero-card-orbit-b 22s linear infinite;
+}
+@keyframes hero-card-orbit-a{
+  from{transform:translate(-50%,-50%) rotate(0deg) translateX(205px) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg) translateX(205px) rotate(-360deg)}
+}
+@keyframes hero-card-orbit-b{
+  from{transform:translate(-50%,-50%) rotate(180deg) translateX(205px) rotate(-180deg)}
+  to{transform:translate(-50%,-50%) rotate(540deg) translateX(205px) rotate(-540deg)}
+}
+.hero-art .float-card:hover{
+  animation-play-state:paused;
+  border-color:rgba(76,228,255,.65);
+  box-shadow:0 20px 60px rgba(0,0,0,.34),0 0 34px rgba(34,174,255,.2),inset 0 1px 0 rgba(255,255,255,.12);
+}
+@media(max-width:760px){
+  .hero-art .card-web,
+  .hero-art .card-growth{animation-duration:26s}
+  @keyframes hero-card-orbit-a{
+    from{transform:translate(-50%,-50%) rotate(0deg) translateX(158px) rotate(0deg)}
+    to{transform:translate(-50%,-50%) rotate(360deg) translateX(158px) rotate(-360deg)}
+  }
+  @keyframes hero-card-orbit-b{
+    from{transform:translate(-50%,-50%) rotate(180deg) translateX(158px) rotate(-180deg)}
+    to{transform:translate(-50%,-50%) rotate(540deg) translateX(158px) rotate(-540deg)}
+  }
+}
+@media(max-width:420px){
+  @keyframes hero-card-orbit-a{
+    from{transform:translate(-50%,-50%) rotate(0deg) translateX(143px) rotate(0deg)}
+    to{transform:translate(-50%,-50%) rotate(360deg) translateX(143px) rotate(-360deg)}
+  }
+  @keyframes hero-card-orbit-b{
+    from{transform:translate(-50%,-50%) rotate(180deg) translateX(143px) rotate(-180deg)}
+    to{transform:translate(-50%,-50%) rotate(540deg) translateX(143px) rotate(-540deg)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .card-web,
+  .hero-art .card-growth{animation:none;transform:none;position:relative;top:auto;left:auto}
+}
