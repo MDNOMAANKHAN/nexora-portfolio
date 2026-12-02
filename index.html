@@ -171,7 +171,7 @@
     </a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
     <nav class="nav" id="nav">
-      <a href="#solutions">Solutions</a><a href="#work">Live Demos</a><a href="#services">Services</a><a href="#process">How We Work</a><a href="#testimonials">Testimonials</a>
+      <a href="#solutions">Solutions</a><a href="#solution-finder">Project Advisor</a><a href="#work">Live Demos</a><a href="#services">Services</a><a href="#process">How We Work</a><a href="#testimonials">Testimonials</a>
       <a class="nav-cta" href="#contact">Let's Talk <span>↗</span></a>
     </nav>
   </header>
@@ -212,6 +212,65 @@
         </div>
       </section>
       <div class="value-strip"><div><span class="value-number">01</span><strong>Purposeful design</strong><small>Every section has a job to do.</small></div><div><span class="value-number">02</span><strong>Mobile-first thinking</strong><small>Great experiences on any device.</small></div><div><span class="value-number">03</span><strong>Business-focused</strong><small>Designed around your customers.</small></div></div>
+    </section>
+
+    <section class="recommendation section-wrap" id="solution-finder" aria-labelledby="solution-finder-title">
+      <div class="recommendation-shell">
+        <div class="recommendation-intro">
+          <span class="section-kicker">SMART PROJECT MATCH · NEXORA ADVISOR</span>
+          <h2 id="solution-finder-title">Not sure what<br><span class="muted">your business needs?</span></h2>
+          <p>Answer three quick questions. Get a practical starting recommendation matched to your business goal — with a clear explanation of what it could include.</p>
+          <div class="recommendation-proof"><span aria-hidden="true">✳</span><span><strong>Built around your workflow</strong><small>No account needed · Your choices stay in this browser</small></span></div>
+        </div>
+        <div class="recommendation-panel">
+          <div class="recommendation-progress"><span>PROJECT DISCOVERY</span><span>3 QUICK STEPS</span></div>
+          <div class="recommendation-field">
+            <label for="advisor-business">01 / What type of business do you run?</label>
+            <select id="advisor-business">
+              <option value="">Choose your business type</option>
+              <option value="clinic">Clinic or healthcare</option>
+              <option value="retail">Shop, grocery or retail</option>
+              <option value="food">Restaurant or food business</option>
+              <option value="fitness">Gym or fitness studio</option>
+              <option value="services">Professional or local services</option>
+              <option value="other">Something else / new idea</option>
+            </select>
+          </div>
+          <div class="recommendation-field">
+            <label for="advisor-goal">02 / What would you most like to achieve?</label>
+            <select id="advisor-goal">
+              <option value="">Choose your main goal</option>
+              <option value="presence">Build a professional online presence</option>
+              <option value="leads">Get more enquiries and customer leads</option>
+              <option value="booking">Accept appointments or bookings online</option>
+              <option value="operations">Manage daily work, customers or records</option>
+              <option value="redesign">Improve or replace my existing website</option>
+              <option value="commerce">Showcase products, services or a catalogue</option>
+            </select>
+          </div>
+          <div class="recommendation-field">
+            <label for="advisor-complexity">03 / How should the solution work?</label>
+            <select id="advisor-complexity">
+              <option value="">Choose the closest fit</option>
+              <option value="simple">Keep it simple — pages and contact options</option>
+              <option value="interactive">Customers should interact, book or submit details</option>
+              <option value="workflow">I need dashboards, accounts or workflow automation</option>
+              <option value="unsure">I'm not sure — help me decide</option>
+            </select>
+          </div>
+          <button class="button button-primary recommendation-submit" id="advisor-submit" type="button">Find my best-fit solution <span>↗</span></button>
+          <p class="recommendation-disclaimer">This guided matching tool provides an initial suggestion, not an automated quote or a substitute for a project discussion.</p>
+          <div class="recommendation-result" id="advisor-result" aria-live="polite" hidden>
+            <div class="recommendation-result-top"><span class="recommendation-match-label">YOUR STARTING RECOMMENDATION</span><span class="recommendation-match-score">BEST FIT</span></div>
+            <h3 id="advisor-result-title"></h3>
+            <p id="advisor-result-summary"></p>
+            <div class="recommendation-reasons"><strong>Why this fits your goal</strong><ul id="advisor-result-reasons"></ul></div>
+            <div class="recommendation-includes"><strong>A practical starting scope</strong><ul id="advisor-result-includes"></ul></div>
+            <a class="recommendation-next" id="advisor-contact" href="#contact">Discuss this recommendation <span>↗</span></a>
+            <button class="recommendation-reset" id="advisor-reset" type="button">Change my answers</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="project-packages section-wrap" id="packages">
