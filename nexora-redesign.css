@@ -91,9 +91,9 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 .motion-ready .hero-content>.hero-actions{animation-delay:.3s}
 .motion-ready .hero-content>.hero-proof{animation-delay:.4s}
 @keyframes hero-enter{from{opacity:0;transform:translate3d(0,22px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
-@keyframes orbit-spin{to{transform:rotate(335deg)}}
-@keyframes orbit-spin-reverse{to{transform:rotate(-318deg)}}
-@keyframes orbit-breathe{0%,100%{transform:rotate(28deg) scale(1);opacity:.75}50%{transform:rotate(34deg) scale(1.06);opacity:1}}
+@keyframes orbit-spin{from{transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) rotate(-25deg)}to{transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) rotate(335deg)}}
+@keyframes orbit-spin-reverse{from{transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) rotate(42deg)}to{transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) rotate(-318deg)}}
+@keyframes orbit-breathe{0%,100%{transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) rotate(28deg) scale(1);opacity:.75}50%{transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) rotate(34deg) scale(1.06);opacity:1}}
 @keyframes core-float{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-10px) rotateY(7deg)}}
 @keyframes core-pulse{0%,100%{transform:scale(.9);opacity:.55}50%{transform:scale(1.12);opacity:1}}
 @keyframes card-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
