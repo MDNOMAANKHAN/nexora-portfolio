@@ -33,7 +33,8 @@ assert.match(html, /application\/ld\+json/, 'structured data must remain');
 assert.match(html, /rel="canonical" href="https:\/\/nexoratechnologies\.website\//, 'canonical URL must remain');
 assert.match(html, /favicon\.svg/, 'branded SVG favicon must remain');
 assert.match(appScript, /https:\/\/wa\.me\/917330804540/, 'existing WhatsApp enquiry flow must remain');
-assert.match(html, /mdnomaankhan5@gmail\.com/, 'business email must remain');
+assert.match(html, /contact@nexoratechnologies\.website/, 'Nexora business email must remain');
+assert.doesNotMatch(html, /mdnomaankhan5@gmail\.com/i, 'personal Gmail address must not appear on the public homepage');
 assert.match(html, /\+91 73308 04540/, 'business phone display must remain');
 
 for (const path of [
