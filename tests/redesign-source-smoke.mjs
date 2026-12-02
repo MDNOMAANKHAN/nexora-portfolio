@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const html = read('../index.html');
+const css = read('../nexora-redesign.css');
+const motion = read('../nexora-motion.js');
+const appScript = read('../script.js');
+const security = read('../vercel.json');
+
+assert.match(html, /href="nexora-redesign\.css"/, 'homepage must load the redesign stylesheet');
+assert.match(html, /src="nexora-motion\.js"/, 'homepage must load the motion script');
+assert.match(html, /<div class="hero-console" aria-hidden="true">/, 'decorative systems ribbon must be hidden from assistive technology');
+assert.match(css, /prefers-reduced-motion:\s*reduce/, 'animations must respect reduced-motion preferences');
+assert.match(css, /@keyframes orbit-spin/, 'orbital motion must be present');
+assert.match(css, /\.hero-console/, 'hero systems ribbon must be styled');
+assert.match(motion, /prefers-reduced-motion/, 'motion script must respect reduced-motion preferences');
+assert.match(motion, /requestAnimationFrame/, 'scroll progress must be frame-throttled');
+assert.match(motion, /pointermove/, 'pointer interactions must be implemented');
+
+for (const [id, name] of [
+  ['inquiry-name', 'name'],
+  ['inquiry-business', 'business'],
+  ['inquiry-phone', 'phone'],
+  ['inquiry-type', 'project']
+]) {
+  const field = new RegExp('<(?:input|select)[^>]*id="' + id + '"[^>]*name="' + name + '"[^>]*required|<(?:input|select)[^>]*name="' + name + '"[^>]*id="' + id + '"[^>]*required', 's');
+  assert.match(html, field, id + ' must remain required');
+}
+assert.match(html, /name="privacyConsent"[^>]*required|<input[^>]*name="privacyConsent"[^>]*required/s, 'privacy consent must remain required');
+assert.match(html, /<meta name="description"/, 'homepage description must remain');
+assert.match(html, /application\/ld\+json/, 'structured data must remain');
+assert.match(html, /rel="canonical" href="https:\/\/nexoratechnologies\.website\//, 'canonical URL must remain');
+assert.match(html, /favicon\.svg/, 'branded SVG favicon must remain');
+assert.match(appScript, /https:\/\/wa\.me\/917330804540/, 'existing WhatsApp enquiry flow must remain');
+assert.match(html, /mdnomaankhan5@gmail\.com/, 'business email must remain');
+assert.match(html, /\+91 73308 04540/, 'business phone display must remain');
+
+for (const path of [
+  '../custom-web-application-development.html',
+  '../website-development-hyderabad.html',
+  '../privacy-policy.html',
+  '../terms-and-conditions.html',
+  '../sitemap.xml',
+  '../robots.txt',
+  '../llms.txt'
+]) {
+  assert.ok(existsSync(new URL(path, import.meta.url)), path + ' must remain in the site');
+}
+assert.match(security, /Content-Security-Policy/, 'existing CSP response header must remain');
+assert.match(security, /script-src 'self'/, 'script policy must remain same-origin');
+
+console.log('Nexora redesign source smoke passed: motion, reduced-motion, enquiry requirements, business details, SEO, legal pages and security config.');
