@@ -161,3 +161,38 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
     to{transform:translate(-50%,-50%) rotate(540deg) translateX(143px) rotate(-540deg)}
   }
 }
+
+
+/* Keep both feature cards on one shared orbit centered on the N. core. */
+.hero-art{
+  --hero-orbit-radius:clamp(150px,15vw,205px);
+}
+.hero-art .float-card{
+  top:50%;
+  left:50%;
+  right:auto;
+  bottom:auto;
+  margin:0;
+  transform-origin:center center;
+}
+.hero-art .card-web{
+  animation:hero-card-orbit-a 24s linear infinite;
+}
+.hero-art .card-growth{
+  animation:hero-card-orbit-b 24s linear infinite;
+}
+@keyframes hero-card-orbit-a{
+  from{transform:translate(-50%,-50%) rotate(0turn) translateX(var(--hero-orbit-radius)) rotate(0turn)}
+  to{transform:translate(-50%,-50%) rotate(1turn) translateX(var(--hero-orbit-radius)) rotate(-1turn)}
+}
+@keyframes hero-card-orbit-b{
+  from{transform:translate(-50%,-50%) rotate(.5turn) translateX(var(--hero-orbit-radius)) rotate(-.5turn)}
+  to{transform:translate(-50%,-50%) rotate(1.5turn) translateX(var(--hero-orbit-radius)) rotate(-1.5turn)}
+}
+@media(max-width:760px){
+  .hero-art{--hero-orbit-radius:158px}
+  .hero-art .card-web,.hero-art .card-growth{animation-duration:27s}
+}
+@media(max-width:420px){
+  .hero-art{--hero-orbit-radius:143px}
+}
