@@ -27,6 +27,7 @@ if (inquiryForm) {
     const name = String(formData.get('name') || '').trim();
     const business = String(formData.get('business') || '').trim();
     const email = String(formData.get('email') || '').trim();
+    const phone = String(formData.get('phone') || '').trim();
     const budget = String(formData.get('budget') || '').trim();
     const project = String(formData.get('project') || '').trim();
     const details = String(formData.get('details') || '').trim();
@@ -37,6 +38,7 @@ if (inquiryForm) {
       'Name: ' + name,
       business ? 'Business: ' + business : '',
       email ? 'Email: ' + email : '',
+      'Contact number: ' + phone,
       budget ? 'Estimated budget: ' + budget : '',
       'Project type: ' + project,
       details ? 'Project details: ' + details : '',
