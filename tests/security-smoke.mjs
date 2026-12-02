@@ -86,15 +86,17 @@ try {
       const unsafeBlankLinks = [...document.querySelectorAll('a[target="_blank"]')]
         .filter((anchor) => !/\bnoopener\b/.test(anchor.rel));
       return {
-        dmSans: checkFonts ? document.fonts.check('16px "DM Sans"') : null,
-        spaceGrotesk: checkFonts ? document.fonts.check('16px "Space Grotesk"') : null,
+        dmSans: checkFonts ? document.fonts.check('400 16px "DM Sans"') : null,
+        spaceGrotesk: checkFonts ? document.fonts.check('700 32px "Space Grotesk"') : null,
+        bodyFont: checkFonts ? getComputedStyle(document.body).fontFamily : null,
+        displayFont: checkFonts ? getComputedStyle(document.querySelector('h1, .brand-copy strong') || document.body).fontFamily : null,
         cspViolations: window.__cspViolations || [],
         mixedContent,
         unsafeBlankLinks: unsafeBlankLinks.map((anchor) => anchor.href),
       };
     }, fontRoutes.has(route));
 
-    if (fontRoutes.has(route) && (!browserAudit.dmSans || !browserAudit.spaceGrotesk)) {
+    if (fontRoutes.has(route) && (!browserAudit.dmSans || !browserAudit.spaceGrotesk || !browserAudit.bodyFont.includes('DM Sans') || !browserAudit.displayFont.includes('Space Grotesk'))) {
       addFailure(`Google Fonts did not finish loading on ${route}: ${JSON.stringify(browserAudit)}`);
     }
     if (browserAudit.cspViolations.length) addFailure(`CSP violations on ${route}: ${JSON.stringify(browserAudit.cspViolations)}`);
