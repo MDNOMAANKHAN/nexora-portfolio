@@ -25,7 +25,6 @@ if (inquiryForm) {
     if (!inquiryForm.reportValidity()) return;
     const formData = new FormData(inquiryForm);
     const name = String(formData.get('name') || '').trim();
-    const business = String(formData.get('business') || '').trim();
     const email = String(formData.get('email') || '').trim();
     const phone = String(formData.get('phone') || '').trim();
     const budget = String(formData.get('budget') || '').trim();
@@ -36,7 +35,6 @@ if (inquiryForm) {
       'Hi Nexora Technologies, I would like to discuss a project.',
       '',
       'Name: ' + name,
-      business ? 'Business: ' + business : '',
       email ? 'Email: ' + email : '',
       'Contact number: ' + phone,
       budget ? 'Estimated budget: ' + budget : '',
