@@ -14,7 +14,8 @@ if (menuToggle && nav) {
     menuToggle.textContent = '☰';
   }));
 }
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearElement = document.getElementById('year');
+if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 
 /* Project enquiry: prepare a WhatsApp draft for the visitor to review */
