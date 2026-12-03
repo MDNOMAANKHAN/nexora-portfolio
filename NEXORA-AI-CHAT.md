@@ -45,7 +45,7 @@ Configure these values in Cloudflare Dashboard → **Workers & Pages** → **nex
 |---|---|---|
 | `WHATSAPP_ACCESS_TOKEN` | Secret | Permanent/system-user access token with WhatsApp messaging permission |
 | `WHATSAPP_PHONE_NUMBER_ID` | Variable | Phone Number ID of the WhatsApp Business Platform sender |
-| `WHATSAPP_TO` | Variable | Nexora owner's destination number in international digits, e.g. `9173304540` is **not** the right format; use the complete country code + number, e.g. `917330804540` |
+| `WHATSAPP_TO` | Variable | Nexora owner's destination number in international digits, e.g. `917330804540` for the Nexora number +91 73308 04540 |
 | `WHATSAPP_TEMPLATE_NAME` | Variable | `nexora_new_lead` |
 | `WHATSAPP_TEMPLATE_LANGUAGE` | Variable | `en` |
 | `WHATSAPP_GRAPH_API_VERSION` | Variable | `v27.0` |
