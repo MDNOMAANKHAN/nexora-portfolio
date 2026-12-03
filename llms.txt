@@ -27,6 +27,13 @@
 - Website redesign and support: improve an existing website's structure, user experience, performance and maintainability.
 - Website launch and technical foundations: page metadata, semantic headings, crawlable navigation, sitemap, robots.txt, relevant structured data, accessibility basics and performance optimisation.
 
+## Search topics and customer intent
+- Hyderabad business website developer: responsive company websites, local business websites, service pages and enquiry-focused landing pages.
+- Custom web application developer in Hyderabad: business dashboards, customer portals, appointment and booking workflows, internal tools and integrations.
+- Website redesign in Hyderabad: improve mobile usability, page structure, accessibility, performance and search discoverability while reviewing existing URLs and content.
+- Website development for clinics, restaurants, retail shops, fitness businesses and local service providers: discuss the specific workflow and required pages before confirming scope.
+- Commercial enquiries: request a written project scope and quotation; pricing and delivery timelines depend on requirements.
+
 ## Main pages
 - Homepage and overview: https://nexoratechnologies.website/
 - Business website development in Hyderabad: https://nexoratechnologies.website/website-development-hyderabad.html
