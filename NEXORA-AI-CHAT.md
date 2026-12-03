@@ -20,12 +20,23 @@ The Function currently uses `@cf/meta/llama-3.1-8b-instruct-fast`. No provider A
 
 Visitors can select **Prepare a project enquiry** in the chat. The assistant collects:
 - Visitor name
-- Business or organisation
+- Reachable phone number (8–15 digits; country code accepted)
+- Business name
 - Project type
-- Project goals and important features
+- Business goals and requested features
 - Preferred timeframe
+- Explicit permission to store the details and contact the visitor
 
-The answers are kept in the current browser session only and are included in a prefilled WhatsApp message. The visitor must review and press **Send** in WhatsApp. The chat does not silently submit or store enquiry data on a server. The existing homepage enquiry form also opens a WhatsApp draft.
+After the visitor answers **Yes** to the contact-permission question, the Pages Function at `/api/lead` validates and saves the structured enquiry in Cloudflare D1 (`LEADS_DB`). The browser does not get a lead-list/read endpoint. Visitors can also choose to continue to WhatsApp and review/send a message themselves.
+
+### Accessing client enquiries
+1. Open Cloudflare Dashboard → **Storage & databases** → **D1 SQL Database**.
+2. Open **nexora-client-leads**.
+3. Open **Console** and run:
+   `SELECT id, created_at, name, phone, business_name, project_type, goals, timeframe FROM leads ORDER BY created_at DESC;`
+4. Keep access to the Cloudflare account restricted to you and trusted staff. Do not publish database credentials or add a public endpoint to list leads.
+
+Only enquiries with explicit contact permission are stored. The example number in the chat prompt is illustrative; visitors should enter their own reachable number. The feature stores contact and project details so the Nexora team can follow up.
 
 ## Preview test checklist
 
