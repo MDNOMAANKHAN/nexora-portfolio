@@ -20,7 +20,8 @@
 .nexora-ai-message p{margin:0;white-space:pre-wrap}
 .nexora-ai-message.is-user{align-self:flex-end;border-color:rgba(34,132,245,.35);background:#103d70;color:#fff;border-bottom-right-radius:3px}
 .nexora-ai-message.is-assistant{align-self:flex-start;border-bottom-left-radius:3px}
-.nexora-ai-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 12px}
+.nexora-ai-suggestions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:0 14px 12px}
+.nexora-ai-suggestion-label{flex:0 0 100%;margin-top:3px;color:#8298b5;font-size:8px;font-weight:700;letter-spacing:.14em}
 .nexora-ai-chip{padding:7px 9px;border:1px solid rgba(56,142,230,.42);border-radius:20px;background:#0d2036;color:#b9d9fa;font:500 10px var(--font,'DM Sans',sans-serif);cursor:pointer;transition:background .18s,border-color .18s}
 .nexora-ai-chip:hover{background:#12365b;border-color:#2688ef}
 .nexora-ai-form{display:flex;align-items:flex-end;gap:8px;padding:11px 12px;border-top:1px solid rgba(137,172,218,.16);background:#0a1727}
