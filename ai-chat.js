@@ -20,8 +20,13 @@
   const quickQuestions = [
     "What services does Nexora offer?",
     "How much does a website cost?",
-    "Can you build a booking system?",
     "How do I start a project?"
+  ];
+  const serviceSuggestions = [
+    "I need a business website",
+    "I need a custom web application",
+    "I need an online booking system",
+    "I want to redesign my website"
   ];
 
   function openChat() {
@@ -104,14 +109,23 @@
     return "https://wa.me/917330804540?text=" + encodeURIComponent(message);
   }
 
-  quickQuestions.forEach((question) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "nexora-ai-chip";
-    button.textContent = question;
-    button.addEventListener("click", () => ask(question));
-    suggestions.appendChild(button);
-  });
+  function addSuggestionGroup(label, questions) {
+    const heading = document.createElement("span");
+    heading.className = "nexora-ai-suggestion-label";
+    heading.textContent = label;
+    suggestions.appendChild(heading);
+    questions.forEach((question) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "nexora-ai-chip";
+      button.textContent = question;
+      button.addEventListener("click", () => ask(question));
+      suggestions.appendChild(button);
+    });
+  }
+
+  addSuggestionGroup("COMMON QUESTIONS", quickQuestions);
+  addSuggestionGroup("FIND A SERVICE", serviceSuggestions);
 
   toggle.addEventListener("click", () => panel.hidden ? openChat() : closeChat());
   close.addEventListener("click", closeChat);
