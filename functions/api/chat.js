@@ -103,7 +103,10 @@ export async function onRequestPost({ request, env }) {
   const messages = body.messages.slice(-MAX_MESSAGES).map((item) => {
     if (!item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string") return null;
     const content = item.content.trim();
-    if (!content || content.length > MAX_MESSAGE_LENGTH) return null;
+    // The visitor's message is limited to 1,200 characters. Assistant replies
+    // can be longer, so don't reject the next visitor message because of them.
+    const maxLength = item.role === "user" ? MAX_MESSAGE_LENGTH : 4000;
+    if (!content || content.length > maxLength) return null;
     return { role: item.role, content };
   });
 
