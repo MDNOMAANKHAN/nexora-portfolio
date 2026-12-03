@@ -76,9 +76,11 @@ export async function onRequestPost({ request, env }) {
 
   let body;
   try {
-    const contentLength = Number(request.headers.get("Content-Length") || 0);
-    if (contentLength > 12000) return json({ error: "Your message is too large. Please shorten it and try again." }, 413);
-    body = await request.json();
+    const rawBody = await request.text();
+    if (rawBody.length > 12000) {
+      return json({ error: "Your message is too large. Please shorten it and try again." }, 413);
+    }
+    body = JSON.parse(rawBody);
   } catch {
     return json({ error: "Please send a valid chat message." }, 400);
   }
