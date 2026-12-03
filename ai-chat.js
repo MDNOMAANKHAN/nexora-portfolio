@@ -16,6 +16,14 @@
 
   const history = [];
   let busy = false;
+  const lead = { active: false, step: 0, details: {} };
+  const leadQuestions = [
+    { key: "name", label: "Your name", prompt: "Great. What name should our team use when contacting you?" },
+    { key: "business", label: "Business name", prompt: "Thanks. What is your business or organisation called? If you are still starting out, you can say “Not decided”." },
+    { key: "project", label: "Project type", prompt: "What would you like help with — a business website, custom web application, booking system, redesign, or something else?" },
+    { key: "goals", label: "Project goals", prompt: "What should the website or application help you achieve? Mention any important pages or features." },
+    { key: "timeframe", label: "Preferred timeframe", prompt: "When would you ideally like to get started? You can also say “Flexible” or “Not decided”." }
+  ];
 
   const quickQuestions = [
     "What services does Nexora offer?",
@@ -54,7 +62,7 @@
     messagesEl.scrollTop = messagesEl.scrollHeight;
     if (save && (role === "user" || role === "assistant")) {
       history.push({ role, content: text });
-      if (history.length > 10) history.splice(0, history.length - 10);
+      if (history.length > 20) history.splice(0, history.length - 20);
     }
   }
 
@@ -67,9 +75,47 @@
     status.textContent = value ? "Nexora AI is thinking…" : "Usually replies in a few seconds";
   }
 
+  function startLeadEnquiry() {
+    if (busy || lead.active) return;
+    lead.active = true;
+    lead.step = 0;
+    lead.details = {};
+    suggestions.hidden = true;
+    addMessage("assistant", "Absolutely — I can prepare a project enquiry for the Nexora team. I’ll ask five short questions. Your answers will only be placed in a WhatsApp draft for you to review; nothing is sent automatically.\n\n" + leadQuestions[0].prompt);
+    input.placeholder = "Type your answer…";
+    input.focus();
+  }
+
+  function collectLeadAnswer(answer) {
+    const question = leadQuestions[lead.step];
+    const value = String(answer || "").trim();
+    if (!value) return;
+    lead.details[question.key] = value;
+    addMessage("user", value);
+    lead.step += 1;
+
+    if (lead.step < leadQuestions.length) {
+      addMessage("assistant", leadQuestions[lead.step].prompt);
+      input.focus();
+      return;
+    }
+
+    lead.active = false;
+    const summary = leadQuestions.map((item) => item.label + ": " + (lead.details[item.key] || "Not provided")).join("\n");
+    addMessage("assistant", "Thanks — your project enquiry is prepared. Here’s what will be shared with Nexora:\n\n" + summary + "\n\nTap “Continue on WhatsApp” below to review the message and send it to our team. You can still edit it in WhatsApp before sending.");
+    whatsapp.href = buildWhatsAppUrl();
+    whatsapp.textContent = "Review enquiry on WhatsApp ↗";
+    input.placeholder = "Ask another question…";
+  }
+
   async function ask(question) {
     const text = String(question || "").trim();
     if (!text || busy || text.length > 1200) return;
+    if (lead.active) {
+      input.value = "";
+      collectLeadAnswer(text);
+      return;
+    }
 
     addMessage("user", text);
     input.value = "";
@@ -97,14 +143,18 @@
   }
 
   function buildWhatsAppUrl() {
-    const transcript = history.slice(-6).map((item) =>
+    const transcript = history.slice(-10).map((item) =>
       (item.role === "user" ? "Visitor" : "Nexora AI") + ": " + item.content
     ).join("\n");
+    const leadSummary = Object.keys(lead.details).length
+      ? "\n\nPROJECT ENQUIRY\n" + leadQuestions.map((item) =>
+          item.label + ": " + (lead.details[item.key] || "Not provided")
+        ).join("\n")
+      : "";
     const message = [
       "Hi Nexora Technologies, I'd like to discuss a project.",
-      "",
-      transcript ? "Chat summary:" : "",
-      transcript
+      leadSummary,
+      transcript ? "\nChat summary:\n" + transcript : ""
     ].filter(Boolean).join("\n");
     return "https://wa.me/917330804540?text=" + encodeURIComponent(message);
   }
@@ -126,6 +176,12 @@
 
   addSuggestionGroup("COMMON QUESTIONS", quickQuestions);
   addSuggestionGroup("FIND A SERVICE", serviceSuggestions);
+  const leadButton = document.createElement("button");
+  leadButton.type = "button";
+  leadButton.className = "nexora-ai-chip";
+  leadButton.textContent = "Prepare a project enquiry";
+  leadButton.addEventListener("click", startLeadEnquiry);
+  suggestions.appendChild(leadButton);
 
   toggle.addEventListener("click", () => panel.hidden ? openChat() : closeChat());
   close.addEventListener("click", closeChat);
