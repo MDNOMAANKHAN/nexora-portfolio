@@ -28,6 +28,77 @@ function clean(value, max = 1000) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
+async function notifyNexoraOnWhatsApp(env, lead) {
+  const token = env.WHATSAPP_ACCESS_TOKEN;
+  const phoneNumberId = env.WHATSAPP_PHONE_NUMBER_ID;
+  const recipient = clean(env.WHATSAPP_TO, 20).replace(/[^0-9]/g, "");
+
+  // Lead capture must continue working even before WhatsApp credentials are configured.
+  if (!token || !phoneNumberId || !recipient) {
+    console.warn("Nexora WhatsApp notification is not configured; lead was saved to D1.");
+    return false;
+  }
+
+  const templateName = clean(env.WHATSAPP_TEMPLATE_NAME || "nexora_new_lead", 80);
+  const language = clean(env.WHATSAPP_TEMPLATE_LANGUAGE || "en", 20);
+  const graphVersion = clean(env.WHATSAPP_GRAPH_API_VERSION || "v27.0", 12);
+
+  const parameters = [
+    lead.name,
+    lead.phone,
+    lead.business,
+    lead.project,
+    lead.goals.slice(0, 900),
+    lead.timeframe,
+    lead.id
+  ].map((value) => ({
+    type: "text",
+    text: String(value || "-").slice(0, 1024)
+  }));
+
+  try {
+    const response = await fetch(
+      `https://graph.facebook.com/${graphVersion}/${phoneNumberId}/messages`,
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          messaging_product: "whatsapp",
+          recipient_type: "individual",
+          to: recipient,
+          type: "template",
+          template: {
+            name: templateName,
+            language: { code: language },
+            components: [{
+              type: "body",
+              parameters
+            }]
+          }
+        })
+      }
+    );
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({}));
+      console.error("Nexora WhatsApp notification failed:", {
+        status: response.status,
+        code: error?.error?.code || "unknown",
+        type: error?.error?.type || "unknown"
+      });
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error("Nexora WhatsApp notification request failed:", error?.name || "unknown");
+    return false;
+  }
+}
+
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin");
   if (origin && origin !== new URL(request.url).origin) {
@@ -68,13 +139,16 @@ export async function onRequestPost({ request, env }) {
 
   const id = crypto.randomUUID();
   const createdAt = new Date().toISOString();
+  const lead = { id, name, phone, business, project, goals, timeframe };
 
   try {
     await env.LEADS_DB.prepare(
       "INSERT INTO leads (id, created_at, name, phone, business_name, project_type, goals, timeframe, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ).bind(id, createdAt, name, phone, business, project, goals, timeframe, "ai-chat").run();
 
-    return json({ ok: true, id });
+    // Notification failure never rolls back or hides a successfully stored lead.
+    const whatsappNotified = await notifyNexoraOnWhatsApp(env, lead);
+    return json({ ok: true, id, notification: whatsappNotified ? "sent" : "pending-configuration-or-delivery" });
   } catch (error) {
     console.error("Nexora lead database insert failed:", error);
     return json({ error: "We couldn't save your enquiry. Please contact Nexora on WhatsApp." }, 500);
