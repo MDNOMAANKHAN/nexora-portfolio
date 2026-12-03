@@ -1,4 +1,4 @@
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const MAX_MESSAGE_LENGTH = 1200;
 const MAX_MESSAGES = 10;
 
@@ -71,6 +71,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (!env.AI || typeof env.AI.run !== "function") {
+    console.error("Nexora AI: Workers AI binding is missing from this Pages environment.");
     return json({ error: "The AI assistant is not configured yet. Please contact Nexora on WhatsApp." }, 503);
   }
 
@@ -110,11 +111,28 @@ export async function onRequestPost({ request, env }) {
       temperature: 0.35
     });
 
-    const reply = typeof result?.response === "string" ? result.response.trim() : "";
-    if (!reply) throw new Error("The model returned an empty response.");
+    // Workers AI responses may expose text as response or as an
+    // OpenAI-compatible choices[0].message.content value.
+    const reply = (
+      typeof result?.response === "string"
+        ? result.response
+        : typeof result?.choices?.[0]?.message?.content === "string"
+          ? result.choices[0].message.content
+          : ""
+    ).trim();
+
+    if (!reply) {
+      console.error("Nexora AI returned an unexpected response shape:", JSON.stringify(result).slice(0, 1500));
+      return json({ error: "Nexora AI returned an empty reply. Please try again or contact us on WhatsApp." }, 502);
+    }
+
     return json({ reply: reply.slice(0, 4000) });
   } catch (error) {
-    console.error("Nexora AI chat error:", error);
+    console.error("Nexora AI inference failed:", {
+      name: error?.name || "Error",
+      message: error?.message || String(error),
+      model: MODEL
+    });
     return json({ error: "I couldn't generate a reply just now. Please try again, or continue with our team on WhatsApp." }, 502);
   }
 }
