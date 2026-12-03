@@ -1,0 +1,119 @@
+/* Nexora agency redesign — inspired by the reference layout, with original Nexora styling. */
+:root{
+  --nx-ink:#071426;--nx-blue:#1765f5;--nx-cyan:#12c9e8;--nx-paper:#f7f9fc;
+}
+body{background:#071426;color:#f4f7fc}
+.announcement{
+  min-height:38px;padding:8px 5.5%;background:#06101f;color:#d2deef;
+  font-size:11px;letter-spacing:.01em;border-bottom:1px solid rgba(135,178,225,.14)
+}
+.announcement .pulse{width:7px;height:7px;flex:0 0 7px}
+.announcement-right{font-size:10px;letter-spacing:.12em;color:#9db1ca}
+.site-header{
+  height:82px;padding:0 5.5%;background:rgba(250,252,255,.97);color:#14233a;
+  border-bottom:1px solid #e6ebf2;box-shadow:0 8px 28px rgba(3,15,35,.12)
+}
+.brand-copy strong{color:#10223b;letter-spacing:-.035em}
+.brand-copy small{color:#61738c}
+.nav{color:#43536b;font-size:13px;gap:clamp(15px,2vw,30px)}
+.nav a:not(.nav-cta):hover{color:#155ee8}
+.nav-cta{padding:12px 19px;border:0;border-radius:9px;color:white!important;background:linear-gradient(110deg,#1765f5,#087fdc);box-shadow:0 8px 18px rgba(23,101,245,.2)}
+.nav-cta span{color:#fff}
+.menu-toggle{color:#17304f}
+.hero{
+  min-height:690px;padding-top:64px;padding-bottom:38px;grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);
+  column-gap:clamp(20px,3vw,55px);background:
+  radial-gradient(ellipse at 82% 48%,rgba(20,117,255,.2),transparent 38%),
+  linear-gradient(115deg,#071426 0%,#07172c 58%,#061225 100%)
+}
+.hero-grid{opacity:.62;background-size:48px 48px;mask-image:linear-gradient(90deg,black,transparent 100%)}
+.hero-content{padding-bottom:38px}
+.eyebrow{color:#a9bfd9;font-size:10px;letter-spacing:.15em}
+.eyebrow-line{width:30px;background:#16d0ed}
+.hero h1{
+  max-width:760px;margin:22px 0 21px;font-size:clamp(43px,5.1vw,70px);
+  line-height:1.035;letter-spacing:-.065em;color:#f7faff
+}
+.gradient-text{background:linear-gradient(95deg,#16d8eb 0%,#28a7ff 48%,#5e8cff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{max-width:610px;color:#c0cde0;font-size:15px;line-height:1.82}
+.hero-actions{gap:16px;margin-top:28px}
+.button{border-radius:9px;padding:15px 21px}
+.button-primary{background:linear-gradient(105deg,#1765f5,#087ce4);box-shadow:0 10px 26px rgba(15,100,245,.25)}
+.text-link{color:#d8e4f4}
+.hero-proof{margin-top:34px}
+.proof-icon{border-color:rgba(33,202,232,.38);background:rgba(19,174,215,.08)}
+.hero-proof strong{color:#e9f3ff}
+.hero-proof small{color:#9cb0ca}
+.hero-art{
+  height:470px;min-width:0;transform:none!important;margin:0!important;
+  border:1px solid rgba(130,183,245,.23);border-radius:22px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,rgba(22,104,208,.2),transparent 65%),#07101f;
+  box-shadow:0 28px 75px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)
+}
+.hero-art:before{
+  content:"";position:absolute;z-index:0;inset:10% 7% 13%;border:1px solid rgba(113,166,231,.25);
+  border-radius:15px;background:
+  radial-gradient(circle at 18px 17px,#ff5570 0 5px,transparent 6px),
+  radial-gradient(circle at 38px 17px,#ffc34c 0 5px,transparent 6px),
+  radial-gradient(circle at 58px 17px,#17c995 0 5px,transparent 6px),
+  linear-gradient(180deg,#111e32 0 36px,transparent 36px),
+  linear-gradient(135deg,rgba(15,43,78,.94),rgba(5,14,28,.98));
+  box-shadow:0 20px 50px rgba(0,0,0,.35)
+}
+.hero-art:after{
+  content:"";position:absolute;z-index:1;left:15%;right:13%;top:25%;height:52%;
+  border-radius:8px;opacity:.88;
+  background:
+  linear-gradient(90deg,transparent 0 9%,#29c5ed 9% 10%,transparent 10% 100%),
+  repeating-linear-gradient(180deg,transparent 0 11px,rgba(81,151,220,.22) 11px 12px,transparent 12px 23px),
+  repeating-linear-gradient(90deg,rgba(70,155,245,.78) 0 26px,transparent 26px 37px,rgba(30,206,201,.7) 37px 55px,transparent 55px 68px);
+  mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.7) 80%,transparent)
+}
+.orbit,.core{display:none}
+.float-card{z-index:3;border:1px solid rgba(135,190,255,.28);background:rgba(9,25,47,.94);border-radius:12px;backdrop-filter:blur(12px)}
+.card-web{top:20%;left:1%}
+.card-growth{right:1%;bottom:18%}
+.art-caption{z-index:3;bottom:7%;color:#a9bdd4}
+.hero-console{z-index:3;bottom:0;background:rgba(5,14,28,.78);border-top:1px solid rgba(132,183,242,.16);color:#8fa8c5}
+.hero-bottom{color:#8da3bf;border-color:rgba(142,179,225,.18)}
+.intro{background:linear-gradient(180deg,#0a1a2e,#071426);border-color:rgba(142,179,225,.16)}
+.muted{color:#8297b2}
+.section-kicker{color:#50cce7}
+.intro-text p,.section-heading>p{color:#b1c1d6}
+.value-strip{border-color:rgba(142,179,225,.2);border-radius:14px;overflow:hidden;background:rgba(11,29,51,.55)}
+.value-strip>div{border-color:rgba(142,179,225,.18)}
+.value-strip strong{color:#f0f6ff}
+.value-strip small{color:#a2b4ca}
+@media(max-width:1050px){
+  .nav{gap:13px;font-size:11px}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(330px,.88fr)}
+  .hero h1{font-size:clamp(40px,5vw,58px)}
+}
+@media(max-width:760px){
+  .site-header{height:72px}
+  .nav{background:#fbfcff;color:#354760;box-shadow:0 15px 25px rgba(3,15,35,.14)}
+  .nav a{border-color:#e7edf4}
+  .nav .nav-cta{color:#fff!important}
+  .hero{min-height:0;display:flex;flex-direction:column;align-items:stretch;padding-top:58px;padding-bottom:28px;gap:18px}
+  .hero-content{padding-bottom:0}
+  .hero h1{font-size:clamp(42px,10vw,60px)}
+  .hero-copy{font-size:14px}
+  .hero-art{width:100%;height:340px;min-height:340px;margin:10px 0 0!important}
+  .card-web{top:16%;left:2%}
+  .card-growth{right:2%;bottom:16%}
+  .hero-proof{margin-top:27px}
+  .hero-bottom{margin-top:12px}
+}
+@media(max-width:480px){
+  .announcement{font-size:8px;padding-inline:5%}
+  .hero{padding-top:44px}
+  .hero h1{font-size:clamp(39px,11vw,52px)}
+  .hero-actions{align-items:stretch;flex-direction:column;gap:13px}
+  .hero-actions .button,.hero-actions .text-link{justify-content:center;text-align:center}
+  .hero-art{height:285px;min-height:285px}
+  .float-card{padding:8px 10px}
+  .float-card strong{font-size:9px}
+  .float-card small{font-size:8px}
+  .hero-bottom{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){.hero-art:before,.hero-art:after{animation:none}}
