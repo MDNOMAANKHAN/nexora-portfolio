@@ -18,11 +18,13 @@
   let busy = false;
   const lead = { active: false, step: 0, details: {} };
   const leadQuestions = [
-    { key: "name", label: "Your name", prompt: "Great. What name should our team use when contacting you?" },
-    { key: "business", label: "Business name", prompt: "Thanks. What is your business or organisation called? If you are still starting out, you can say “Not decided”." },
-    { key: "project", label: "Project type", prompt: "What would you like help with — a business website, custom web application, booking system, redesign, or something else?" },
-    { key: "goals", label: "Project goals", prompt: "What should the website or application help you achieve? Mention any important pages or features." },
-    { key: "timeframe", label: "Preferred timeframe", prompt: "When would you ideally like to get started? You can also say “Flexible” or “Not decided”." }
+    { key: "name", label: "Your name", prompt: "First, what is your name?" },
+    { key: "phone", label: "Phone number", prompt: "What phone number can our team use to contact you? Include your country code if outside India. Example only: 21989981239. Please enter your own reachable number." },
+    { key: "business", label: "Business name", prompt: "What is your business name? For example: Khan Ecommerce. If you are still planning the business, say “Not decided”." },
+    { key: "project", label: "Project type", prompt: "What do you want to build — an ecommerce website, business website, custom web app, booking system, redesign, or something else?" },
+    { key: "goals", label: "Project goals", prompt: "What products or services do you offer, and what should the website or app do? Mention useful features such as product listings, cart, online payments, customer login, order tracking or admin dashboard." },
+    { key: "timeframe", label: "Preferred timeframe", prompt: "When would you like to start or launch? You can say “As soon as possible”, give a month, or say “Flexible”." },
+    { key: "consent", label: "Contact permission", prompt: " 마지막: Do you agree that Nexora Technologies may store these enquiry details and contact you about this project on the phone number you provided? Please reply Yes or No." }
   ];
 
   const quickQuestions = [
@@ -90,7 +92,24 @@
     const question = leadQuestions[lead.step];
     const value = String(answer || "").trim();
     if (!value) return;
-    lead.details[question.key] = value;
+    if (question.key === "phone") {
+      const digits = value.replace(/[^0-9]/g, "");
+      if (digits.length < 8 || digits.length > 15) {
+        addMessage("assistant", "Please enter a valid phone number with 8–15 digits, including the country code if needed.");
+        return;
+      }
+      lead.details[question.key] = value;
+    } else if (question.key === "consent") {
+      if (!/^(yes|y|i agree|agree)$/i.test(value)) {
+        lead.active = false;
+        addMessage("assistant", "No problem. I won't save your enquiry or contact details. If you'd still like to speak with us, you can contact Nexora directly on WhatsApp.");
+        input.placeholder = "Ask another question…";
+        return;
+      }
+      lead.details[question.key] = "Yes";
+    } else {
+      lead.details[question.key] = value;
+    }
     addMessage("user", value);
     lead.step += 1;
 
@@ -139,6 +158,30 @@
     } finally {
       setBusy(false);
       input.focus();
+    }
+  }
+
+  async function saveLead() {
+    try {
+      const response = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: lead.details.name,
+          phone: lead.details.phone,
+          business: lead.details.business,
+          project: lead.details.project,
+          goals: lead.details.goals,
+          timeframe: lead.details.timeframe,
+          consent: lead.details.consent === "Yes"
+        })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Lead save failed");
+      return { ok: true, id: data.id };
+    } catch (error) {
+      console.error("Nexora lead save failed:", error);
+      return { ok: false };
     }
   }
 
