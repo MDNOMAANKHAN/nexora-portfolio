@@ -150,3 +150,14 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 @media(max-width:850px){.recommendation-shell{grid-template-columns:1fr;gap:28px}.recommendation-intro{position:static}.recommendation-intro>p{max-width:620px}}
 @media(max-width:560px){.recommendation{padding-top:58px;padding-bottom:58px}.recommendation-shell{padding:19px 14px;border-radius:19px;gap:24px}.recommendation-intro h2{font-size:clamp(35px,10vw,46px)}.recommendation-panel{padding:18px 14px;border-radius:15px}.recommendation-result{padding:17px}.recommendation-result h3{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.recommendation-field select,.recommendation-result{transition:none;animation:none}}
+
+
+/* Floating WhatsApp contact widget */
+.nexora-whatsapp-float{position:fixed;right:26px;bottom:26px;z-index:9999;width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#20c96b;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.18);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.nexora-whatsapp-float svg{position:relative;z-index:2;width:34px;height:34px;fill:currentColor}
+.nexora-whatsapp-float:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 34px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.24)}
+.nexora-whatsapp-float:focus-visible{outline:3px solid #8be8b0;outline-offset:4px}
+.nexora-whatsapp-pulse{position:absolute;inset:-7px;border:2px solid rgba(32,201,107,.58);border-radius:50%;animation:nexora-whatsapp-pulse 2.2s ease-out infinite}
+@keyframes nexora-whatsapp-pulse{0%{transform:scale(.82);opacity:.9}75%,100%{transform:scale(1.35);opacity:0}}
+@media(max-width:600px){.nexora-whatsapp-float{right:18px;bottom:20px;width:56px;height:56px}.nexora-whatsapp-float svg{width:31px;height:31px}}
+@media(prefers-reduced-motion:reduce){.nexora-whatsapp-pulse{animation:none;opacity:.45}.nexora-whatsapp-float{transition:none}}
