@@ -120,10 +120,17 @@
     }
 
     lead.active = false;
-    const summary = leadQuestions.map((item) => item.label + ": " + (lead.details[item.key] || "Not provided")).join("\n");
-    addMessage("assistant", "Thanks — your project enquiry is prepared. Here’s what will be shared with Nexora:\n\n" + summary + "\n\nTap “Continue on WhatsApp” below to review the message and send it to our team. You can still edit it in WhatsApp before sending.");
-    whatsapp.href = buildWhatsAppUrl();
-    whatsapp.textContent = "Review enquiry on WhatsApp ↗";
+    const summary = leadQuestions.filter((item) => item.key !== "consent").map((item) => item.label + ": " + (lead.details[item.key] || "Not provided")).join("\n");
+    addMessage("assistant", "Thanks! I'm securely saving your enquiry for the Nexora team.\n\n" + summary);
+    saveLead().then((result) => {
+      if (result && result.ok) {
+        addMessage("assistant", "Your enquiry has been saved successfully. Reference: " + result.id + ". The Nexora team can now follow up with you. You can also send us the details on WhatsApp.");
+      } else {
+        addMessage("assistant", "I couldn't save the enquiry just now. Please use the WhatsApp button to send the details directly to our team.");
+      }
+      whatsapp.href = buildWhatsAppUrl();
+      whatsapp.textContent = "Continue on WhatsApp ↗";
+    });
     input.placeholder = "Ask another question…";
   }
 
