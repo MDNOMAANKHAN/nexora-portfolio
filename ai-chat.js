@@ -24,7 +24,7 @@
     { key: "project", label: "Project type", prompt: "What do you want to build — an ecommerce website, business website, custom web app, booking system, redesign, or something else?" },
     { key: "goals", label: "Project goals", prompt: "What products or services do you offer, and what should the website or app do? Mention useful features such as product listings, cart, online payments, customer login, order tracking or admin dashboard." },
     { key: "timeframe", label: "Preferred timeframe", prompt: "When would you like to start or launch? You can say “As soon as possible”, give a month, or say “Flexible”." },
-    { key: "consent", label: "Contact permission", prompt: " 마지막: Do you agree that Nexora Technologies may store these enquiry details and contact you about this project on the phone number you provided? Please reply Yes or No." }
+    { key: "consent", label: "Contact permission", prompt: "One final question: Do you agree that Nexora Technologies may store these enquiry details and contact you about this project on the phone number you provided? Please reply Yes or No." }
   ];
 
   const quickQuestions = [
