@@ -2,6 +2,7 @@
 (() => {
   const host = document.getElementById('nx-assistant');
   if (!host) return;
+  host.classList.add('nx-assistant');
   const targetNumber = '917330804540';
   const steps = [
     {key:'name',type:'text',title:'First, what should we call you?',hint:'We’ll use this to personalise your enquiry.',placeholder:'Your full name',required:true},
