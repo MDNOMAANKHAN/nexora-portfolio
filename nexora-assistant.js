@@ -1,0 +1,95 @@
+/* Nexora guided project assistant: client-side only; no lead is stored or sent automatically. */
+(() => {
+  const host = document.getElementById('nx-assistant');
+  if (!host) return;
+  const targetNumber = '917330804540';
+  const steps = [
+    {key:'name',type:'text',title:'First, what should we call you?',hint:'We’ll use this to personalise your enquiry.',placeholder:'Your full name',required:true},
+    {key:'business',type:'text',title:'What is your business or brand name?',hint:'If this is a new idea, you can enter “Not started yet”.',placeholder:'Business or brand name',required:true},
+    {key:'businessType',type:'choice',title:'What best describes your business?',hint:'Choose the closest match.',options:['Retail / shop','Restaurant / food','Healthcare / clinic','Education / coaching','Professional services','Startup / personal brand','Other']},
+    {key:'service',type:'choice',title:'What would you like Nexora to help with?',hint:'Choose the service you are most interested in.',options:['Business website development','Custom web application','Booking or management system','Cloud & DevOps solutions','Digital marketing & lead generation','Website redesign or maintenance','Not sure — help me decide']},
+    {key:'budget',type:'choice',title:'What budget range are you considering?',hint:'This helps us suggest a realistic starting scope.',options:['Below ₹10,000','₹10,000 – ₹25,000','₹25,000 – ₹50,000','₹50,000 – ₹1,00,000','Above ₹1,00,000','Need guidance first']},
+    {key:'timeline',type:'choice',title:'When would you like to get started?',hint:'A rough timeline is absolutely fine.',options:['Immediately','Within 1–2 weeks','Within a month','Within 1–3 months','Just exploring']},
+    {key:'phone',type:'tel',title:'What is the best phone number to reach you?',hint:'Include your country code if you are outside India.',placeholder:'+91 98765 43210',required:true},
+    {key:'details',type:'textarea',title:'Any important features or requirements?',hint:'Tell us what you want the website or solution to do. You can also leave this blank.',placeholder:'Example: service pages, appointment booking, admin dashboard, WhatsApp enquiries…',required:false}
+  ];
+  const state = {};
+  let current = 0;
+  let selected = '';
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  host.innerHTML = `
+    <button class="nx-assistant-launcher" type="button" aria-expanded="false" aria-controls="nx-assistant-panel">
+      <span class="nx-assistant-mark" aria-hidden="true">N.</span>
+      <span class="nx-assistant-launch-copy"><strong>Project Assistant</strong><small>Let’s plan your project</small></span>
+    </button>
+    <section class="nx-assistant-panel" id="nx-assistant-panel" role="dialog" aria-modal="false" aria-label="Nexora project assistant">
+      <header class="nx-assistant-header"><span class="nx-assistant-mark" aria-hidden="true">N.</span><span class="nx-assistant-heading"><strong>Nexora Technologies</strong><small><i class="nx-assistant-online"></i>Here to help with your project</small></span><button class="nx-assistant-close" type="button" aria-label="Close assistant">×</button></header>
+      <div class="nx-assistant-progress" aria-hidden="true"><span></span></div>
+      <div class="nx-assistant-body" aria-live="polite"></div>
+      <div class="nx-assistant-foot">Your answers stay in this browser until you choose to open WhatsApp. <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a>.</div>
+    </section>`;
+  const launcher = host.querySelector('.nx-assistant-launcher');
+  const panel = host.querySelector('.nx-assistant-panel');
+  const body = host.querySelector('.nx-assistant-body');
+  const progress = host.querySelector('.nx-assistant-progress span');
+  const close = host.querySelector('.nx-assistant-close');
+  const open = () => { host.classList.add('is-open'); launcher.setAttribute('aria-expanded','true'); render(); };
+  const shut = () => { host.classList.remove('is-open'); launcher.setAttribute('aria-expanded','false'); launcher.focus(); };
+  launcher.addEventListener('click', () => host.classList.contains('is-open') ? shut() : open());
+  close.addEventListener('click', shut);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && host.classList.contains('is-open')) shut(); });
+  function render() {
+    selected = state[steps[current].key] || '';
+    const step = steps[current];
+    progress.style.width = (current / (steps.length + 1) * 100) + '%';
+    const control = step.type === 'choice'
+      ? '<div class="nx-assistant-options">' + step.options.map(option => `<button class="nx-assistant-option" type="button" data-option="${escapeHTML(option)}" aria-pressed="${selected === option}"><span>${escapeHTML(option)}</span><span aria-hidden="true">›</span></button>`).join('') + '</div>'
+      : step.type === 'textarea'
+        ? `<div class="nx-assistant-field"><label for="nx-answer">Your requirements <span>(optional)</span></label><textarea id="nx-answer" placeholder="${escapeHTML(step.placeholder)}">${escapeHTML(selected)}</textarea></div>`
+        : `<div class="nx-assistant-field"><label for="nx-answer">${step.key === 'phone' ? 'Phone number' : step.key === 'name' ? 'Your name' : 'Business name'}</label><input id="nx-answer" type="${step.type === 'tel' ? 'tel' : 'text'}" autocomplete="${step.key === 'phone' ? 'tel' : step.key === 'name' ? 'name' : 'organization'}" placeholder="${escapeHTML(step.placeholder)}" value="${escapeHTML(selected)}" ${step.required ? 'required' : ''}></div>`;
+    body.innerHTML = `<p class="nx-assistant-kicker">PROJECT DISCOVERY · STEP ${current + 1} OF ${steps.length}</p><h3 class="nx-assistant-question">${escapeHTML(step.title)}</h3><p class="nx-assistant-hint">${escapeHTML(step.hint)}</p>${control}<p class="nx-assistant-error" role="alert"></p><div class="nx-assistant-actions"><button class="nx-assistant-back" type="button" ${current === 0 ? 'hidden' : ''}>← Back</button><button class="nx-assistant-next" type="button">${current === steps.length - 1 ? 'Review enquiry' : 'Continue'} <span aria-hidden="true">→</span></button></div>`;
+    body.querySelectorAll('[data-option]').forEach(button => button.addEventListener('click', () => {
+      state[step.key] = button.dataset.option;
+      body.querySelectorAll('[data-option]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    }));
+    body.querySelector('.nx-assistant-back').addEventListener('click', () => { if (current > 0) { current--; render(); } });
+    body.querySelector('.nx-assistant-next').addEventListener('click', () => {
+      const error = body.querySelector('.nx-assistant-error');
+      if (step.type === 'choice') {
+        const choice = state[step.key];
+        if (!choice) { error.textContent = 'Please choose an option to continue.'; return; }
+      } else {
+        const field = body.querySelector('#nx-answer');
+        const value = field.value.trim();
+        if (step.required && !value) { error.textContent = 'Please complete this field before continuing.'; field.focus(); return; }
+        if (step.key === 'phone' && value.replace(/\D/g,'').length < 10) { error.textContent = 'Please enter a valid phone number.'; field.focus(); return; }
+        state[step.key] = value;
+      }
+      if (current < steps.length - 1) { current++; render(); } else renderSummary();
+    });
+    const input = body.querySelector('#nx-answer');
+    if (input) input.addEventListener('keydown', event => { if (event.key === 'Enter' && step.type !== 'textarea') { event.preventDefault(); body.querySelector('.nx-assistant-next').click(); } });
+    input?.focus({preventScroll:true});
+  }
+  function renderSummary() {
+    progress.style.width = '100%';
+    const labels = [['name','Name'],['business','Business'],['businessType','Business type'],['service','Service'],['budget','Budget'],['timeline','Timeline'],['phone','Phone'],['details','Requirements']];
+    const rows = labels.filter(([key]) => state[key]).map(([key,label]) => `<div class="nx-assistant-summary-row"><span>${label}</span><strong>${escapeHTML(state[key])}</strong></div>`).join('');
+    body.innerHTML = `<p class="nx-assistant-kicker">FINAL STEP · REVIEW</p><h3 class="nx-assistant-question">Your project enquiry is ready.</h3><p class="nx-assistant-hint">Check the details below. You can go back to make changes before opening WhatsApp.</p><div class="nx-assistant-summary">${rows}</div><div class="nx-assistant-actions"><button class="nx-assistant-back" type="button">← Edit answers</button><button class="nx-assistant-send" type="button">Open WhatsApp ↗</button></div><p class="nx-assistant-error" role="alert"></p>`;
+    body.querySelector('.nx-assistant-back').addEventListener('click', () => { current = steps.length - 1; render(); });
+    body.querySelector('.nx-assistant-send').addEventListener('click', () => {
+      const lines = [
+        'Hi Nexora Technologies! I would like to discuss a project.',
+        '',
+        ...labels.filter(([key]) => state[key]).map(([key,label]) => label + ': ' + state[key]),
+        '',
+        'I have reviewed these details and am sending this enquiry through WhatsApp.'
+      ];
+      const url = 'https://wa.me/' + targetNumber + '?text=' + encodeURIComponent(lines.join('\n'));
+      const opened = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!opened) { body.querySelector('.nx-assistant-error').textContent = 'Your browser blocked the new tab. Please allow pop-ups and try again.'; return; }
+      body.innerHTML = '<div class="nx-assistant-success"><span class="nx-assistant-success-icon">✓</span><h3>WhatsApp is ready</h3><p>Your enquiry has been prepared. Review it in WhatsApp and press <strong>Send</strong> to contact Nexora.</p><button class="nx-assistant-next" type="button">Start a new enquiry ↻</button></div>';
+      body.querySelector('button').addEventListener('click', () => { Object.keys(state).forEach(key => delete state[key]); current = 0; render(); });
+    });
+  }
+})();
