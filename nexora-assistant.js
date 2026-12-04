@@ -86,8 +86,9 @@
         'I have reviewed these details and am sending this enquiry through WhatsApp.'
       ];
       const url = 'https://wa.me/' + targetNumber + '?text=' + encodeURIComponent(lines.join('\n'));
-      const opened = window.open(url, '_blank', 'noopener,noreferrer');
+      const opened = window.open(url, '_blank');
       if (!opened) { body.querySelector('.nx-assistant-error').textContent = 'Your browser blocked the new tab. Please allow pop-ups and try again.'; return; }
+      opened.opener = null;
       body.innerHTML = '<div class="nx-assistant-success"><span class="nx-assistant-success-icon">✓</span><h3>WhatsApp is ready</h3><p>Your enquiry has been prepared. Review it in WhatsApp and press <strong>Send</strong> to contact Nexora.</p><button class="nx-assistant-next" type="button">Start a new enquiry ↻</button></div>';
       body.querySelector('button').addEventListener('click', () => { Object.keys(state).forEach(key => delete state[key]); current = 0; render(); });
     });
