@@ -33,7 +33,7 @@ if (inquiryForm) {
       const result=await response.json().catch(()=>({}));
       if(!response.ok)throw new Error(result.error||'Could not save your enquiry. Please contact us on WhatsApp.');
       const lines=['Hi Nexora Technologies, I would like to discuss a project.','','Name: '+payload.name,'Business: '+payload.business,'Contact number: '+payload.phone,payload.email?'Email: '+payload.email:'',payload.budget?'Estimated budget: '+payload.budget:'','Project type: '+payload.project,payload.details?'Project details: '+payload.details:'','Privacy notice: I have agreed that Nexora may use these details to respond to this enquiry.'].filter(Boolean);
-      window.location.href='https://wa.me/917330804540?text='+encodeURIComponent(lines.join('\\n'));
+      window.location.href='https://wa.me/917330804540?text='+encodeURIComponent(lines.join(String.fromCharCode(10)));
     } catch(error){window.alert(error.message);}
     finally{if(button){button.disabled=false;button.textContent=button.dataset.label||'Send enquiry';}}
   });
