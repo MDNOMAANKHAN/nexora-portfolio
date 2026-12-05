@@ -23,6 +23,7 @@ RULES:
 export async function onRequestPost({request,env}) {
   if (!env.AI) return json({error:"The AI assistant is not configured on this preview yet. Please use the enquiry form or WhatsApp."},503);
   if (!env.DB || !env.SESSION_SECRET) return json({error:"The assistant is temporarily unavailable. Please use the enquiry form or WhatsApp."},503);
+  if (!(request.headers.get("Content-Type")||"").includes("application/json")) return json({error:"Unsupported content type."},415);
   const origin=request.headers.get("Origin");
   if (origin && origin !== new URL(request.url).origin) return json({error:"Request origin not allowed."},403);
   let body;
