@@ -4,19 +4,18 @@ The website is a static Cloudflare Pages site. The chatbot uses Pages Functions 
 
 ## Cloudflare setup required
 
-1. Create a D1 database named `nexora-leads` in the same Cloudflare account as the Pages project.
-2. Replace `REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID` in `wrangler.toml` with its database ID.
-3. Apply `migrations/0001_create_leads.sql` using `wrangler d1 migrations apply nexora-leads --remote`.
-4. Ensure Workers AI is enabled for the account and the Pages project has the `AI` binding (configured in `wrangler.toml`).
-5. Add these Pages project secrets/variables before testing production:
+1. The D1 database `nexora-leads` has already been created in the connected Cloudflare account (database ID is recorded in `wrangler.toml`; primary location APAC).
+2. The `leads` table and indexes from `migrations/0001_create_leads.sql` have already been applied and verified.
+3. Ensure Workers AI is enabled for the account and the Cloudflare Pages project has the `AI` binding and `DB` D1 binding from `wrangler.toml`.
+4. Add these Pages project secrets/variables before testing production:
    - `WHATSAPP_TOKEN`: Meta WhatsApp Cloud API permanent/system-user access token.
    - `WHATSAPP_PHONE_NUMBER_ID`: WhatsApp Cloud API phone-number ID for the sender.
    - `WHATSAPP_TO`: destination business owner's number in international digits, without plus sign.
-6. Deploy a preview branch and test the chat, AI response, all eight fields, invalid phone, consent requirement, D1 row, and WhatsApp delivery.
+5. Deploy a preview branch and test the chat, AI response, all eight fields, invalid phone, consent requirement, D1 row, and WhatsApp delivery.
 
 ## Important WhatsApp note
 
-A `wa.me` click-to-chat link only opens a user-composed message; it cannot silently notify the business. Automated notification requires an approved WhatsApp Business Platform / Cloud API sender and credentials. The lead is stored first; WhatsApp delivery status is returned separately.
+A `wa.me` click-to-chat link only opens a user-composed message; it cannot silently notify the business. No automated WhatsApp provider, sender number or API credentials had previously been configured in the repository. This implementation therefore supports Meta WhatsApp Cloud API, but automated notifications remain inactive until a WhatsApp Business Platform sender is registered and the three secrets above are configured. The lead is stored first; WhatsApp delivery status is returned separately.
 
 ## Privacy and security
 
