@@ -14,6 +14,12 @@ on:
       - 'service-pages.css'
       - 'nexora-redesign.css'
       - 'nexora-motion.js'
+      - 'chatbot.js'
+      - 'chatbot.css'
+      - 'functions/**'
+      - 'migrations/**'
+      - 'wrangler.toml'
+      - 'docs/chatbot-setup.md'
       - 'vercel.json'
       - '.github/workflows/nexora-browser-security.yml'
       - 'tests/**'
@@ -45,6 +51,11 @@ jobs:
           node-version: '22'
       - name: Validate redesign source and preserved requirements
         run: node tests/redesign-source-smoke.mjs
+      - name: Validate chatbot and Pages Function JavaScript syntax
+        run: |
+          node --check chatbot.js
+          node --input-type=module --check < functions/api/chat.js
+          node --input-type=module --check < functions/api/leads.js
       - name: Install Chromium test runner
         run: |
           npm init -y
