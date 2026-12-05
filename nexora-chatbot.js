@@ -3,9 +3,8 @@
   const api = (path) => API_BASE + path;
   const root = document.createElement("div");
   root.innerHTML = `
-    <button class="nx-chat-launcher" type="button" aria-expanded="false" aria-controls="nx-chat-panel">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2 1-4.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 10h8M8 14h5"/></svg>
-      <span>Chat with Nexora AI</span>
+    <button class="nx-chat-launcher" type="button" aria-label="Open Nexora AI assistant" title="Chat with Nexora AI" aria-expanded="false" aria-controls="nx-chat-panel">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v5M20.5 5h7" /><rect x="8" y="12" width="32" height="27" rx="9"/><path d="M15 39v4M33 39v4M8 23H4v9h4M40 23h4v9h-4"/><path d="M17 24h.1M31 24h.1" stroke-width="3.8"/><path d="M18 31c1.7 1.8 3.7 2.7 6 2.7s4.3-.9 6-2.7"/></svg>
     </button>
     <section class="nx-chat-panel" id="nx-chat-panel" aria-label="Nexora AI assistant">
       <header class="nx-chat-head"><div class="nx-chat-avatar">N.</div><div class="nx-chat-headcopy"><strong>Nexora AI Assistant</strong><small>Business websites · Web apps · Custom software</small></div><button class="nx-chat-close" type="button" aria-label="Close chat">×</button></header>
