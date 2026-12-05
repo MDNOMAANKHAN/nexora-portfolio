@@ -52,7 +52,7 @@
     const values=Object.values(lead);
     const review=document.createElement("div"); review.className="nx-chat-review";
     const heading=document.createElement("strong"); heading.textContent="Please review your enquiry"; review.append(heading);
-    labels.forEach((label,i)=>{const line=document.createElement("div");line.textContent=label+": "+values[i];review.append(line);});
+    labels.forEach((label,i)=>{const line=document.createElement("label");line.style.cssText="display:grid;gap:4px;color:#9fc4e5;font-size:10px";line.textContent=label;const edit=document.createElement("input");edit.value=lead[fields[i][0]];edit.maxLength=1200;edit.setAttribute("aria-label","Edit "+label);edit.style.cssText="width:100%;padding:8px;border:1px solid rgba(131,179,226,.24);border-radius:8px;background:#0b1c30;color:#eff8ff;font:inherit;font-size:11px";edit.addEventListener("input",()=>{lead[fields[i][0]]=edit.value.trim();});line.append(edit);review.append(line);});
     const consent=document.createElement("label");
     const check=document.createElement("input");check.type="checkbox";check.id="nx-chat-consent";
     const text=document.createElement("span");text.textContent="I agree that Nexora Technologies may use these details to respond to my enquiry, as described in the Privacy Policy.";
@@ -72,7 +72,7 @@
       }catch(error){add(error.message||"We couldn't submit your enquiry. Please try again.","assistant","error");submit.disabled=false;submit.textContent="Try submitting again";}
     });
     review.append(submit);log.append(review);log.scrollTop=log.scrollHeight;
-    add("You can edit any answer by telling me what needs changing before you confirm.");
+    add("You can edit any field directly above. Tick the privacy consent box when you are ready, then confirm.");
   };
   const askAI = async text => {
     history.push({role:"user",content:text});
@@ -86,6 +86,11 @@
     event.preventDefault();if(busy||reviewShown)return;
     const value=input.value.trim();if(!value)return;
     input.value="";add(value,"user");
+    if(step<8 && (value.includes("?") || /^(how|what|which|can|do|does|is|are|will|when|where|why)\b/i.test(value))){
+      await askAI(value);
+      askCurrent();
+      return;
+    }
     if(step<8){
       const key=fields[step][0];
       if(!isValid(key,value)){add(key==="phone"?"Please enter a valid phone number, including the area or country code.":"Please provide a little more detail so we can record this accurately.");return;}
