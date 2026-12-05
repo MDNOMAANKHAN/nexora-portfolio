@@ -86,7 +86,7 @@
     event.preventDefault();if(busy||reviewShown)return;
     const value=input.value.trim();if(!value)return;
     input.value="";add(value,"user");
-    if(step<8 && (value.includes("?") || /^(how|what|which|can|do|does|is|are|will|when|where|why)\b/i.test(value))){
+    if(step<8 && (value.includes("?") || /^(how|what|which|can|do|does|is|are|will|when|where|why)\b/i.test(value) || /(tell me about|explain|pricing|price|services|how much|what do you|can you|do you offer|talk to someone|human support)/i.test(value))){
       await askAI(value);
       askCurrent();
       return;
