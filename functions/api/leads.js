@@ -6,8 +6,8 @@ export async function onRequestPost({request,env}){
  let d;try{d=await request.json()}catch{return json({error:"Invalid request"},400)}
  const name=clean(d.name,100),business=clean(d.business,120),phone=clean(d.phone,20),email=clean(d.email,160),budget=clean(d.budget,80),project=clean(d.project,120),details=clean(d.details,1500);
  if(!name||!business||!phone||!project||d.privacyConsent!==true)return json({error:"Complete the required fields and privacy consent."},400);
- if(!/^[+0-9()\\s.-]{7,20}$/.test(phone))return json({error:"Enter a valid contact number."},400);
- if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return json({error:"Enter a valid email address."},400);
+ if(!/^[+0-9() .-]{7,20}$/.test(phone))return json({error:"Enter a valid contact number."},400);
+ if(email){const at=email.indexOf("@");if(at<1||email.indexOf(".",at+2)<0||email.includes(" "))return json({error:"Enter a valid email address."},400);}
  const ip=request.headers.get("CF-Connecting-IP")||"unknown";
  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(env.SESSION_SECRET),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
  const digest=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(ip));
