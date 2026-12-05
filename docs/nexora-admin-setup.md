@@ -8,7 +8,7 @@ This branch adds Cloudflare Pages Functions and a D1 lead inbox. It does not dep
 - Server-side token audience, issuer, expiry and verified-email checks.
 - Signed eight-hour HttpOnly, Secure, SameSite=Lax session cookie.
 - D1 lead inbox and status updates.
-- Public enquiry API with validation and a basic per-IP throttle.
+- Public enquiry API with validation and a basic per-keyed-IP-hash throttle.
 - Website form stores the enquiry before opening the WhatsApp draft.
 
 ## Configure a Cloudflare Pages preview
@@ -25,4 +25,4 @@ This branch adds Cloudflare Pages Functions and a D1 lead inbox. It does not dep
 These endpoints are Cloudflare Pages Functions and require a Cloudflare Pages deployment with Functions enabled and D1 bound. The repository also has Vercel configuration; verify the active preview host before testing. Vercel static hosting alone will not execute these Pages Functions.
 
 ## Production hardening still required
-Add Turnstile verification and a distributed rate limiter; replace raw IP storage with keyed hashing and a retention policy; add audit logs and D1 backups. This initial dashboard manages enquiries only, not payments or financial data.
+Add Turnstile verification and a distributed rate limiter; retain the keyed IP hash only as long as the associated enquiry record is retained, then delete or anonymise it; add audit logs and D1 backups. This initial dashboard manages enquiries only, not payments or financial data.
