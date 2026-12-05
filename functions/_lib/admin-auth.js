@@ -1,5 +1,5 @@
 const te=new TextEncoder();
-const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/=/g,"").replace(/\\+/g,"-").replace(/\\//g,"_");
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
 const un64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
 export function cookie(r,n){const p=(r.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith(n+"="));return p?decodeURIComponent(p.slice(n.length+1)):"";}
 export function setCookie(n,v,a){return n+"="+encodeURIComponent(v)+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+a;}
