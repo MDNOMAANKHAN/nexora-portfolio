@@ -1,3 +1,19 @@
 import {json} from "../_lib/admin-auth.js";
-const c=(v,n)=>String(v??"").trim().slice(0,n);
-export async function onRequestPost({request,env}){if(!env.DB)return json({error:"Enquiry service unavailable. Please contact Nexora on WhatsApp."},503);if(!(request.headers.get("Content-Type")||"").includes("application/json"))return json({error:"Unsupported content type"},415);let d;try{d=await request.json()}catch{return json({error:"Invalid request"},400)}const name=c(d.name,100),business=c(d.business,120),phone=c(d.phone,20),email=c(d.email,160),budget=c(d.budget,80),project=c(d.project,120),details=c(d.details,2000);if(!name||!business||!phone||!project||d.privacyConsent!==true)return json({error:"Complete required fields and privacy consent."},400);if(!/^[+0-9()\\s.-]{7,20}$/.test(phone))return json({error:"Enter a valid contact number."},400);if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return json({error:"Enter a valid email."},400);const ip=request.headers.get("CF-Connecting-IP")||"unknown",recent=await env.DB.prepare("SELECT COUNT(*) n FROM leads WHERE ip_address=? AND created_at>datetime('now','-10 minutes')").bind(ip).first();if(Number(recent?.n||0)>=5)return json({error:"Too many enquiries. Try again later."},429);const r=await env.DB.prepare("INSERT INTO leads(name,business,phone,email,budget,project,details,status,source,ip_address) VALUES(?,?,?,?,?,?,?,'new','website-form',?)").bind(name,business,phone,email,budget,project,details,ip).run();return json({ok:true,id:r.meta?.last_row_id||null},201)}
+const clean=(v,n)=>String(v??"").trim().slice(0,n);
+export async function onRequestPost({request,env}){
+ if(!env.DB||!env.SESSION_SECRET)return json({error:"Enquiry service is unavailable. Please contact Nexora on WhatsApp."},503);
+ if(!(request.headers.get("Content-Type")||"").includes("application/json"))return json({error:"Unsupported content type"},415);
+ let d;try{d=await request.json()}catch{return json({error:"Invalid request"},400)}
+ const name=clean(d.name,100),business=clean(d.business,120),phone=clean(d.phone,20),email=clean(d.email,160),budget=clean(d.budget,80),project=clean(d.project,120),details=clean(d.details,1500);
+ if(!name||!business||!phone||!project||d.privacyConsent!==true)return json({error:"Complete the required fields and privacy consent."},400);
+ if(!/^[+0-9()\\s.-]{7,20}$/.test(phone))return json({error:"Enter a valid contact number."},400);
+ if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return json({error:"Enter a valid email address."},400);
+ const ip=request.headers.get("CF-Connecting-IP")||"unknown";
+ const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(env.SESSION_SECRET),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+ const digest=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(ip));
+ const ipHash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+ const recent=await env.DB.prepare("SELECT COUNT(*) n FROM leads WHERE ip_hash=? AND created_at>datetime('now','-10 minutes')").bind(ipHash).first();
+ if(Number(recent?.n||0)>=5)return json({error:"Too many enquiries. Please try again later."},429);
+ const result=await env.DB.prepare("INSERT INTO leads(name,business,phone,email,budget,project,details,status,source,ip_hash) VALUES(?,?,?,?,?,?,?,'new','website-form',?)").bind(name,business,phone,email,budget,project,details,ipHash).run();
+ return json({ok:true,id:result.meta?.last_row_id||null},201);
+}
