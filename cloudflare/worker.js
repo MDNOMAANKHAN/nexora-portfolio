@@ -26,7 +26,7 @@ function isAllowedOrigin(origin) {
   if (ALLOWED_ORIGINS.has(origin)) return true;
   try {
     const host = new URL(origin).hostname;
-    return /^([a-f0-9-]+\\.)?nexora-technologies-3ht\\.pages\\.dev$/i.test(host);
+    return /^([a-f0-9-]+\.)?nexora-technologies-3ht\.pages\.dev$/i.test(host);
   } catch { return false; }
 }
 function corsHeaders(origin) {
