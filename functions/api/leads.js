@@ -26,7 +26,7 @@ export async function onRequestPost({ request, env }) {
         `Requirement: ${lead.requirement}`, `Budget: ${lead.budget}`, `Timeline: ${lead.timeline}`,
         `Phone: ${lead.phone}`, `Features: ${lead.features}`, `Lead ID: ${id}`
       ].join("\\n");
-      const sent = await fetch(`https://graph.facebook.com/v21.0/${env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+      const sent = await fetch(`https://graph.facebook.com/v26.0/${env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
         method: "POST",
         headers: { "Authorization": `Bearer ${env.WHATSAPP_TOKEN}`, "Content-Type": "application/json" },
         body: JSON.stringify({ messaging_product: "whatsapp", recipient_type: "individual", to: env.WHATSAPP_TO, type: "text", text: { preview_url: false, body: message } })
