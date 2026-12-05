@@ -127,7 +127,8 @@ export default {
         const result = await env.AI.run(MODEL, {
           messages: [{ role: "system", content: BUSINESS_CONTEXT }, ...safeMessages],
           max_tokens: 700,
-          temperature: 0.25
+          temperature: 0.25,
+          response_format: { type: "json_object" }
         });
         const raw = result?.response || result?.result?.response || "";
         let parsed;
