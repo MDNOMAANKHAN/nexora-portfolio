@@ -20,7 +20,7 @@ export async function onRequestPost({request,env}){
  const recent=await env.DB.prepare("SELECT COUNT(*) n FROM leads WHERE ip_hash=? AND created_at>datetime('now','-10 minutes')").bind(ipHash).first();
  if(Number(recent?.n||0)>=5)return json({error:"Too many enquiries. Please try again later."},429);
  const id=crypto.randomUUID();
- await env.DB.prepare("INSERT INTO leads(id,name,business,business_type,requirement,budget,timeline,phone,features,consent,source,email,details,ip_hash) VALUES(?,?,?,?,?,?,?,?,?,1,?,?,?,?)")
+ await env.DB.prepare("INSERT INTO leads(id,name,business,business_type,requirement,budget,timeline,phone,features,consent,created_at,source,email,details,ip_hash) VALUES(?,?,?,?,?,?,?,?,?,1,CURRENT_TIMESTAMP,?,?,?,?)")
   .bind(id,name,business,businessType,requirement,budget,timeline,phone,features,source,email||null,details||null,ipHash).run();
  return json({ok:true,id},201);
 }
