@@ -8,7 +8,9 @@ This branch adds Cloudflare Pages Functions and a D1 lead inbox. It does not dep
 - Server-side token audience, issuer, expiry and verified-email checks.
 - Signed eight-hour HttpOnly, Secure, SameSite=Lax session cookie.
 - D1 lead inbox and status updates.
-- Public enquiry API with validation and a basic per-keyed-IP-hash throttle.\n- AI sales assistant through a Cloudflare Workers AI binding named AI.\n- Guided eight-field quote flow with consent, D1 storage and a customer-controlled WhatsApp draft.
+- Public enquiry API with validation and a basic per-keyed-IP-hash throttle.
+- AI sales assistant through a Cloudflare Workers AI binding named AI.
+- Guided eight-field quote flow with consent, D1 storage and a customer-controlled WhatsApp draft.
 - Website form stores the enquiry before opening the WhatsApp draft.
 
 ## Configure a Cloudflare Pages preview
@@ -22,7 +24,7 @@ This branch adds Cloudflare Pages Functions and a D1 lead inbox. It does not dep
 /admin/ dashboard; /api/admin/auth/google; /api/admin/auth/callback; /api/admin/session; /api/admin/logout; /api/admin/leads; /api/leads.
 
 ## Hosting caveat
-These endpoints are Cloudflare Pages Functions and require a Cloudflare Pages deployment with Functions enabled and D1 bound. The repository also has Vercel configuration; verify the active preview host before testing. Vercel static hosting alone will not execute these Pages Functions.
+These endpoints are Cloudflare Pages Functions and require a Cloudflare Pages deployment with Functions enabled, D1 bound as DB, and Workers AI bound as AI in the Preview environment. The repository also has Vercel configuration; verify the active preview host before testing. Vercel static hosting alone will not execute these Pages Functions.
 
 ## Production hardening still required
 Add Turnstile verification and a distributed rate limiter; retain the keyed IP hash only as long as the associated enquiry record is retained, then delete or anonymise it; add audit logs and D1 backups. This initial dashboard manages enquiries only, not payments or financial data.
