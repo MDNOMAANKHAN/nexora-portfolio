@@ -22,8 +22,15 @@ Return ONLY valid JSON with this shape:
 Keep existing lead values when the visitor does not change them. Use empty strings for unknown fields. Set readyForConfirmation true only when all eight fields are non-empty and the reply asks for explicit confirmation. If the visitor confirms, tell the frontend by setting readyForConfirmation true and reply that the enquiry is ready to submit. The frontend still requires the visitor to press the explicit Submit enquiry button.
 Use concise, natural English. You may understand Hindi or Telugu, but keep the same JSON structure.`;
 
+function isAllowedOrigin(origin) {
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  try {
+    const host = new URL(origin).hostname;
+    return /^([a-f0-9-]+\\.)?nexora-technologies-3ht\\.pages\\.dev$/i.test(host);
+  } catch { return false; }
+}
 function corsHeaders(origin) {
-  const allowed = ALLOWED_ORIGINS.has(origin) ? origin : "https://nexoratechnologies.website";
+  const allowed = isAllowedOrigin(origin) ? origin : "https://nexoratechnologies.website";
   return {
     "Access-Control-Allow-Origin": allowed,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -111,7 +118,7 @@ export default {
     if (request.method !== "POST" || !["/chat", "/leads"].includes(url.pathname)) {
       return json({ error: "Not found." }, 404, origin);
     }
-    if (origin && !ALLOWED_ORIGINS.has(origin)) return json({ error: "Origin not allowed." }, 403, origin);
+    if (origin && !isAllowedOrigin(origin)) return json({ error: "Origin not allowed." }, 403, origin);
     let body;
     try { body = await readJson(request); }
     catch { return json({ error: "Invalid request body." }, 400, origin); }
