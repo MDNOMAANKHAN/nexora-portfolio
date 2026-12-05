@@ -1,0 +1,1 @@
+import {admin,json,denied} from "../../_lib/admin-auth.js"; export async function onRequestGet({request,env}){const a=await admin(request,env);return a?json({authenticated:true,email:a.email}):denied();}

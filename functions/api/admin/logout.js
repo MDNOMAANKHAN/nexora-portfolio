@@ -1,0 +1,1 @@
+import {clearCookie} from "../../_lib/admin-auth.js";export async function onRequestPost(){const h=new Headers({"Content-Type":"application/json","Cache-Control":"no-store"});h.append("Set-Cookie",clearCookie("nexora_admin"));return new Response('{"ok":true}',{headers:h});}

@@ -18,38 +18,26 @@ const yearElement = document.getElementById('year');
 if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 
-/* Project enquiry: prepare a WhatsApp draft for the visitor to review */
+/* Save the website enquiry before opening the existing WhatsApp draft. */
 const inquiryForm = document.getElementById('project-inquiry');
 if (inquiryForm) {
-  inquiryForm.addEventListener('submit', (event) => {
+  inquiryForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!inquiryForm.reportValidity()) return;
-    const formData = new FormData(inquiryForm);
-    const name = String(formData.get('name') || '').trim();
-    const business = String(formData.get('business') || '').trim();
-    const phone = String(formData.get('phone') || '').trim();
-    const email = String(formData.get('email') || '').trim();
-    const budget = String(formData.get('budget') || '').trim();
-    const project = String(formData.get('project') || '').trim();
-    const details = String(formData.get('details') || '').trim();
-    const consent = formData.get('privacyConsent') === 'yes';
-    const lines = [
-      'Hi Nexora Technologies, I would like to discuss a project.',
-      '',
-      'Name: ' + name,
-      'Business: ' + business,
-      'Contact number: ' + phone,
-      email ? 'Email: ' + email : '',
-      budget ? 'Estimated budget: ' + budget : '',
-      'Project type: ' + project,
-      details ? 'Project details: ' + details : '',
-      consent ? 'Privacy notice: I have agreed that Nexora may use these details to respond to this enquiry.' : ''
-    ].filter(Boolean);
-    const url = 'https://wa.me/917330804540?text=' + encodeURIComponent(lines.join('\n'));
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const f = new FormData(inquiryForm);
+    const payload = {name:String(f.get('name')||'').trim(),business:String(f.get('business')||'').trim(),phone:String(f.get('phone')||'').trim(),email:String(f.get('email')||'').trim(),budget:String(f.get('budget')||'').trim(),project:String(f.get('project')||'').trim(),details:String(f.get('details')||'').trim(),privacyConsent:f.get('privacyConsent')==='yes'};
+    const button=inquiryForm.querySelector('[type="submit"]');
+    if(button){button.disabled=true;button.dataset.label=button.textContent;button.textContent='Sending…';}
+    try {
+      const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(result.error||'Could not save your enquiry. Please contact us on WhatsApp.');
+      const lines=['Hi Nexora Technologies, I would like to discuss a project.','','Name: '+payload.name,'Business: '+payload.business,'Contact number: '+payload.phone,payload.email?'Email: '+payload.email:'',payload.budget?'Estimated budget: '+payload.budget:'','Project type: '+payload.project,payload.details?'Project details: '+payload.details:'','Privacy notice: I have agreed that Nexora may use these details to respond to this enquiry.'].filter(Boolean);
+      window.location.href='https://wa.me/917330804540?text='+encodeURIComponent(lines.join('\\n'));
+    } catch(error){window.alert(error.message);}
+    finally{if(button){button.disabled=false;button.textContent=button.dataset.label||'Send enquiry';}}
   });
 }
-
 
 /* Fluid glass tap feedback: electric-blue contour + soft light ripple */
 (() => {
