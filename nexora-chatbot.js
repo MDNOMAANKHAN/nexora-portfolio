@@ -13,7 +13,7 @@
       <div class="nx-chat-typing nx-chat-hidden">Nexora AI is typing…</div>
       <div class="nx-chat-compose"><textarea rows="1" maxlength="1200" aria-label="Your message" placeholder="Describe what you need…"></textarea><button class="nx-chat-send" type="button" aria-label="Send message">➤</button></div>
       <p class="nx-chat-consent">Please don't share passwords, payment details or sensitive personal information. Your enquiry is only saved after you review and confirm it.</p>
-      <div class="nx-chat-confirm nx-chat-hidden"><strong>Review your enquiry</strong><div class="nx-chat-summary"></div><label><input type="checkbox" class="nx-chat-consent-check"> I agree that Nexora Technologies may save these details and share this enquiry with its team via WhatsApp to respond. Read the Privacy Policy.</label><button type="button" class="nx-chat-submit">Confirm and submit enquiry</button><div class="nx-chat-status" role="status"></div></div>
+      <div class="nx-chat-confirm nx-chat-hidden"><strong>Review your enquiry</strong><div class="nx-chat-summary"></div><label><input type="checkbox" class="nx-chat-consent-check"> I agree that Nexora Technologies may save these details and share this enquiry with its team via WhatsApp to respond. Read the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</label><button type="button" class="nx-chat-submit">Confirm and submit enquiry</button><div class="nx-chat-status" role="status"></div></div>
     </section>`;
   document.body.append(root);
   const launcher=root.querySelector(".nx-chat-launcher"),panel=root.querySelector(".nx-chat-panel"),close=root.querySelector(".nx-chat-close");
