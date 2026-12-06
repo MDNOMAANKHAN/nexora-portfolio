@@ -29,6 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="nexora-redesign.css">
+  <link rel="stylesheet" href="/chatbot.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -298,11 +299,24 @@
   <footer class="footer section-wrap"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 39V9l32 30V9" /><path d="M8 9l12 11M28 28l12 11" /></svg></span><span class="brand-copy"><strong>NEXORA</strong><small>TECHNOLOGIES</small></span></a><span>Websites · Web Apps · Business Growth</span><nav class="footer-legal" aria-label="Company and legal information"><a href="/about-nexora.html">About Nexora</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms-and-conditions.html">Terms & Conditions</a></nav><a href="#home">Back to top ↑</a><small>© <span id="year"></span> Nexora Technologies. All rights reserved.</small></footer>
   <script src="script.js"></script>
   <script src="nexora-motion.js"></script>
+  <!-- Nexora AI assistant: UI in chatbot.js, server-side Pages Functions under /functions/api. -->
+  <script src="/chatbot.js" defer></script>
 
   <a class="nexora-whatsapp-float" href="https://wa.me/917330804540?text=Hi%20Nexora%20Technologies%2C%20I%27m%20interested%20in%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Nexora Technologies on WhatsApp">
     <span class="nexora-whatsapp-pulse" aria-hidden="true"></span>
     <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.04 3.2A12.7 12.7 0 0 0 5.1 22.35L3.4 28.6l6.4-1.68A12.7 12.7 0 1 0 16.04 3.2Zm0 23.1c-1.95 0-3.86-.52-5.53-1.52l-.4-.24-3.8 1 1.02-3.7-.26-.42a10.4 10.4 0 1 1 8.97 4.88Zm5.7-7.8c-.31-.16-1.84-.91-2.13-1.02-.29-.1-.5-.16-.7.16-.21.31-.8 1.02-.98 1.23-.18.2-.36.23-.67.08-.31-.16-1.31-.49-2.5-1.55-.92-.82-1.55-1.84-1.73-2.15-.18-.31-.02-.48.14-.64.14-.14.31-.36.46-.54.15-.18.2-.31.31-.52.1-.2.05-.39-.03-.54-.08-.16-.7-1.69-.96-2.31-.25-.6-.51-.52-.7-.53h-.6c-.2 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.57s1.1 2.98 1.26 3.19c.15.2 2.17 3.31 5.26 4.64.73.31 1.3.5 1.74.64.73.23 1.4.2 1.93.12.59-.09 1.84-.75 2.1-1.48.26-.72.26-1.34.18-1.47-.08-.13-.28-.2-.59-.36Z"/></svg>
   </a>
+
+  <button class="nx-chat-launch" type="button" aria-label="Open Nexora AI assistant" aria-expanded="false" aria-controls="nx-chat-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.1A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg>
+  </button>
+  <section class="nx-chat-panel" id="nx-chat-panel" role="dialog" aria-label="Nexora AI assistant" aria-hidden="true">
+    <header class="nx-chat-head"><span class="nx-chat-mark">N.</span><div><strong>Nexora AI Assistant</strong><small>Online · Business enquiries</small></div><button class="nx-chat-close" type="button" aria-label="Close chat">×</button></header>
+    <div class="nx-chat-log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="nx-chat-quick" aria-label="Suggested questions"><button type="button" data-quick="I need a business website">Business website</button><button type="button" data-quick="I need an e-commerce website">E-commerce</button><button type="button" data-quick="I need a custom web application">Custom software</button></div>
+    <form class="nx-chat-compose"><input id="nx-chat-input" type="text" maxlength="1200" autocomplete="off" placeholder="Type your message…" aria-label="Your message"><button type="submit" aria-label="Send message">➤</button></form>
+    <p class="nx-chat-consent">Please don't share passwords, OTPs or payment details. Enquiry details are submitted only after your review and consent. <a href="/privacy-policy.html">Privacy policy</a>.</p>
+  </section>
 
 </body>
 </html>
