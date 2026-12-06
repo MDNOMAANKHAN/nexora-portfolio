@@ -13,6 +13,14 @@ if (menuToggle && nav) {
     menuToggle.setAttribute('aria-label', 'Open navigation');
     menuToggle.textContent = '☰';
   }));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !nav.classList.contains('open')) return;
+    nav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation');
+    menuToggle.textContent = '☰';
+    menuToggle.focus();
+  });
 }
 const yearElement = document.getElementById('year');
 if (yearElement) yearElement.textContent = new Date().getFullYear();
