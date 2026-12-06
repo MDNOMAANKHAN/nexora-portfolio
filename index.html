@@ -31,20 +31,21 @@
   <link rel="stylesheet" href="nexora-redesign.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="announcement"><span class="pulse"></span> WEBSITES & WEB APPLICATIONS FOR LOCAL BUSINESSES <span class="announcement-right">HYDERABAD · INDIA</span></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Nexora Technologies home">
       <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 39V9l32 30V9" /><path d="M8 9l12 11M28 28l12 11" /></svg></span>
       <span class="brand-copy"><strong>NEXORA</strong><small>TECHNOLOGIES</small></span>
     </a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav" id="nav">
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav" type="button">☰</button>
+    <nav class="nav" id="nav" aria-label="Main navigation">
       <a href="#solutions">Solutions</a><a href="#solution-finder">Project Advisor</a><a href="#work">Live Demos</a><a href="#services">Services</a><a href="#process">How We Work</a><a href="#testimonials">Testimonials</a>
       <a class="nav-cta" href="#contact">Let's Talk <span>↗</span></a>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero section-wrap" id="home">
       <div class="hero-grid"></div>
       <div class="hero-content">
