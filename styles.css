@@ -826,3 +826,19 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 @media(prefers-reduced-motion:reduce){
   .testimonial-card{transition:none}
 }
+
+
+/* Restore the shared page gutters on Project Scope and Testimonials.
+   Their section-specific padding previously reset horizontal padding to zero. */
+.project-packages,
+.testimonials{
+  padding-left:8%;
+  padding-right:8%;
+}
+@media(max-width:900px){
+  .project-packages,
+  .testimonials{
+    padding-left:6%;
+    padding-right:6%;
+  }
+}
