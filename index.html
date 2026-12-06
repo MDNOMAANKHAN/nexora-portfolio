@@ -29,6 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="nexora-redesign.css">
+  <link rel="stylesheet" href="ai-chat.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -298,6 +299,38 @@
   <footer class="footer section-wrap"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 39V9l32 30V9" /><path d="M8 9l12 11M28 28l12 11" /></svg></span><span class="brand-copy"><strong>NEXORA</strong><small>TECHNOLOGIES</small></span></a><span>Websites · Web Apps · Business Growth</span><nav class="footer-legal" aria-label="Company and legal information"><a href="/about-nexora.html">About Nexora</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms-and-conditions.html">Terms & Conditions</a></nav><a href="#home">Back to top ↑</a><small>© <span id="year"></span> Nexora Technologies. All rights reserved.</small></footer>
   <script src="script.js"></script>
   <script src="nexora-motion.js"></script>
+  <script src="ai-chat.js" defer></script>
+
+  <div class="nexora-ai-root" id="nexora-ai-chat">
+    <section class="nexora-ai-panel" id="nexora-ai-panel" aria-label="Nexora AI chat" hidden>
+      <header class="nexora-ai-header">
+        <span class="nexora-ai-avatar" aria-hidden="true">N.</span>
+        <span class="nexora-ai-heading">
+          <strong>Nexora AI Assistant</strong>
+          <small><span class="nexora-ai-online" aria-hidden="true"></span>Here to help with your project</small>
+        </span>
+        <button class="nexora-ai-close" type="button" aria-label="Close chat">×</button>
+      </header>
+      <div class="nexora-ai-messages" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="nexora-ai-message is-assistant" role="listitem">
+          <p>Hi! I'm Nexora AI. I can help you explore our websites, custom web apps, booking systems and support services. What are you planning to build?</p>
+        </div>
+      </div>
+      <div class="nexora-ai-suggestions" aria-label="Common questions"></div>
+      <form class="nexora-ai-form">
+        <textarea class="nexora-ai-input" rows="1" maxlength="1200" placeholder="Ask about your project…" aria-label="Your message" required></textarea>
+        <button class="nexora-ai-send" type="submit" aria-label="Send message">↑</button>
+      </form>
+      <footer class="nexora-ai-footer">
+        <span class="nexora-ai-status" aria-live="polite">Usually replies in a few seconds</span>
+        <a class="nexora-ai-whatsapp" href="https://wa.me/917330804540" target="_blank" rel="noopener noreferrer">Continue on WhatsApp ↗</a>
+      </footer>
+    </section>
+    <button class="nexora-ai-toggle" type="button" aria-controls="nexora-ai-panel" aria-expanded="false" aria-label="Open Nexora AI chat">
+      <span class="nexora-ai-toggle-label">Ask Nexora AI</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 10h7M8.5 13.5h4.5"/></svg>
+    </button>
+  </div>
 
   <a class="nexora-whatsapp-float" href="https://wa.me/917330804540?text=Hi%20Nexora%20Technologies%2C%20I%27m%20interested%20in%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Nexora Technologies on WhatsApp">
     <span class="nexora-whatsapp-pulse" aria-hidden="true"></span>
