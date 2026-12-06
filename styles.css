@@ -842,3 +842,12 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
     padding-right:6%;
   }
 }
+
+
+/* Small usability and accessibility refinements; preserve Nexora's existing visual identity. */
+.skip-link{position:fixed;z-index:200;top:12px;left:12px;transform:translateY(-160%);padding:11px 16px;border:1px solid var(--cyan);border-radius:6px;background:#0b1b30;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 24px #0008}
+.skip-link:focus{transform:translateY(0);outline:2px solid #fff;outline-offset:3px}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #58dfff;outline-offset:4px}
+main:focus{outline:none}
+.nav a,.footer a,.contact-details a{text-underline-offset:4px}
+@media(max-width:680px){.nav a:focus-visible{outline-offset:-2px}.menu-toggle{min-width:44px;min-height:44px;display:grid;place-items:center}}
