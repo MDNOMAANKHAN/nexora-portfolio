@@ -826,3 +826,15 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 @media(prefers-reduced-motion:reduce){
   .testimonial-card{transition:none}
 }
+
+/* Premium testimonial demo cards */
+.testimonial-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.testimonial-card{min-height:320px}
+.testimonial-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.testimonial-demo-tag{display:inline-flex;align-items:center;padding:6px 9px;border:1px solid rgba(105,195,255,.28);border-radius:999px;background:rgba(33,116,204,.12);color:#9bdfff;font:700 8px var(--display);letter-spacing:.14em}
+.testimonial-service-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(104,195,255,.25);border-radius:11px;background:rgba(38,128,255,.12);color:#8edfff;font-size:16px}
+.testimonial-card h3{margin-top:17px}
+.testimonial-card>p{font-size:12px;line-height:1.85}
+.testimonial-meta{padding-top:25px}
+@media(max-width:900px){.testimonial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.testimonial-grid{grid-template-columns:1fr}.testimonial-card{min-height:260px}}
