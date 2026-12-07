@@ -51,3 +51,14 @@
 .nx-assistant-success p{margin:9px 0 17px;color:#63748a;font-size:11px;line-height:1.65}
 @media(max-width:520px){.nx-assistant{right:14px;bottom:94px}.nx-assistant-panel{position:fixed;right:10px;bottom:88px;width:calc(100vw - 20px);max-height:calc(100dvh - 112px);border-radius:19px}.nx-assistant-launcher{width:62px;height:62px;padding:0}.nx-assistant-mark{width:35px;height:35px}.nx-assistant-body{padding:16px}.nx-assistant-question{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.nx-assistant *{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* AI-first launcher identity and attention indicator */
+.nx-assistant-launcher .nx-assistant-mark{width:43px;height:43px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;color:#eaf8ff;box-shadow:none}
+.nx-assistant-launcher .nx-assistant-mark svg{width:31px;height:31px;display:block;filter:drop-shadow(0 0 7px rgba(91,205,255,.55))}
+.nx-assistant-launcher::after{content:none}
+.nx-assistant-notification{position:absolute;top:1px;right:1px;width:13px;height:13px;border:2px solid #071a33;border-radius:50%;background:#ff344f;box-shadow:0 0 0 3px rgba(255,52,79,.16),0 0 12px rgba(255,52,79,.75);pointer-events:none}
+.nx-assistant-notification::after{content:"";position:absolute;inset:-5px;border:1px solid rgba(255,52,79,.65);border-radius:50%;animation:nx-assistant-dot-pulse 1.8s ease-out infinite}
+.nx-assistant-launcher:hover .nx-assistant-notification{transform:scale(.92)}
+@keyframes nx-assistant-dot-pulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.nx-assistant-notification::after{animation:none}}
