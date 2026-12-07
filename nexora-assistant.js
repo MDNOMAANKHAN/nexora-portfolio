@@ -1,4 +1,4 @@
-/* Nexora guided project assistant: client-side only; no lead is stored or sent automatically. */
+/* Nexora guided project assistant. Lead notifications are sent server-side; Meta credentials never enter the browser. */
 (() => {
   const host = document.getElementById('nx-assistant');
   if (!host) return;
@@ -19,18 +19,13 @@
   let selected = '';
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   host.innerHTML = `
-    <button class="nx-assistant-launcher" type="button" aria-expanded="false" aria-controls="nx-assistant-panel">
-      <span class="nx-assistant-mark" aria-hidden="true">N.</span>
-      <span class="nx-assistant-launch-copy"><strong>Project Assistant</strong><small>Let’s plan your project</small></span>
-    </button>
+    <button class="nx-assistant-launcher" type="button" aria-expanded="false" aria-controls="nx-assistant-panel"><span class="nx-assistant-mark" aria-hidden="true">N.</span><span class="nx-assistant-launch-copy"><strong>Project Assistant</strong><small>Let’s plan your project</small></span></button>
     <section class="nx-assistant-panel" id="nx-assistant-panel" role="dialog" aria-modal="false" aria-label="Nexora project assistant">
       <header class="nx-assistant-header"><span class="nx-assistant-mark" aria-hidden="true">N.</span><span class="nx-assistant-heading"><strong>Nexora Technologies</strong><small><i class="nx-assistant-online"></i>Here to help with your project</small></span><button class="nx-assistant-close" type="button" aria-label="Close assistant">×</button></header>
-      <div class="nx-assistant-progress" aria-hidden="true"><span></span></div>
-      <div class="nx-assistant-body" aria-live="polite"></div>
-      <div class="nx-assistant-foot">Your answers stay in this browser until you choose to open WhatsApp. <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a>.</div>
+      <div class="nx-assistant-progress" aria-hidden="true"><span></span></div><div class="nx-assistant-body" aria-live="polite"></div>
+      <div class="nx-assistant-foot">Your answers are sent to Nexora when you submit this enquiry. <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a>.</div>
     </section>`;
   const launcher = host.querySelector('.nx-assistant-launcher');
-  const panel = host.querySelector('.nx-assistant-panel');
   const body = host.querySelector('.nx-assistant-body');
   const progress = host.querySelector('.nx-assistant-progress span');
   const close = host.querySelector('.nx-assistant-close');
@@ -39,6 +34,7 @@
   launcher.addEventListener('click', () => host.classList.contains('is-open') ? shut() : open());
   close.addEventListener('click', shut);
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && host.classList.contains('is-open')) shut(); });
+
   function render() {
     selected = state[steps[current].key] || '';
     const step = steps[current];
@@ -57,8 +53,7 @@
     body.querySelector('.nx-assistant-next').addEventListener('click', () => {
       const error = body.querySelector('.nx-assistant-error');
       if (step.type === 'choice') {
-        const choice = state[step.key];
-        if (!choice) { error.textContent = 'Please choose an option to continue.'; return; }
+        if (!state[step.key]) { error.textContent = 'Please choose an option to continue.'; return; }
       } else {
         const field = body.querySelector('#nx-answer');
         const value = field.value.trim();
@@ -72,26 +67,41 @@
     if (input) input.addEventListener('keydown', event => { if (event.key === 'Enter' && step.type !== 'textarea') { event.preventDefault(); body.querySelector('.nx-assistant-next').click(); } });
     input?.focus({preventScroll:true});
   }
+
   function renderSummary() {
     progress.style.width = '100%';
-    const labels = [['name','Name'],['business','Business'],['businessType','Business type'],['service','Service'],['budget','Budget'],['timeline','Timeline'],['phone','Phone'],['details','Requirements']];
+    const labels = [['name','Name'],['business','Business'],['businessType','Business type'],['service','Service'],['budget','Budget'],['timeline','Timeframe'],['phone','Phone'],['details','Requirements']];
     const rows = labels.filter(([key]) => state[key]).map(([key,label]) => `<div class="nx-assistant-summary-row"><span>${label}</span><strong>${escapeHTML(state[key])}</strong></div>`).join('');
-    body.innerHTML = `<p class="nx-assistant-kicker">FINAL STEP · REVIEW</p><h3 class="nx-assistant-question">Your project enquiry is ready.</h3><p class="nx-assistant-hint">Check the details below. You can go back to make changes before opening WhatsApp.</p><div class="nx-assistant-summary">${rows}</div><div class="nx-assistant-actions"><button class="nx-assistant-back" type="button">← Edit answers</button><button class="nx-assistant-send" type="button">Open WhatsApp ↗</button></div><p class="nx-assistant-error" role="alert"></p>`;
+    body.innerHTML = `<p class="nx-assistant-kicker">FINAL STEP · REVIEW</p><h3 class="nx-assistant-question">Your project enquiry is ready.</h3><p class="nx-assistant-hint">Check the details below. Submit to notify Nexora automatically, or edit your answers.</p><div class="nx-assistant-summary">${rows}</div><div class="nx-assistant-actions"><button class="nx-assistant-back" type="button">← Edit answers</button><button class="nx-assistant-send" type="button">Submit enquiry ↗</button></div><p class="nx-assistant-error" role="alert"></p>`;
     body.querySelector('.nx-assistant-back').addEventListener('click', () => { current = steps.length - 1; render(); });
-    body.querySelector('.nx-assistant-send').addEventListener('click', () => {
-      const lines = [
-        'Hi Nexora Technologies! I would like to discuss a project.',
-        '',
-        ...labels.filter(([key]) => state[key]).map(([key,label]) => label + ': ' + state[key]),
-        '',
-        'I have reviewed these details and am sending this enquiry through WhatsApp.'
-      ];
-      const url = 'https://wa.me/' + targetNumber + '?text=' + encodeURIComponent(lines.join('\n'));
-      const opened = window.open(url, '_blank');
-      if (!opened) { body.querySelector('.nx-assistant-error').textContent = 'Your browser blocked the new tab. Please allow pop-ups and try again.'; return; }
-      opened.opener = null;
-      body.innerHTML = '<div class="nx-assistant-success"><span class="nx-assistant-success-icon">✓</span><h3>WhatsApp is ready</h3><p>Your enquiry has been prepared. Review it in WhatsApp and press <strong>Send</strong> to contact Nexora.</p><button class="nx-assistant-next" type="button">Start a new enquiry ↻</button></div>';
-      body.querySelector('button').addEventListener('click', () => { Object.keys(state).forEach(key => delete state[key]); current = 0; render(); });
+    body.querySelector('.nx-assistant-send').addEventListener('click', async event => {
+      const button = event.currentTarget;
+      const error = body.querySelector('.nx-assistant-error');
+      button.disabled = true;
+      button.textContent = 'Sending securely…';
+      const lead = {
+        name: state.name,
+        phone: state.phone,
+        business: state.business,
+        projectType: state.service + ' (' + state.businessType + '; budget: ' + state.budget + ')',
+        requirements: state.details || 'Not provided',
+        timeframe: state.timeline
+      };
+      try {
+        const response = await fetch('/api/whatsapp-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(lead)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok) throw new Error(result.error || 'The enquiry could not be sent. Please try again.');
+        body.innerHTML = `<div class="nx-assistant-success"><span class="nx-assistant-success-icon">✓</span><h3>Enquiry received</h3><p>Your enquiry has been sent to Nexora on WhatsApp. Reference: <strong>${escapeHTML(result.leadReference)}</strong>.</p><p><a class="nx-assistant-next" href="https://wa.me/${targetNumber}?text=${encodeURIComponent('Hi Nexora Technologies, I have submitted enquiry ' + result.leadReference + ' and would like to discuss my project.')}" target="_blank" rel="noopener">Continue in WhatsApp (optional) ↗</a></p><button class="nx-assistant-back" type="button">Start a new enquiry ↻</button></div>`;
+        body.querySelector('button').addEventListener('click', () => { Object.keys(state).forEach(key => delete state[key]); current = 0; render(); });
+      } catch (err) {
+        button.disabled = false;
+        button.textContent = 'Try again ↻';
+        error.textContent = err.message || 'Unable to send your enquiry. Please try again.';
+      }
     });
   }
 })();
