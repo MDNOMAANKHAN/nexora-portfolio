@@ -840,3 +840,9 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 @media(max-width:600px){.testimonial-grid{grid-template-columns:1fr}.testimonial-card{min-height:260px}}
 
 .testimonial-rating{margin-top:15px;color:#f5c451;font-size:15px;letter-spacing:.14em;text-shadow:0 0 14px rgba(245,196,81,.16)}
+
+/* Subtle disclosure and clean review-platform-inspired presentation */
+.testimonial-sample-note{margin:20px 0 -12px;color:rgba(180,199,219,.72);font-size:10px;font-weight:400;letter-spacing:.015em;text-transform:none}
+.testimonial-sample-note span{background:#8aa8c4;box-shadow:none}
+.testimonial-card .testimonial-rating{margin:12px 0 8px;color:#f5c451;font-size:16px;letter-spacing:2px}
+.testimonial-card .testimonial-meta small{display:block;opacity:.76}
