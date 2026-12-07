@@ -161,3 +161,12 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 @keyframes nexora-whatsapp-pulse{0%{transform:scale(.82);opacity:.9}75%,100%{transform:scale(1.35);opacity:0}}
 @media(max-width:600px){.nexora-whatsapp-float{right:18px;bottom:20px;width:56px;height:56px}.nexora-whatsapp-float svg{width:31px;height:31px}}
 @media(prefers-reduced-motion:reduce){.nexora-whatsapp-pulse{animation:none;opacity:.45}.nexora-whatsapp-float{transition:none}}
+
+
+/* Scroll feedback: a subtle loading shimmer while the visitor scrolls/drags. */
+.scroll-progress{position:fixed;z-index:100;left:0;top:0;width:100%;height:2px;pointer-events:none;background:linear-gradient(90deg,#1678ff,#4ce4ff);transform:scaleX(var(--scroll-progress,0));transform-origin:left;box-shadow:0 0 10px rgba(76,228,255,.42);transition:box-shadow .18s ease,height .18s ease}
+.scroll-progress:after{content:"";position:absolute;top:0;right:0;width:18vw;max-width:220px;height:100%;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
+.is-scrolling .scroll-progress{height:3px;box-shadow:0 0 16px rgba(76,228,255,.9),0 0 30px rgba(22,120,255,.45)}
+.is-scrolling .scroll-progress:after{opacity:1;animation:nexora-scroll-shimmer .8s linear infinite}
+@keyframes nexora-scroll-shimmer{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.scroll-progress:after{animation:none!important}.is-scrolling .scroll-progress{height:2px}}

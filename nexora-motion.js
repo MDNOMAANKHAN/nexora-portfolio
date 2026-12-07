@@ -19,7 +19,16 @@
     scrollTicking = true;
     window.requestAnimationFrame(updateProgress);
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
+  let scrollStopTimer;
+  const markScrollActivity = () => {
+    root.classList.add('is-scrolling');
+    window.clearTimeout(scrollStopTimer);
+    scrollStopTimer = window.setTimeout(() => root.classList.remove('is-scrolling'), 220);
+  };
+  window.addEventListener('scroll', () => {
+    markScrollActivity();
+    onScroll();
+  }, { passive: true });
   updateProgress();
 
   if (reduce) return;
