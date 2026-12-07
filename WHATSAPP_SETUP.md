@@ -50,3 +50,7 @@ The Function sends a template message to the configured business recipient. It d
 - A test sender can only send templates available to its own WhatsApp Business Account. If `nexora_new_lead` is not available to the test WABA, use the Meta test template for smoke testing or connect the correct WABA/sender.
 - Add Cloudflare rate limiting and Turnstile protection before promoting the public endpoint to production. CORS is not an anti-bot control.
 - Do not log access tokens, customer enquiry bodies, or Meta authorization headers.
+
+## Current Preview binding note
+
+The guided /api/whatsapp-lead Function sends the approved WhatsApp template directly through Meta and does not query D1 or Workers AI. The Cloudflare Pages Preview project may retain a D1 binding named DB; if present, it must reference the existing nexora-client-leads database in this account (database ID 42d3eea4-885d-4a2f-a7ec-8212a082cc54), not an obsolete database ID. This Function does not persist enquiry records in D1; its successful response confirms that Meta accepted the WhatsApp template request.
