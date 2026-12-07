@@ -1,0 +1,102 @@
+const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {
+  status,
+  headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers }
+});
+
+export async function onRequestOptions({ request, env }) {
+  const origin = request.headers.get("Origin") || "";
+  const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((item) => item.trim()).filter(Boolean);
+  if (!allowed.includes(origin)) return new Response(null, { status: 403 });
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "86400",
+      "Vary": "Origin"
+    }
+  });
+}
+
+export async function onRequestPost({ request, env }) {
+  const origin = request.headers.get("Origin") || "";
+  const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((item) => item.trim()).filter(Boolean);
+  if (!origin || !allowed.includes(origin)) return json({ error: "Origin not allowed." }, 403);
+
+  const cors = { "Access-Control-Allow-Origin": origin, "Vary": "Origin" };
+  if (!env.WHATSAPP_ACCESS_TOKEN || !env.WHATSAPP_PHONE_NUMBER_ID || !env.WHATSAPP_RECIPIENT) {
+    return json({ error: "WhatsApp notification is not configured yet." }, 503, cors);
+  }
+
+  let input;
+  try {
+    const raw = await request.text();
+    if (raw.length > 12000) return json({ error: "Enquiry is too large." }, 413, cors);
+    input = JSON.parse(raw);
+  } catch {
+    return json({ error: "Invalid request body." }, 400, cors);
+  }
+
+  const clean = (value, max = 500) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
+  const fields = {
+    name: clean(input.name, 100),
+    phone: clean(input.phone, 40),
+    business: clean(input.business, 120),
+    projectType: clean(input.projectType, 160),
+    requirements: clean(input.requirements, 700) || "Not provided",
+    timeframe: clean(input.timeframe, 100),
+    leadReference: "NEX-" + crypto.randomUUID().replace(/-/g, "").slice(0, 10).toUpperCase()
+  };
+  if (!fields.name || !fields.phone || !fields.business || !fields.projectType || !fields.timeframe) {
+    return json({ error: "Please complete the required enquiry fields." }, 400, cors);
+  }
+
+  const version = env.WHATSAPP_API_VERSION || "v27.0";
+  const templateName = env.WHATSAPP_TEMPLATE_NAME || "nexora_new_lead";
+  const language = env.WHATSAPP_TEMPLATE_LANGUAGE || "en";
+  const payload = {
+    messaging_product: "whatsapp",
+    recipient_type: "individual",
+    to: env.WHATSAPP_RECIPIENT.replace(/\D/g, ""),
+    type: "template",
+    template: {
+      name: templateName,
+      language: { code: language },
+      components: [{
+        type: "body",
+        parameters: [
+          { type: "text", text: fields.name },
+          { type: "text", text: fields.phone },
+          { type: "text", text: fields.business },
+          { type: "text", text: fields.projectType },
+          { type: "text", text: fields.requirements },
+          { type: "text", text: fields.timeframe },
+          { type: "text", text: fields.leadReference }
+        ]
+      }]
+    }
+  };
+
+  let metaResponse;
+  try {
+    metaResponse = await fetch(`https://graph.facebook.com/${version}/${env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${env.WHATSAPP_ACCESS_TOKEN}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+  } catch {
+    return json({ error: "Could not reach WhatsApp. Please try again later." }, 502, cors);
+  }
+
+  const result = await metaResponse.json().catch(() => ({}));
+  if (!metaResponse.ok) {
+    // Do not return Meta's raw response because it may contain account details.
+    return json({ error: "WhatsApp could not accept this notification. Check the template, sender and permissions in Meta." }, 502, cors);
+  }
+
+  return json({ ok: true, leadReference: fields.leadReference, messageId: result.messages?.[0]?.id || null }, 200, cors);
+}
