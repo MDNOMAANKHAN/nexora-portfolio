@@ -58,7 +58,7 @@ export async function onRequestPost({ request, env }) {
   const payload = {
     messaging_product: "whatsapp",
     recipient_type: "individual",
-    to: env.WHATSAPP_RECIPIENT.replace(/\\D/g, ""),
+    to: env.WHATSAPP_RECIPIENT.replace(/\D/g, ""),
     type: "template",
     template: {
       name: templateName,
