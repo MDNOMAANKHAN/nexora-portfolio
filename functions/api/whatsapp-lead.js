@@ -38,7 +38,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Invalid request body." }, 400, cors);
   }
 
-  const clean = (value, max = 500) => String(value ?? "").replace(/[\\u0000-\\u001f\\u007f]/g, " ").trim().slice(0, max);
+  const clean = (value, max = 500) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
   const fields = {
     name: clean(input.name, 100),
     phone: clean(input.phone, 40),
