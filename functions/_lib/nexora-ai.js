@@ -162,7 +162,7 @@ export async function handleChat(request, env) {
       if (askedName) {
         lead.name = answer.replace(/^(?:my name is|i am|i'm|this is|call me)\s+/i, "")
           .replace(/[.!?]+$/, "").trim().replace(/\s+/g, " ")
-          .replace(/\b\\w/g, (letter) => letter.toUpperCase());
+          .replace(/\b\w/g, (letter) => letter.toUpperCase());
       } else if (askedBusinessName) {
         lead.business = answer;
       } else if (/(what kind of business|what type of business|what does your business|what industry|do you mainly sell|what products do you sell|what do you sell|other (products|fragrance))/i.test(previousAssistant)) {
