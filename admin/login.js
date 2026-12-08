@@ -16,7 +16,7 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify({ email: document.querySelector("#email").value, password: document.querySelector("#password").value })
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || "Sign-in failed.");
+    if (!response.ok) throw new Error([data.error || "Sign-in failed.", data.diagnostic ? "Diagnostic: " + data.diagnostic.stage + " (" + data.diagnostic.errorName + ")." : ""].filter(Boolean).join(" "));
     location.replace("/admin/leads.html");
   } catch (error) { message.textContent = error.message; button.disabled = false; }
 });
