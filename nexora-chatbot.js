@@ -10,7 +10,7 @@
     </button>
     <section class="nx-chat-panel" id="nx-chat-panel" aria-label="Nexora AI assistant">
       <header class="nx-chat-head"><div class="nx-chat-avatar">N.</div><div class="nx-chat-headcopy"><strong>Nexora AI Assistant</strong><small>Business websites · Web apps · Custom software</small></div><button class="nx-chat-close" type="button" aria-label="Close chat">×</button></header>
-      <div class="nx-chat-messages" aria-live="polite"><div class="nx-chat-bubble bot">Hello! Welcome to Nexora Technologies. 👋\n\nTell me what you’re hoping to build or improve. You can share details naturally, in any order—I’ll understand what I can and ask one helpful question at a time.</div></div>
+      <div class="nx-chat-messages" aria-live="polite"><div class="nx-chat-bubble bot">Hi! Welcome to Nexora Technologies. 👋\n\nI’d be happy to help with your project. First, what name should I call you?</div></div>
       <div class="nx-chat-typing nx-chat-hidden">Nexora AI is typing…</div>
       <div class="nx-chat-compose"><textarea rows="1" maxlength="1200" aria-label="Your message" placeholder="Describe what you need…"></textarea><button class="nx-chat-send" type="button" aria-label="Send message">➤</button></div>
       <p class="nx-chat-consent">Please don't share passwords, payment details or sensitive personal information. Nothing is saved until you give permission.</p>
@@ -46,8 +46,8 @@
       const response=await fetch(api("/leads"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lead,consent:true,idempotencyKey:submissionKey})});
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit your enquiry.");
       if(data.notificationStatus==="sent"){
-        status.textContent="Your enquiry is saved and the Nexora team has been notified on WhatsApp.";
-        addBubble(data.message||"Thank you. Your enquiry has been received.","bot");
+        status.textContent="Your enquiry has been received successfully.";
+        addBubble("Thank you, "+(lead.name||"there")+"! Your enquiry has been successfully submitted. Our Nexora Technologies team will review your requirements and contact you within 24 hours. We look forward to helping you bring your idea to life! 😊","bot");
         submitted=true;ready=false;submit.hidden=true;submissionKey=crypto.randomUUID();
       }else{
         status.textContent="Your enquiry is saved. WhatsApp notification is "+(data.notificationStatus||"pending")+". You can retry below.";
