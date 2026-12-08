@@ -37,7 +37,7 @@ The Preview D1 database has migrations `0002` through `0006` applied and recorde
 
 ## Password management
 
-The dashboard includes a Change password action. It requires the current password and a new password of at least 12 characters. Passwords are salted and hashed with PBKDF2-SHA-256 (310,000 iterations). Changing the password revokes existing sessions; sign in again using the new password.
+The dashboard includes a Change password action. It requires the current password and a new password of at least 12 characters. Passwords are salted and hashed with PBKDF2-SHA-256 (100,000 iterations). Changing the password revokes existing sessions; sign in again using the new password.
 
 The administrator credential is environment-specific. A password change in Preview does not change the Production password. Change it after the Production deployment as well.
 
