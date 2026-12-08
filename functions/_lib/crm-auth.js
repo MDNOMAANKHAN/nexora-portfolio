@@ -20,9 +20,9 @@ function randomBytes(length = 16) {
   return bytes;
 }
 function cookieValue(request) {
-  const cookies = request.headers.get("Cookie") || "";
-  const match = cookies.match(new RegExp("(?:^|;\\s*)" + COOKIE.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&") + "=([^;]+)"));
-  return match ? match[1] : "";
+  const cookies = (request.headers.get("Cookie") || "").split(";");
+  const entry = cookies.map((item) => item.trim()).find((item) => item.startsWith(COOKIE + "="));
+  return entry ? entry.slice(COOKIE.length + 1) : "";
 }
 function originAllowed(request) {
   const origin = request.headers.get("Origin");
@@ -42,9 +42,10 @@ export async function verifyPassword(password, salt, expectedHash) {
   try {
     const actual = await deriveKey(password, fromB64url(salt));
     const expected = fromB64url(expectedHash);
-    return actual.length === expected.length && crypto.subtle.timingSafeEqual
-      ? crypto.subtle.timingSafeEqual(actual, expected)
-      : actual.every((byte, index) => byte === expected[index]);
+    if (actual.length !== expected.length) return false;
+    let difference = 0;
+    for (let index = 0; index < actual.length; index++) difference |= actual[index] ^ expected[index];
+    return difference === 0;
   } catch { return false; }
 }
 async function signingKey(env) {
