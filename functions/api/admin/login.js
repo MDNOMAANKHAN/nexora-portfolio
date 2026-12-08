@@ -1,4 +1,4 @@
-import { crmJson, createSessionCookie, hashIp, getClientIp, requestOriginAllowed, verifyPassword } from "../../_lib/crm-auth.js";
+import { crmJson, createSessionCookie, hashPassword, hashIp, getClientIp, requestOriginAllowed, verifyPassword } from "../../_lib/crm-auth.js";
 
 const ADMIN_EMAIL = "admin@gmail.com";
 const WINDOW_SECONDS = 15 * 60;
@@ -30,9 +30,17 @@ export async function onRequestPost({ request, env }) {
       return crmJson({ error: "Too many sign-in attempts. Wait 15 minutes and try again." }, 429);
     }
 
-    const admin = await env.LEADS_DB.prepare("SELECT email, password_salt, password_hash, password_changed_at FROM crm_admin_auth WHERE id = 1").first();
-    if (!admin || admin.email !== ADMIN_EMAIL) return crmJson({ error: "Administrator account is not provisioned. Contact the site owner." }, 503);
-    if (!(await verifyPassword(password, admin.password_salt, admin.password_hash))) {
+    let admin = await env.LEADS_DB.prepare("SELECT email, password_salt, password_hash, password_changed_at FROM crm_admin_auth WHERE id = 1").first();
+    if (!admin) {
+      if (!env.CRM_INITIAL_PASSWORD) return crmJson({ error: "Administrator account is not initialized. Configure the initial password secret." }, 503);
+      if (password !== env.CRM_INITIAL_PASSWORD) return crmJson({ error: "Email or password is incorrect." }, 401);
+      const credentials = await hashPassword(password);
+      await env.LEADS_DB.prepare(
+        "INSERT OR IGNORE INTO crm_admin_auth (id, email, password_salt, password_hash, password_changed_at) VALUES (1, ?, ?, ?, ?)"
+      ).bind(ADMIN_EMAIL, credentials.salt, credentials.hash, new Date().toISOString()).run();
+      admin = await env.LEADS_DB.prepare("SELECT email, password_salt, password_hash, password_changed_at FROM crm_admin_auth WHERE id = 1").first();
+    }
+    if (!admin || admin.email !== ADMIN_EMAIL || !(await verifyPassword(password, admin.password_salt, admin.password_hash))) {
       return crmJson({ error: "Email or password is incorrect." }, 401);
     }
     await env.LEADS_DB.prepare("DELETE FROM crm_login_attempts WHERE ip_hash = ?").bind(ipHash).run();
