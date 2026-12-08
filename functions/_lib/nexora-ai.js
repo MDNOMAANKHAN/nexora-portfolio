@@ -280,10 +280,23 @@ export async function sendWhatsAppTemplate(env, lead, id) {
       headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-    if (!response.ok) return "failed";
-    const result = await response.json().catch(() => ({}));
-    return result.messages?.[0]?.id ? "sent" : "failed";
-  } catch {
+    const responseBody = await response.json().catch(() => ({}));
+    if (!response.ok || !responseBody.messages?.[0]?.id) {
+      const graphError = responseBody.error || {};
+      // Log only Meta's structured error details; never log the access token or full request.
+      console.error("[Nexora WhatsApp] Meta API rejected notification", JSON.stringify({
+        httpStatus: response.status,
+        code: graphError.code || null,
+        errorSubcode: graphError.error_subcode || null,
+        type: graphError.type || null,
+        message: graphError.message || "No message ID returned",
+        fbtraceId: graphError.fbtrace_id || null
+      }));
+      return "failed";
+    }
+    return "sent";
+  } catch (error) {
+    console.error("[Nexora WhatsApp] Notification request failed", String(error?.message || error));
     return "failed";
   }
 }
