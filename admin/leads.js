@@ -33,7 +33,9 @@ async function loadLeads() {
     state.leads = data.leads || []; state.total = data.total || 0; state.pageSize = data.pageSize || 25;
     $("#admin-email").textContent = data.admin || "Authorized administrator";
     $("#total-count").textContent = String(state.total);
-    $("#new-count").textContent = "—"; $("#qualified-count").textContent = "—"; $("#won-count").textContent = "—";
+    $("#new-count").textContent = String(data.stageCounts?.new || 0);
+    $("#qualified-count").textContent = String(data.stageCounts?.qualified || 0);
+    $("#won-count").textContent = String(data.stageCounts?.won || 0);
     renderRows();
     $("#page-label").textContent = "Page " + state.page + " · " + state.total + " enquiries";
     $("#previous").disabled = state.page <= 1;
