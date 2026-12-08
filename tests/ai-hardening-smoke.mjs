@@ -11,13 +11,18 @@ const migration = await readFile("cloudflare/migrations/0003_pages_ai_legacy_lea
 const headers = await readFile("_headers", "utf8");
 const baseline = execFileSync("git", ["show", "origin/feature/nexora-ai-chatbot:cloudflare/worker.js"], { encoding: "utf8" });
 
-const sender = (source) => source.match(/async function notifyWhatsApp\\(env, lead, id\\) \\{[\\s\\S]*?\\n\\}/)?.[0];
+const sender = (source) => {
+  const start = source.indexOf("async function notifyWhatsApp(env, lead, id) {");
+  if (start < 0) return null;
+  const end = source.indexOf("\n}", start);
+  return end < 0 ? null : source.slice(start, end + 2);
+};
 assert(sender(worker), "Existing Worker WhatsApp sender is present");
 assert.equal(sender(worker), sender(baseline), "Existing Worker WhatsApp sender remains unchanged");
 assert(frontend.includes('API_BASE + "/api" + path'), "Chatbot uses same-origin Pages API by default");
 assert(frontend.includes('fetch(api("/chat")'), "Chatbot posts to Pages chat route");
 assert(frontend.includes('fetch(api("/leads")'), "Chatbot posts to Pages lead route");
-assert(frontend.includes("consent.addEventListener(\"change\""), "Explicit consent triggers automatic lead creation");
+assert(frontend.includes('consent.addEventListener("change"'), "Explicit consent triggers automatic lead creation");
 assert(frontend.includes("idempotencyKey:submissionKey"), "Browser reuses idempotency key for retries");
 assert(!frontend.includes("nexora-ai-api.nexora-tech-api.workers.dev"), "Chatbot no longer depends on missing Worker hostname");
 assert(chatRoute.includes("handleChat") && leadRoute.includes("handleLead"), "Pages Function routes are wired");
@@ -27,7 +32,7 @@ assert(api.includes("WHATSAPP_TEMPLATE_NAME") && api.includes("WHATSAPP_TEMPLATE
 assert(api.includes("INSERT OR IGNORE INTO leads"), "Lead creation is idempotent");
 assert(api.includes("notification_status='sending'"), "Notification claim prevents concurrent duplicate sends");
 assert(api.includes("notification_status IN ('pending','failed','not_configured')"), "Failed/unconfigured notification can be retried");
-assert(migration.includes("ALTER TABLE leads ADD COLUMN business_name") === false, "Migration does not replace legacy required columns");
+assert(!migration.includes("ADD COLUMN business_name"), "Migration preserves legacy required columns");
 for (const column of ["business", "business_type", "requirement", "budget", "timeline", "features", "consent", "notification_status", "idempotency_key"]) {
   assert(migration.includes("ADD COLUMN " + column), "Migration adds " + column);
 }
