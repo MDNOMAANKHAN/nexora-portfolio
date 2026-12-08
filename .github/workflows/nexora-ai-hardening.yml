@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'cloudflare/**'
+      - 'functions/**'
+      - '_headers'
       - 'nexora-chatbot.js'
       - 'tests/ai-hardening-smoke.mjs'
       - '.github/workflows/nexora-ai-hardening.yml'
