@@ -70,6 +70,6 @@ export async function onRequestPost({ request, env }) {
       errorName: error instanceof Error ? error.name : "UnknownError",
       errorMessage: error instanceof Error ? error.message : String(error)
     });
-    return crmJson({ error: "Sign-in could not be completed. Check the CRM database migration and configuration." }, 503);
+    return crmJson({ error: "Sign-in could not be completed. Check the CRM database migration and configuration.", diagnostic: { stage, errorName: error instanceof Error ? error.name : "UnknownError" } }, 503);
   }
 }
