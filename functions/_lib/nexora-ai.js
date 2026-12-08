@@ -174,6 +174,12 @@ export async function handleChat(request, env) {
       }
     }
 
+    // Recognize a visitor volunteering the number of services even when it
+    // does not directly answer the previous website/features question.
+    if (/\\b\\d+\\s*types?\\s+services?\\b/i.test(latestUser)) {
+      lead.businessType = answer;
+    }
+
     // Recognize clear intent expressed at any point in the conversation.
     const allUserText = safeMessages.filter((m) => m.role === "user").map((m) => m.content).join(" ").toLowerCase();
     if (!lead.requirement && /\b(business|company|personal|portfolio)\s+website\b|\bwebsite\s+(for|for my|for our)\s+(business|company)\b/i.test(allUserText)) {
