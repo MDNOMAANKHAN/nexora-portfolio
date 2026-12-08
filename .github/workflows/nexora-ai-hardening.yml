@@ -34,6 +34,17 @@ jobs:
         run: node --input-type=module --check < cloudflare/worker.js
       - name: Check frontend syntax
         run: node --check nexora-chatbot.js
+      - name: Check CRM authentication and dashboard syntax
+        run: |
+          node --check functions/_middleware.js
+          node --check functions/_lib/crm-auth.js
+          node --check functions/api/admin/login.js
+          node --check functions/api/admin/session.js
+          node --check functions/api/admin/logout.js
+          node --check functions/api/admin/password.js
+          node --check functions/api/admin/leads.js
+          node --check admin/login.js
+          node --check admin/leads.js
       - name: Run AI hardening smoke tests
         run: node tests/ai-hardening-smoke.mjs
       - name: Run Lead CRM source smoke tests
