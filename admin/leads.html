@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#071b1b">
+  <title>Lead CRM | Nexora Technologies</title>
+  <link rel="stylesheet" href="/admin/leads.css">
+  <script src="/admin/leads.js" defer></script>
+</head>
+<body>
+  <main class="crm-shell">
+    <header class="crm-header">
+      <a class="brand" href="/" aria-label="Nexora Technologies home"><span class="brand-mark">N.</span><span>NEXORA <small>TECHNOLOGIES</small></span></a>
+      <div class="header-right"><span id="admin-email" class="admin-email">Secure workspace</span><a href="/" class="back-link">Back to website ↗</a></div>
+    </header>
+    <section class="crm-intro">
+      <p class="eyebrow">NEXORA / SALES WORKSPACE</p>
+      <h1>Lead management</h1>
+      <p>Keep every enquiry moving towards a successful project.</p>
+    </section>
+    <section class="stats" aria-label="Lead summary">
+      <article><span>Total enquiries</span><strong id="total-count">—</strong></article>
+      <article><span>New enquiries</span><strong id="new-count">—</strong></article>
+      <article><span>Qualified</span><strong id="qualified-count">—</strong></article>
+      <article><span>Won</span><strong id="won-count">—</strong></article>
+    </section>
+    <section class="workspace">
+      <div class="toolbar">
+        <label class="search"><span>Search</span><input id="search" type="search" placeholder="Name, phone or business" autocomplete="off"></label>
+        <label class="filter"><span>Pipeline</span><select id="status-filter"><option value="all">All leads</option><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="proposal_sent">Proposal sent</option><option value="won">Won</option><option value="lost">Lost</option></select></label>
+        <button id="refresh" class="secondary" type="button">Refresh</button>
+      </div>
+      <p id="notice" class="notice" role="status" aria-live="polite">Connecting to secure lead storage…</p>
+      <div class="table-wrap"><table><thead><tr><th>Enquiry</th><th>Contact</th><th>Service / budget</th><th>Received</th><th>Stage</th><th></th></tr></thead><tbody id="lead-rows"><tr><td colspan="6" class="empty">Loading leads…</td></tr></tbody></table></div>
+      <div class="pagination"><span id="page-label">Page 1</span><div><button id="previous" class="secondary" type="button" disabled>Previous</button><button id="next" class="secondary" type="button" disabled>Next</button></div></div>
+    </section>
+    <footer>Private Nexora workspace · Customer data is accessible only to authorized administrators.</footer>
+  </main>
+  <dialog id="lead-dialog" class="lead-dialog">
+    <form method="dialog" class="dialog-head"><div><p class="eyebrow">ENQUIRY DETAILS</p><h2 id="dialog-name">Lead</h2></div><button class="close" aria-label="Close">×</button></form>
+    <div id="dialog-contact" class="dialog-contact"></div>
+    <div class="detail-grid" id="dialog-details"></div>
+    <form id="lead-edit-form" class="edit-form">
+      <input type="hidden" id="edit-id">
+      <label>Pipeline stage<select id="edit-status"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="proposal_sent">Proposal sent</option><option value="won">Won</option><option value="lost">Lost</option></select></label>
+      <label>Follow-up date<input id="edit-followup" type="date"></label>
+      <label>Internal notes<textarea id="edit-notes" rows="4" maxlength="5000" placeholder="Call summary, requirements, next steps…"></textarea></label>
+      <button class="primary" type="submit">Save changes</button>
+      <p id="edit-message" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>
