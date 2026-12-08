@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env }) {
       return crmJson({ error: "Too many sign-in attempts. Wait 15 minutes and try again." }, 429);
     }
 
-    let admin = await env.LEADS_DB.prepare("SELECT email, password_salt, password_hash FROM crm_admin_auth WHERE id = 1").first();
+    let admin = await env.LEADS_DB.prepare("SELECT email, password_salt, password_hash, password_changed_at FROM crm_admin_auth WHERE id = 1").first();
     if (!admin) {
       if (!env.CRM_INITIAL_PASSWORD) return crmJson({ error: "Administrator account is not initialized. Configure the initial password secret." }, 503);
       if (password !== env.CRM_INITIAL_PASSWORD) return crmJson({ error: "Email or password is incorrect." }, 401);
@@ -38,13 +38,13 @@ export async function onRequestPost({ request, env }) {
       await env.LEADS_DB.prepare(
         "INSERT OR IGNORE INTO crm_admin_auth (id, email, password_salt, password_hash, password_changed_at) VALUES (1, ?, ?, ?, ?)"
       ).bind(ADMIN_EMAIL, credentials.salt, credentials.hash, new Date().toISOString()).run();
-      admin = await env.LEADS_DB.prepare("SELECT email, password_salt, password_hash FROM crm_admin_auth WHERE id = 1").first();
+      admin = await env.LEADS_DB.prepare("SELECT email, password_salt, password_hash, password_changed_at FROM crm_admin_auth WHERE id = 1").first();
     }
     if (!admin || admin.email !== ADMIN_EMAIL || !(await verifyPassword(password, admin.password_salt, admin.password_hash))) {
       return crmJson({ error: "Email or password is incorrect." }, 401);
     }
     await env.LEADS_DB.prepare("DELETE FROM crm_login_attempts WHERE ip_hash = ?").bind(ipHash).run();
-    return crmJson({ ok: true, email: ADMIN_EMAIL }, 200, { "set-cookie": await createSessionCookie(ADMIN_EMAIL, env) });
+    return crmJson({ ok: true, email: ADMIN_EMAIL }, 200, { "set-cookie": await createSessionCookie(ADMIN_EMAIL, env, admin.password_changed_at) });
   } catch {
     return crmJson({ error: "Sign-in could not be completed. Check the CRM database migration and configuration." }, 503);
   }
