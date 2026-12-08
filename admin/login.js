@@ -4,7 +4,7 @@ const message = document.querySelector("#message");
 async function checkSession() {
   try {
     const response = await fetch("/api/admin/session", { credentials: "same-origin", cache: "no-store" });
-    if (response.ok) location.replace("/dashboard");
+    if (response.ok) location.replace("/admin/leads.html");
   } catch {}
 }
 form.addEventListener("submit", async (event) => {
@@ -17,7 +17,7 @@ form.addEventListener("submit", async (event) => {
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "Sign-in failed.");
-    location.replace("/dashboard");
+    location.replace("/admin/leads.html");
   } catch (error) { message.textContent = error.message; button.disabled = false; }
 });
 checkSession();
