@@ -109,15 +109,39 @@ export async function handleChat(request, env) {
     const raw = result?.response || result?.result?.response || "";
     let parsed;
     try {
-      parsed = JSON.parse(raw.trim());
+      const jsonText = raw.trim().replace(/^\x60{3}(?:json)?\\s*/i, "").replace(/\\s*\x60{3}$/i, "");
+      parsed = JSON.parse(jsonText);
     } catch {
-      parsed = { reply: "I can help with that. Could you tell me a little more about your project?", lead: {}, readyForSubmission: false };
+      parsed = { reply: "", lead: {}, readyForSubmission: false };
     }
     const extracted = normalizeLead(parsed.lead || {});
     const lead = Object.fromEntries(FIELDS.map((key) => [key, extracted[key] || knownLead[key]]));
+
+    // Recover obvious intent from plain visitor language even if the model misses a field.
+    const latestUser = [...safeMessages].reverse().find((m) => m.role === "user")?.content || "";
+    const lowerUser = latestUser.toLowerCase();
+    if (!lead.requirement && /\\b(business|company|personal|portfolio)\\s+website\\b|\\bwebsite\\s+(for|for my|for our)\\s+(business|company)\\b/.test(lowerUser)) {
+      lead.requirement = "Business website";
+    } else if (!lead.requirement && /\\b(website|web app|web application|e-?commerce|online store|redesign)\\b/.test(lowerUser)) {
+      lead.requirement = latestUser.slice(0, FIELD_LIMITS.requirement);
+    }
+
     const complete = FIELDS.every((key) => Boolean(lead[key]));
+    let reply = clean(parsed.reply, 1400);
+    const genericReply = /could you tell me a little more about your project|tell me a little more|how can i help with your project/i.test(reply);
+    if (!reply || genericReply) {
+      if (!lead.name) reply = "Of course! What name should I call you?";
+      else if (!lead.business) reply = "Absolutely — we can help you build a professional business website. What is your business or brand called?";
+      else if (!lead.businessType) reply = "Nice! What kind of business is " + lead.business + " — for example, a clothing brand, restaurant, salon or something else?";
+      else if (!lead.requirement) reply = "Got it — you're looking for a website for " + lead.business + ". What should the website help your customers do?";
+      else if (!lead.features) reply = "For your " + lead.businessType.toLowerCase() + " website, would customers mainly need to browse your services/products, place orders online, book appointments, or contact you?";
+      else if (!lead.budget) reply = "That gives me a clearer picture. Do you have an approximate budget range in mind, or would you prefer to discuss it with our team?";
+      else if (!lead.timeline) reply = "When would you ideally like the website to be ready?";
+      else if (!lead.phone) reply = "What is the best contact number for our team to reach you about this project?";
+      else reply = "Thanks — I have the details I need. I'm submitting your enquiry to the Nexora team now.";
+    }
     return json({
-      reply: clean(parsed.reply, 1400) || "How can I help with your project?",
+      reply,
       lead,
       readyForSubmission: parsed.readyForSubmission === true && complete
     });
