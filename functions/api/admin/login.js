@@ -6,7 +6,7 @@ const MAX_ATTEMPTS = 8;
 
 export async function onRequestPost({ request, env }) {
   if (!requestOriginAllowed(request)) return crmJson({ error: "Origin not allowed." }, 403);
-  if (!env.LEADS_DB || !env.CRM_INITIAL_PASSWORD || !env.CRM_SESSION_SECRET) return crmJson({ error: "Administrator sign-in is not configured yet." }, 503);
+  if (!env.LEADS_DB || !env.CRM_SESSION_SECRET) return crmJson({ error: "Administrator sign-in is not configured yet." }, 503);
   if (!(request.headers.get("content-type") || "").includes("application/json")) return crmJson({ error: "JSON content type required." }, 415);
   let body;
   try {
@@ -32,6 +32,7 @@ export async function onRequestPost({ request, env }) {
 
     let admin = await env.LEADS_DB.prepare("SELECT email, password_salt, password_hash FROM crm_admin_auth WHERE id = 1").first();
     if (!admin) {
+      if (!env.CRM_INITIAL_PASSWORD) return crmJson({ error: "Administrator account is not initialized. Configure the initial password secret." }, 503);
       if (password !== env.CRM_INITIAL_PASSWORD) return crmJson({ error: "Email or password is incorrect." }, 401);
       const credentials = await hashPassword(password);
       await env.LEADS_DB.prepare(
