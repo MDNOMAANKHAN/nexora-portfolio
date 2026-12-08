@@ -13,9 +13,9 @@ The CRM uses its own administrator email/password login. Passwords are stored on
 Set the following as **secret** environment variables in Cloudflare Pages > nexora-technologies > Settings > Variables and Secrets for Production and Preview:
 
 - `CRM_INITIAL_PASSWORD`: one-time bootstrap password generated for the administrator.
-- `CRM_SESSION_SECRET`: random secret of at least 32 characters used to sign sessions.
+- `CRM_SESSION_SECRET`: random secret of at least 32 characters used to sign sessions. Generate one in PowerShell with `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`.
 
-The app will initialize the administrator credential on the first successful login. After the first login and after confirming the password-change flow, remove `CRM_INITIAL_PASSWORD` from the Pages environment. The stored D1 password hash remains valid and future sign-ins use that hash.
+The app initializes the administrator credential separately in each D1 environment on its first successful login. Use the same bootstrap password in Preview and Production. After testing Preview and changing the Preview password, remove `CRM_INITIAL_PASSWORD` from **Preview only**. Keep the Production bootstrap secret until the first successful Production login and password change, then remove it from **Production only**. The D1 password hashes are environment-specific and do not synchronize.
 
 Keep `LEADS_DB` bound to the intended D1 database in each environment. Production database ID is `42d3eea4-885d-4a2f-a7ec-8212a082cc54`. Preview must bind `LEADS_DB` to the Preview D1 database.
 
