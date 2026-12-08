@@ -28,6 +28,7 @@ assert(!frontend.includes("nexora-ai-api.nexora-tech-api.workers.dev"), "Chatbot
 assert(chatRoute.includes("handleChat") && leadRoute.includes("handleLead"), "Pages Function routes are wired");
 assert(api.includes("env.LEADS_DB || env.DB"), "Production and preview D1 binding names are supported");
 assert(api.includes("env.WHATSAPP_RECIPIENT || env.WHATSAPP_TO"), "Existing WhatsApp recipient variable names are supported");
+assert(api.includes("const askedName =") && api.includes("if (askedName)"), "Direct answers to the visitor-name question are captured deterministically");
 assert(api.includes("WHATSAPP_TEMPLATE_NAME") && api.includes("WHATSAPP_TEMPLATE_LANGUAGE"), "Approved WhatsApp template configuration is reused");
 assert(api.includes("INSERT OR IGNORE INTO leads"), "Lead creation is idempotent");
 assert(api.includes("notification_status='sending'"), "Notification claim prevents concurrent duplicate sends");
