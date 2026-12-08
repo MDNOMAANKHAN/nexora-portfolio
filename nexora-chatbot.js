@@ -18,7 +18,7 @@
   const launcher=root.querySelector(".nx-chat-launcher"),panel=root.querySelector(".nx-chat-panel"),close=root.querySelector(".nx-chat-close");
   const messagesEl=root.querySelector(".nx-chat-messages"),input=root.querySelector("textarea"),send=root.querySelector(".nx-chat-send"),typing=root.querySelector(".nx-chat-typing");
   const confirmBox=root.querySelector(".nx-chat-confirm"),summary=root.querySelector(".nx-chat-summary"),consent=root.querySelector(".nx-chat-consent-check"),submit=root.querySelector(".nx-chat-submit"),status=root.querySelector(".nx-chat-status");
-  let messages=[],lead={},ready=false,busy=false;
+  let messages=[],lead={},ready=false,busy=false,submissionKey=crypto.randomUUID();
   const fields=[["name","Name"],["business","Business"],["businessType","Business type"],["requirement","Requirement"],["budget","Budget"],["timeline","Timeline"],["phone","Phone"],["features","Features"]];
   function addBubble(text,role){const el=document.createElement("div");el.className="nx-chat-bubble "+role;el.textContent=text;messagesEl.append(el);messagesEl.scrollTop=messagesEl.scrollHeight;}
   function showConfirm(){summary.replaceChildren();fields.forEach(([key,label])=>{const line=document.createElement("div");const strong=document.createElement("b");strong.textContent=label+": ";line.append(strong,document.createTextNode(lead[key]||""));summary.append(line);});confirmBox.classList.remove("nx-chat-hidden");}
@@ -33,7 +33,7 @@
   }
   send.addEventListener("click",sendMessage);input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendMessage();}});
   submit.addEventListener("click",async()=>{if(busy||!ready)return;if(!consent.checked){status.textContent="Please tick the consent box before submitting.";return;}if(!API_BASE){status.textContent="The secure lead connection is not configured yet.";return;}setBusy(true);submit.disabled=true;status.textContent="Submitting securely…";
-    try{const response=await fetch(api("/leads"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lead,consent:true})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit your enquiry.");status.textContent=data.notificationStatus==="sent"?"Saved and sent to the Nexora team on WhatsApp.":"Your enquiry is saved. The WhatsApp notification connection still needs to be configured.";addBubble(data.message||"Thank you. Your enquiry has been received.","bot");submit.textContent="Enquiry submitted";submit.disabled=true;ready=false;
+    try{const response=await fetch(api("/leads"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lead,consent:true,idempotencyKey:submissionKey})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit your enquiry.");status.textContent=data.notificationStatus==="sent"?"Saved and sent to the Nexora team on WhatsApp.":"Your enquiry is saved. The WhatsApp notification connection still needs to be configured.";addBubble(data.message||"Thank you. Your enquiry has been received.","bot");submit.textContent="Enquiry submitted";submit.disabled=true;ready=false;submissionKey=crypto.randomUUID();
     }catch(error){status.textContent=error.message||"Submission failed. Please try again.";submit.disabled=false;}finally{setBusy(false);}
   });
 })();
