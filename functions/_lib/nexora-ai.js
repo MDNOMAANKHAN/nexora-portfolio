@@ -176,7 +176,7 @@ export async function handleChat(request, env) {
 
     // Recognize a visitor volunteering the number of services even when it
     // does not directly answer the previous website/features question.
-    if (/\\b\\d+\\s*types?\\s+services?\\b/i.test(latestUser)) {
+    if (/\b\d+\s*types?\s+services?\b/i.test(latestUser)) {
       lead.businessType = answer;
     }
 
