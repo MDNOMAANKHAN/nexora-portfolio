@@ -24,11 +24,13 @@ export async function onRequestGet({ request, env }) {
   const clause = where.length ? " WHERE " + where.join(" AND ") : "";
   try {
     const count = await env.LEADS_DB.prepare("SELECT COUNT(*) AS total FROM leads" + clause).bind(...values).first();
+    const stageRows = await env.LEADS_DB.prepare("SELECT crm_status, COUNT(*) AS count FROM leads GROUP BY crm_status").all();
+    const stageCounts = Object.fromEntries((stageRows.results || []).map((row) => [row.crm_status, Number(row.count || 0)]));
     const rows = await env.LEADS_DB.prepare(
       "SELECT id, created_at, name, phone, business, business_name, business_type, project_type, requirement, budget, timeline, features, source, notification_status, notification_error, crm_status, crm_notes, follow_up_at, crm_updated_at " +
       "FROM leads" + clause + " ORDER BY created_at DESC LIMIT ? OFFSET ?"
     ).bind(...values, PAGE_SIZE, (page - 1) * PAGE_SIZE).all();
-    return crmJson({ ok: true, leads: rows.results || [], total: Number(count?.total || 0), page, pageSize: PAGE_SIZE, admin: auth.email });
+    return crmJson({ ok: true, leads: rows.results || [], total: Number(count?.total || 0), stageCounts, page, pageSize: PAGE_SIZE, admin: auth.email });
   } catch {
     return crmJson({ error: "Lead records could not be loaded. Apply the CRM database migration first." }, 503);
   }
@@ -39,6 +41,9 @@ export async function onRequestPatch({ request, env }) {
   if (!auth.ok) return auth.response;
   if (!env.LEADS_DB) return crmJson({ error: "Lead database is not configured." }, 503);
 
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== new URL(request.url).origin) return crmJson({ error: "Origin not allowed." }, 403);
+  if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) return crmJson({ error: "JSON content type required." }, 415);
   let body;
   try {
     if (Number(request.headers.get("content-length") || 0) > 12000) return crmJson({ error: "Request too large." }, 413);
