@@ -18,7 +18,7 @@ assert(worker.includes('api_rate_limits'), 'D1 rate limiter must be wired into t
 assert(worker.includes('RETURNING request_count'), 'Rate limiter must read its atomic counter');
 assert(worker.includes('idempotency_key'), 'Lead insert must use the idempotency column');
 assert(worker.includes('return ALLOWED_ORIGINS.has(origin)'), 'CORS must use the exact origin allowlist');
-assert(!worker.includes('nexora-technologies-3ht\\\\.pages\\\\.dev'), 'Broad Pages wildcard must not return');
+assert(!worker.includes('nexora-technologies-3ht\\.pages\\.dev'), 'Broad Pages wildcard must not return');
 assert(frontend.includes('idempotencyKey:submissionKey'), 'Frontend must reuse an idempotency key for retries');
 assert(migration.includes('ALTER TABLE leads ADD COLUMN idempotency_key TEXT'), 'Migration must add idempotency column');
 assert(migration.includes('CREATE TABLE IF NOT EXISTS api_rate_limits'), 'Migration must add rate limit table');
