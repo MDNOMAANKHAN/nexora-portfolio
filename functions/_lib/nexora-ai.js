@@ -135,13 +135,13 @@ export async function handleChat(request, env) {
     if (!lead.name) {
       const firstVisitorReply = safeMessages.find((m) => m.role === "user")?.content?.trim() || "";
       const candidate = firstVisitorReply
-        .replace(/^(?:my name is|i am|i'm|this is|call me)\\s+/i, "")
+        .replace(/^(?:my name is|i am|i'm|this is|call me)\s+/i, "")
         .replace(/[.!?]+$/, "").trim();
-      const words = candidate.split(/\\s+/);
-      const intentWords = /\\b(need|want|looking|website|web|business|company|store|shop|app|application|price|budget|cost|hello|hi|hey|yes|no|okay|ok|thanks|thank|i|we|our|my|for|to|the|a|an)\\b/i;
+      const words = candidate.split(/\s+/);
+      const intentWords = /\b(need|want|looking|website|web|business|company|store|shop|app|application|price|budget|cost|hello|hi|hey|yes|no|okay|ok|thanks|thank|i|we|our|my|for|to|the|a|an)\b/i;
       if (candidate.length >= 2 && candidate.length <= 60 && words.length <= 3 &&
           /^[a-z][a-z .'-]*$/i.test(candidate) && !intentWords.test(candidate)) {
-        lead.name = candidate.replace(/\\s+/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+        lead.name = candidate.replace(/\s+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
       }
     }
 
@@ -165,9 +165,9 @@ export async function handleChat(request, env) {
 
     // Recognize clear intent expressed at any point in the conversation.
     const allUserText = safeMessages.filter((m) => m.role === "user").map((m) => m.content).join(" ").toLowerCase();
-    if (!lead.requirement && /\\b(business|company|personal|portfolio)\\s+website\\b|\\bwebsite\\s+(for|for my|for our)\\s+(business|company)\\b/i.test(allUserText)) {
+    if (!lead.requirement && /\b(business|company|personal|portfolio)\s+website\b|\bwebsite\s+(for|for my|for our)\s+(business|company)\b/i.test(allUserText)) {
       lead.requirement = "Business website";
-    } else if (!lead.requirement && /\\b(website|web app|web application|e-?commerce|online store|redesign)\\b/i.test(allUserText)) {
+    } else if (!lead.requirement && /\b(website|web app|web application|e-?commerce|online store|redesign)\b/i.test(allUserText)) {
       lead.requirement = latestUser.slice(0, FIELD_LIMITS.requirement);
     }
     const complete = FIELDS.every((key) => Boolean(lead[key]));
