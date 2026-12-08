@@ -150,7 +150,7 @@ export async function handleChat(request, env) {
     if (isShortAnswer && previousAssistant) {
       if (!lead.business && /(business|brand|company|salon|store|shop).{0,45}(called|name)|what'?s the name of your|what is the name of your/i.test(previousAssistant)) {
         lead.business = answer;
-      } else if (!lead.businessType && /(what kind of business|what type of business|what does your business|what industry)/i.test(previousAssistant)) {
+      } else if (!lead.businessType && /(what kind of business|what type of business|what does your business|what industry|do you mainly sell|what products do you sell|what do you sell|other (products|fragrance))/i.test(previousAssistant)) {
         lead.businessType = answer;
       } else if (!lead.budget && /(budget|how much.*invest|price range)/i.test(previousAssistant)) {
         lead.budget = answer;
@@ -158,8 +158,13 @@ export async function handleChat(request, env) {
         lead.timeline = answer;
       } else if (!lead.phone && /(phone number|contact number|best number|reach you)/i.test(previousAssistant)) {
         lead.phone = answer;
-      } else if (!lead.features && /(visitors.*do|features|functions|online|place orders|book appointments)/i.test(previousAssistant)) {
+      } else if (!lead.features && /(showcase|order and pay online|place orders|book appointments|visitors.*do|features|functions)/i.test(previousAssistant)) {
         lead.features = answer;
+        if (/\b(order|orders|ordering|buy|purchase|pay|payment|cart|checkout|online store|e-?commerce)\b/i.test(answer)) {
+          lead.requirement = "Online store";
+        } else if (/\b(showcase|display|browse|catalogue|catalog|just a website|website only)\b/i.test(answer) && !lead.requirement) {
+          lead.requirement = "Business website";
+        }
       }
     }
 
@@ -180,12 +185,21 @@ export async function handleChat(request, env) {
       const greeting = lead.name.split(" ")[0];
       reply = "Nice to meet you, " + greeting + "! What’s the name of your business or brand?";
     } else if (!lead.businessType) {
-      reply = "Got it — " + lead.business + ". What kind of business is it? For example, clothing, food, perfumes, a salon, or something else?";
-    } else if (!lead.requirement) {
-      reply = "Thanks, that helps me understand your business. What would you like us to create — a business website, an online store, a web application, or something else?";
-    } else if (!lead.features) {
+      const brand = lead.business;
+      if (/perfume|fragrance|attar|scent/i.test(brand)) {
+        reply = brand + " — nice name! Do you mainly sell perfumes, or do you also offer other fragrance products?";
+      } else {
+        reply = brand + " — nice name! What products or services does your business offer?";
+      }
+    } else if (!lead.requirement || !lead.features) {
       const type = lead.businessType.toLowerCase();
-      reply = "For your " + type + ", what would you want visitors to do on the website — explore your products or services, place orders, book appointments, or contact you?";
+      const isProductBusiness = /perfume|fragrance|attar|clothing|fashion|jewellery|jewelry|food|bakery|product|retail|shop/i.test(type);
+      const onlineAction = /salon|clinic|doctor|consult|service|restaurant|hotel|appointment/i.test(type)
+        ? "take bookings or enquiries online"
+        : "let customers place orders and pay online";
+      reply = isProductBusiness
+        ? "Got it! Are you looking for a website to showcase your " + type + ", or would you like customers to " + onlineAction + "?"
+        : "Got it! Would you prefer a website that explains your " + type + " and helps people contact you, or should visitors be able to " + onlineAction + "?";
     } else if (!lead.budget) {
       reply = "And have you set an approximate budget for this, or would you like our team to suggest an option after understanding the requirements?";
     } else if (!lead.timeline) {
@@ -198,7 +212,7 @@ export async function handleChat(request, env) {
     return json({
       reply,
       lead,
-      readyForSubmission: parsed.readyForSubmission === true && complete
+      readyForSubmission: complete
     });
   } catch {
     return json({ error: "The assistant is temporarily unavailable. Please try again shortly." }, 502);
