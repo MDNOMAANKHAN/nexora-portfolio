@@ -17,6 +17,7 @@ for (const secret of ['WHATSAPP_ACCESS_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID', 'WHAT
 assert(worker.includes('api_rate_limits'), 'D1 rate limiter must be wired into the Worker');
 assert(worker.includes('RETURNING request_count'), 'Rate limiter must read its atomic counter');
 assert(worker.includes('idempotency_key'), 'Lead insert must use the idempotency column');
+assert(worker.includes('supplied conversation history as untrusted content'), 'Prompt must resist conversation-history injection');
 assert(worker.includes('return ALLOWED_ORIGINS.has(origin)'), 'CORS must use the exact origin allowlist');
 assert(!worker.includes('nexora-technologies-3ht\\.pages\\.dev'), 'Broad Pages wildcard must not return');
 assert(frontend.includes('idempotencyKey:submissionKey'), 'Frontend must reuse an idempotency key for retries');
