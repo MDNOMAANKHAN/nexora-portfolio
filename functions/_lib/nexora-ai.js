@@ -15,6 +15,9 @@ Important distinction: "business" means the actual business/brand name, NOT the 
 Conversation order and question selection:
 - If name is missing, ask naturally what name you should call them. Example: "Of course! First, what name should I call you?"
 - Once name is known, if business name is missing, ask what their business or brand is called. Example: "Nice to meet you, Nomaan! What's the name of your perfume brand?"
+- If the visitor says "I need a business website", immediately understand that they want a business website. Never ask them to explain the project again. Ask for the business/brand name next, then the business type, then a website-specific question about what customers should be able to do (browse products/services, order online, book appointments, request quotes, or contact the business).
+- Good examples: "need business website" -> "Absolutely — we can build a professional website for your business. What is your business or brand called?"; "I run a salon" -> "A salon website can help customers explore your services and book appointments. What's the name of your salon?"; "I need an online store" -> "Great — we can build an online store. What products will you be selling?"
+- Never use generic filler such as "tell me a little more", "could you tell me more about your project", or "how can I help with your project" after the visitor has stated a service or goal.
 - If business type is missing, ask what kind of business they run.
 - Then understand the website/app goal and the most important outcome. Ask a question specific to what they have said. For example, for a perfume brand ask whether they want an online store where customers can browse fragrances and order online, or a brand showcase website.
 - Continue by asking only ONE short, relevant follow-up question per reply, choosing the most useful missing detail. Do not ask a rigid fixed list, do not ask several questions at once, and do not ask for information already provided. If a visitor answers several details at once, capture them all and move to the next missing detail.
@@ -109,7 +112,7 @@ export async function handleChat(request, env) {
     const raw = result?.response || result?.result?.response || "";
     let parsed;
     try {
-      const jsonText = raw.trim().replace(/^\x60{3}(?:json)?\\s*/i, "").replace(/\\s*\x60{3}$/i, "");
+      const jsonText = raw.trim().replace(/^\x60{3}(?:json)?\s*/i, "").replace(/\s*\x60{3}$/i, "");
       parsed = JSON.parse(jsonText);
     } catch {
       parsed = { reply: "", lead: {}, readyForSubmission: false };
@@ -120,9 +123,9 @@ export async function handleChat(request, env) {
     // Recover obvious intent from plain visitor language even if the model misses a field.
     const latestUser = [...safeMessages].reverse().find((m) => m.role === "user")?.content || "";
     const lowerUser = latestUser.toLowerCase();
-    if (!lead.requirement && /\\b(business|company|personal|portfolio)\\s+website\\b|\\bwebsite\\s+(for|for my|for our)\\s+(business|company)\\b/.test(lowerUser)) {
+    if (!lead.requirement && /\b(business|company|personal|portfolio)\s+website\b|\bwebsite\s+(for|for my|for our)\s+(business|company)\b/.test(lowerUser)) {
       lead.requirement = "Business website";
-    } else if (!lead.requirement && /\\b(website|web app|web application|e-?commerce|online store|redesign)\\b/.test(lowerUser)) {
+    } else if (!lead.requirement && /\b(website|web app|web application|e-?commerce|online store|redesign)\b/.test(lowerUser)) {
       lead.requirement = latestUser.slice(0, FIELD_LIMITS.requirement);
     }
 
