@@ -120,12 +120,18 @@ export async function handleChat(request, env) {
     const extracted = normalizeLead(parsed.lead || {});
     const lead = Object.fromEntries(FIELDS.map((key) => [key, extracted[key] || knownLead[key]]));
 
-    // Recover obvious intent from plain visitor language even if the model misses a field.
-    const latestUser = [...safeMessages].reverse().find((m) => m.role === "user")?.content || "";
+    // Deterministic answer capture: if the visitor answers the question we just
+    // asked, save that answer to the corresponding field even when the model's
+    // JSON extraction is incomplete. This prevents repeated-question loops.
+    const latestUserIndex = safeMessages.map((m) => m.role).lastIndexOf("user");
+    const latestUser = latestUserIndex >= 0 ? safeMessages[latestUserIndex].content.trim() : "";
     const lowerUser = latestUser.toLowerCase();
+    const previousAssistant = safeMessages.slice(0, latestUserIndex).reverse().find((m) => m.role === "assistant")?.content.toLowerCase() || "";
 
-    // Deterministically recover the visitor's name from the first short answer.
-    // This prevents the model from asking for a name it has already been given.
+    const answer = latestUser.slice(0, 120).trim();
+    const isShortAnswer = answer.length >= 2 && answer.length <= 120 &&
+      !/^(hi|hello|hey|ok|okay|yes|no|thanks|thank you)$/i.test(answer);
+
     if (!lead.name) {
       const firstVisitorReply = safeMessages.find((m) => m.role === "user")?.content?.trim() || "";
       const candidate = firstVisitorReply
@@ -139,13 +145,31 @@ export async function handleChat(request, env) {
       }
     }
 
-    // Capture common website intents even when the model omits them.
-    if (!lead.requirement && /\\b(business|company|personal|portfolio)\\s+website\\b|\\bwebsite\\s+(for|for my|for our)\\s+(business|company)\\b/i.test(lowerUser)) {
-      lead.requirement = "Business website";
-    } else if (!lead.requirement && /\\b(website|web app|web application|e-?commerce|online store|redesign)\\b/i.test(lowerUser)) {
-      lead.requirement = latestUser.slice(0, FIELD_LIMITS.requirement);
+    // Use the assistant's last question to interpret short natural answers.
+    // E.g. "Al-Perfume" after "What's your brand called?" is the brand name.
+    if (isShortAnswer && previousAssistant) {
+      if (!lead.business && /(business|brand|company|salon|store|shop).{0,45}(called|name)|what'?s the name of your|what is the name of your/i.test(previousAssistant)) {
+        lead.business = answer;
+      } else if (!lead.businessType && /(what kind of business|what type of business|what does your business|what industry)/i.test(previousAssistant)) {
+        lead.businessType = answer;
+      } else if (!lead.budget && /(budget|how much.*invest|price range)/i.test(previousAssistant)) {
+        lead.budget = answer;
+      } else if (!lead.timeline && /(when.*(ready|launch|start)|timeline|by when)/i.test(previousAssistant)) {
+        lead.timeline = answer;
+      } else if (!lead.phone && /(phone number|contact number|best number|reach you)/i.test(previousAssistant)) {
+        lead.phone = answer;
+      } else if (!lead.features && /(visitors.*do|features|functions|online|place orders|book appointments)/i.test(previousAssistant)) {
+        lead.features = answer;
+      }
     }
 
+    // Recognize clear intent expressed at any point in the conversation.
+    const allUserText = safeMessages.filter((m) => m.role === "user").map((m) => m.content).join(" ").toLowerCase();
+    if (!lead.requirement && /\\b(business|company|personal|portfolio)\\s+website\\b|\\bwebsite\\s+(for|for my|for our)\\s+(business|company)\\b/i.test(allUserText)) {
+      lead.requirement = "Business website";
+    } else if (!lead.requirement && /\\b(website|web app|web application|e-?commerce|online store|redesign)\\b/i.test(allUserText)) {
+      lead.requirement = latestUser.slice(0, FIELD_LIMITS.requirement);
+    }
     const complete = FIELDS.every((key) => Boolean(lead[key]));
     // The AI extracts and understands; the conversation controller chooses the
     // next missing detail. This guarantees forward movement and one question only.
