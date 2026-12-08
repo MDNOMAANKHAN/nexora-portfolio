@@ -12,6 +12,7 @@ on:
       - 'nexora-chatbot.js'
       - 'tests/ai-hardening-smoke.mjs'
       - 'tests/lead-crm-source-smoke.mjs'
+      - 'tests/crm-password-auth-smoke.mjs'
       - '.github/workflows/nexora-ai-hardening.yml'
 
 permissions:
@@ -37,3 +38,5 @@ jobs:
         run: node tests/ai-hardening-smoke.mjs
       - name: Run Lead CRM source smoke tests
         run: node tests/lead-crm-source-smoke.mjs
+      - name: Run CRM password authentication smoke tests
+        run: node tests/crm-password-auth-smoke.mjs
