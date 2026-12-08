@@ -129,9 +129,9 @@ export async function handleChat(request, env) {
     // Recover that answer deterministically before choosing the next question.
     if (!lead.name) {
       const firstVisitorReply = safeMessages.find((m) => m.role === "user")?.content?.trim() || "";
-      const compactName = firstVisitorReply.match(/^(?:my name is|i am|i'm|this is|call me)?\\s*([a-z][a-z .'-]{0,48})[.!]?$/i);
+      const compactName = firstVisitorReply.match(/^(?:my name is|i am|i'm|this is|call me)?\s*([a-z][a-z .'-]{0,48})[.!]?$/i);
       const looksLikeName = compactName && !/^(need|i need|want|looking for|business|website|hello|hi|hey|yes|no|ok|okay)$/i.test(compactName[1].trim());
-      if (looksLikeName) lead.name = compactName[1].trim().replace(/\\s+/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+      if (looksLikeName) lead.name = compactName[1].trim().replace(/\s+/g, " ").replace(/\b\\w/g, (letter) => letter.toUpperCase());
     }
     if (!lead.requirement && /\b(business|company|personal|portfolio)\s+website\b|\bwebsite\s+(for|for my|for our)\s+(business|company)\b/.test(lowerUser)) {
       lead.requirement = "Business website";
