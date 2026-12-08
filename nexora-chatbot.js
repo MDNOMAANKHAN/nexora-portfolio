@@ -1,6 +1,7 @@
 (() => {
   // Same-origin Cloudflare Pages Functions. An optional override is useful for local staging.
-  const API_BASE = (window.NEXORA_CHAT_API_BASE || "").replace(/\\/$/, "");
+  const configuredBase = window.NEXORA_CHAT_API_BASE || "";
+  const API_BASE = configuredBase.endsWith("/") ? configuredBase.slice(0, -1) : configuredBase;
   const api = (path) => API_BASE + "/api" + path;
   const root = document.createElement("div");
   root.innerHTML = `
