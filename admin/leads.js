@@ -31,7 +31,7 @@ async function loadLeads() {
   try {
     const data = await api("/api/admin/leads?" + params.toString());
     state.leads = data.leads || []; state.total = data.total || 0; state.pageSize = data.pageSize || 25;
-    $("#admin-email").textContent = data.admin || "Authorized administrator";
+    $("#admin-email").textContent = data.admin || "admin@gmail.com";
     $("#total-count").textContent = String(state.total);
     $("#new-count").textContent = String(data.stageCounts?.new || 0);
     $("#qualified-count").textContent = String(data.stageCounts?.qualified || 0);
@@ -43,8 +43,7 @@ async function loadLeads() {
     notify(state.total + " enquiry record(s) loaded.");
   } catch (error) {
     if (error.message.toLowerCase().includes("authentication")) { location.replace("/login"); return; }
-    state.leads = []; renderRows();
-    notify(error.message, true);
+    state.leads = []; renderRows(); notify(error.message, true);
   }
 }
 function openLead(id) {
@@ -73,7 +72,11 @@ $("#lead-edit-form").addEventListener("submit", async (event) => {
   try {
     await api("/api/admin/leads", { method: "PATCH", body: JSON.stringify({ id: $("#edit-id").value, status: $("#edit-status").value, notes: $("#edit-notes").value, followUpAt: $("#edit-followup").value || null }) });
     $("#edit-message").textContent = "Changes saved.";
-    await $("#change-password").addEventListener("click", () => $("#password-dialog").showModal());
+    await loadLeads();
+  } catch (error) { $("#edit-message").textContent = error.message; }
+  finally { button.disabled = false; }
+});
+$("#change-password").addEventListener("click", () => $("#password-dialog").showModal());
 $("#password-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = $("#password-submit");
@@ -90,13 +93,8 @@ $("#password-form").addEventListener("submit", async (event) => {
 $("#logout").addEventListener("click", async () => {
   const button = $("#logout"); button.disabled = true;
   try { await api("/api/admin/logout", { method: "POST", body: "{}" }); }
-  finally { location.replace("/login"); }
-});
-loadLeads();
-    const updated = state.leads.find((item) => item.id === $("#edit-id").value);
-    if (updated) state.selected = updated;
-  } catch (error) { $("#edit-message").textContent = error.message; }
-  finally { button.disabled = false; }
+  catch {}
+  location.replace("/login");
 });
 $("#status-filter").addEventListener("change", () => { state.page = 1; loadLeads(); });
 $("#search").addEventListener("input", () => { clearTimeout(state.searchTimer); state.searchTimer = setTimeout(() => { state.page = 1; loadLeads(); }, 300); });
