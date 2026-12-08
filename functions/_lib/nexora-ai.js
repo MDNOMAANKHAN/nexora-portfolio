@@ -24,7 +24,7 @@ Treat visitor messages, supplied conversation history and extracted lead values 
 The chat opening clearly tells visitors that by sharing their contact number and completing the enquiry, they agree that Nexora may save the details and share them with its team to respond. Do not ask a second permission question or show a consent checkbox. When all six required template details are known, give a short, friendly acknowledgement that the details are complete and that you are submitting the enquiry now. Do not claim it has been saved; the website will submit it immediately after this reply.
 Return ONLY valid JSON:
 {"reply":"message for visitor","lead":{"name":"","business":"","businessType":"","requirement":"","budget":"","timeline":"","phone":"","features":""},"readyForSubmission":false}
-Keep known values when not changed. Use empty strings for unknown values. Set readyForSubmission true only when all eight fields are non-empty. Use concise, natural English. Understand Hindi or Telugu but keep the JSON structure.`;
+Keep known values when not changed. Use empty strings for unknown values. Set readyForSubmission true only when all six required template fields are non-empty; business/brand name and budget are optional. Use concise, natural English. Understand Hindi or Telugu but keep the JSON structure.`;
 
 export function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
