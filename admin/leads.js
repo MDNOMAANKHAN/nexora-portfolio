@@ -42,7 +42,7 @@ async function loadLeads() {
     $("#next").disabled = state.page * state.pageSize >= state.total;
     notify(state.total + " enquiry record(s) loaded.");
   } catch (error) {
-    if (error.message.toLowerCase().includes("authentication")) { location.replace("/login"); return; }
+    if (error.message.toLowerCase().includes("authentication")) { location.replace("/admin/login.html"); return; }
     state.leads = []; renderRows(); notify(error.message, true);
   }
 }
@@ -87,7 +87,7 @@ $("#password-form").addEventListener("submit", async (event) => {
     const response = await api("/api/admin/password", { method: "PATCH", body: JSON.stringify({ currentPassword: $("#current-password").value, newPassword: next }) });
     $("#password-message").textContent = response.message || "Password updated.";
     $("#password-form").reset();
-    location.replace("/login");
+    location.replace("/admin/login.html");
   } catch (error) { $("#password-message").textContent = error.message; }
   finally { button.disabled = false; }
 });
@@ -95,7 +95,7 @@ $("#logout").addEventListener("click", async () => {
   const button = $("#logout"); button.disabled = true;
   try { await api("/api/admin/logout", { method: "POST", body: "{}" }); }
   catch {}
-  location.replace("/login");
+  location.replace("/admin/login.html");
 });
 $("#status-filter").addEventListener("change", () => { state.page = 1; loadLeads(); });
 $("#search").addEventListener("input", () => { clearTimeout(state.searchTimer); state.searchTimer = setTimeout(() => { state.page = 1; loadLeads(); }, 300); });
