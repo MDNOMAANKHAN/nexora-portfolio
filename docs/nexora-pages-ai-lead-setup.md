@@ -7,6 +7,10 @@ The website uses same-origin Pages Functions at `/api/chat` and `/api/leads`. Th
 - D1 binding named `LEADS_DB` in Production. Preview may use `DB`; the code accepts either name.
 - Existing WhatsApp variables are read without changing names: `WHATSAPP_ACCESS_TOKEN` (encrypted secret), `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_RECIPIENT`, `WHATSAPP_TEMPLATE_NAME`, `WHATSAPP_TEMPLATE_LANGUAGE`, and `WHATSAPP_API_VERSION`.
 
+## Preview isolation
+
+Cloudflare Preview uses the separate D1 database `nexora-leads-preview` (UUID `cbadde06-4841-45be-9246-5788bbed620c`). Production remains attached to the existing database. The Preview WhatsApp access-token variable is currently empty; add it as an encrypted Preview secret before testing message delivery.
+
 ## Database migration
 The live D1 database has the original columns `business_name`, `project_type`, `goals`, and `timeframe` as required fields. The new API writes both those compatibility columns and the new normalized columns. Apply `cloudflare/migrations/0003_pages_ai_legacy_leads.sql` once to the target database before enabling lead submissions. It is additive and does not update or delete existing rows. Back up D1 before applying it.
 
