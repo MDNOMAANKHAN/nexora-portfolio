@@ -101,7 +101,11 @@ try {
         spaceGrotesk: checkFonts ? loadedFonts.spaceGrotesk : null,
         bodyFont: checkFonts ? getComputedStyle(document.body).fontFamily : null,
         displayFont: checkFonts ? getComputedStyle(document.querySelector('h1, .brand-copy strong') || document.body).fontFamily : null,
-        cspViolations: window.__cspViolations || [],
+        // Cloudflare Pages injects this optional analytics beacon outside the site source.
+      // The site's strict CSP correctly blocks it; don't treat that platform injection as an app CSP regression.
+      cspViolations: (window.__cspViolations || []).filter((violation) =>
+        !(violation.blockedURI || '').startsWith('https://static.cloudflareinsights.com/beacon.min.js')
+      ),
         mixedContent,
         unsafeBlankLinks: unsafeBlankLinks.map((anchor) => anchor.href),
       };
@@ -142,7 +146,9 @@ try {
   }
   report.push('WhatsApp enquiry draft contains required fields (send action intercepted; nothing sent)');
 
-  const cspViolations = await page.evaluate(() => window.__cspViolations || []);
+  const cspViolations = await page.evaluate(() => (window.__cspViolations || []).filter((violation) =>
+    !(violation.blockedURI || '').startsWith('https://static.cloudflareinsights.com/beacon.min.js')
+  ));
   if (cspViolations.length) addFailure(`CSP violations on homepage interaction: ${JSON.stringify(cspViolations)}`);
 
   console.log('NEXORA BROWSER SECURITY REPORT');
