@@ -25,7 +25,7 @@
   function addBubble(text,role){const el=document.createElement("div");el.className="nx-chat-bubble "+role;el.textContent=text;messagesEl.append(el);messagesEl.scrollTop=messagesEl.scrollHeight;}
   function showSubmissionStatus(){confirmBox.classList.remove("nx-chat-hidden");}
   function hideSubmissionStatus(){confirmBox.classList.add("nx-chat-hidden");submit.hidden=true;submit.disabled=false;status.textContent="";}
-  function setBusy(value){busy=value;send.disabled=value;typing.classList.toggle("nx-chat-hidden",!value);}
+  function setBusy(value){busy=value;send.disabled=value||submitted;typing.classList.toggle("nx-chat-hidden",!value);}
   launcher.addEventListener("click",()=>{panel.classList.add("is-open");launcher.setAttribute("aria-expanded","true");input.focus();});
   close.addEventListener("click",()=>{panel.classList.remove("is-open");launcher.setAttribute("aria-expanded","false");});
   async function sendMessage(){
@@ -47,7 +47,14 @@
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit your enquiry.");
       submitted=true;ready=false;
       addBubble("Thanks, "+(lead.name||"there")+"! We’ve received your details. Our Nexora Technologies team will review your requirements and contact you within 24 hours. We look forward to helping you bring your idea to life! 😊","bot");
-      hideSubmissionStatus();submissionKey=crypto.randomUUID();
+      hideSubmissionStatus();
+      // A successful lead submission is the end of this conversation. Remove the composer
+      // so visitors cannot type or send messages into a completed chat.
+      root.querySelector(".nx-chat-compose")?.remove();
+      root.querySelector(".nx-chat-consent")?.remove();
+      typing.classList.add("nx-chat-hidden");
+      addBubble("This conversation has ended. Thank you for contacting Nexora Technologies. 😊","bot");
+      submissionKey=crypto.randomUUID();
     }catch(error){
       status.textContent="We couldn’t send your enquiry just now. Please try again.";
       confirmBox.classList.remove("nx-chat-hidden");submit.hidden=false;submit.textContent="Try again";submit.disabled=false;
