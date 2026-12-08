@@ -245,59 +245,30 @@ export async function sendWhatsAppTemplate(env, lead, id) {
   const token = env.WHATSAPP_ACCESS_TOKEN;
   const phoneNumberId = env.WHATSAPP_PHONE_NUMBER_ID;
   const recipient = env.WHATSAPP_RECIPIENT || env.WHATSAPP_TO;
-  if (!token || !phoneNumberId || !recipient) return "not_configured";
+  if (!token || !phoneNumberId || !recipient) return { status: "not_configured", error: "Missing WhatsApp access token, phone number ID, or recipient." };
   const version = env.WHATSAPP_API_VERSION || "v27.0";
   const templateName = env.WHATSAPP_TEMPLATE_NAME || "nexora_new_lead";
   const language = env.WHATSAPP_TEMPLATE_LANGUAGE || "en";
   const reference = "NEX-" + id.replace(/-/g, "").slice(0, 10).toUpperCase();
-  const requirements = [
-    lead.requirement,
-    "Budget: " + lead.budget,
-    "Features: " + lead.features
-  ].join("\n").slice(0, 700);
-  const payload = {
-    messaging_product: "whatsapp",
-    recipient_type: "individual",
-    to: String(recipient).replace(/\D/g, ""),
-    type: "template",
-    template: {
-      name: templateName,
-      language: { code: language },
-      components: [{ type: "body", parameters: [
-        { type: "text", text: lead.name },
-        { type: "text", text: lead.phone },
-        { type: "text", text: lead.business },
-        { type: "text", text: lead.businessType },
-        { type: "text", text: requirements },
-        { type: "text", text: lead.timeline },
-        { type: "text", text: reference }
-      ] }]
-    }
-  };
+  const requirements = [lead.requirement, "Budget: " + lead.budget, "Features: " + lead.features].join("\n").slice(0, 700);
+  const payload = { messaging_product: "whatsapp", recipient_type: "individual", to: String(recipient).replace(/\D/g, ""), type: "template", template: { name: templateName, language: { code: language }, components: [{ type: "body", parameters: [
+    { type: "text", text: lead.name }, { type: "text", text: lead.phone }, { type: "text", text: lead.business },
+    { type: "text", text: lead.businessType }, { type: "text", text: requirements }, { type: "text", text: lead.timeline }, { type: "text", text: reference }
+  ] }] } };
   try {
-    const response = await fetch(`https://graph.facebook.com/${version}/${phoneNumberId}/messages`, {
-      method: "POST",
-      headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
+    const response = await fetch(`https://graph.facebook.com/${version}/${phoneNumberId}/messages`, { method: "POST", headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     const responseBody = await response.json().catch(() => ({}));
     if (!response.ok || !responseBody.messages?.[0]?.id) {
-      const graphError = responseBody.error || {};
-      // Log only Meta's structured error details; never log the access token or full request.
-      console.error("[Nexora WhatsApp] Meta API rejected notification", JSON.stringify({
-        httpStatus: response.status,
-        code: graphError.code || null,
-        errorSubcode: graphError.error_subcode || null,
-        type: graphError.type || null,
-        message: graphError.message || "No message ID returned",
-        fbtraceId: graphError.fbtrace_id || null
-      }));
-      return "failed";
+      const e = responseBody.error || {};
+      const diagnostic = JSON.stringify({ httpStatus: response.status, code: e.code || null, errorSubcode: e.error_subcode || null, type: e.type || null, message: clean(e.message || "No WhatsApp message ID returned", 400), fbtraceId: e.fbtrace_id || null });
+      console.error("[Nexora WhatsApp] Meta API rejected notification", diagnostic);
+      return { status: "failed", error: diagnostic };
     }
-    return "sent";
+    return { status: "sent", error: null };
   } catch (error) {
-    console.error("[Nexora WhatsApp] Notification request failed", String(error?.message || error));
-    return "failed";
+    const diagnostic = JSON.stringify({ type: "network_error", message: clean(error?.message || String(error), 400) });
+    console.error("[Nexora WhatsApp] Notification request failed", diagnostic);
+    return { status: "failed", error: diagnostic };
   }
 }
 export async function handleLead(request, env) {
@@ -349,9 +320,10 @@ export async function handleLead(request, env) {
       ok: true, leadId: id, notificationStatus: row.notification_status, duplicate: true,
       message: "Your enquiry is saved. Its WhatsApp notification is being processed."
     });
-    const notificationStatus = await sendWhatsAppTemplate(env, lead, id);
-    await db.prepare("UPDATE leads SET notification_status=?, notification_updated_at=? WHERE id=?")
-      .bind(notificationStatus, new Date().toISOString(), id).run();
+    const notification = await sendWhatsAppTemplate(env, lead, id);
+    const notificationStatus = notification.status;
+    await db.prepare("UPDATE leads SET notification_status=?, notification_updated_at=?, notification_error=? WHERE id=?")
+      .bind(notificationStatus, new Date().toISOString(), notification.error, id).run();
     return json({
       ok: true, leadId: id, notificationStatus,
       message: notificationStatus === "sent"
