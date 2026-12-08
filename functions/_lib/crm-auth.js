@@ -1,73 +1,108 @@
 const encoder = new TextEncoder();
+const ADMIN_EMAIL = "admin@gmail.com";
+const COOKIE = "__Host-nexora_crm_session";
+const SESSION_SECONDS = 12 * 60 * 60;
+const PBKDF2_ITERATIONS = 310000;
 
-function decodePart(value) {
+function b64url(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+}
+function fromB64url(value) {
   const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
   const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
-  return JSON.parse(atob(padded));
+  return Uint8Array.from(atob(padded), (char) => char.charCodeAt(0));
 }
-
-function base64UrlToBytes(value) {
-  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
-  const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
-  const binary = atob(padded);
-  return Uint8Array.from(binary, (char) => char.charCodeAt(0));
+function randomBytes(length = 16) {
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
+  return bytes;
 }
-
-export function crmJson(data, status = 200) {
+function cookieValue(request) {
+  const cookies = request.headers.get("Cookie") || "";
+  const match = cookies.match(new RegExp("(?:^|;\\s*)" + COOKIE.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&") + "=([^;]+)"));
+  return match ? match[1] : "";
+}
+function originAllowed(request) {
+  const origin = request.headers.get("Origin");
+  return !origin || origin === new URL(request.url).origin;
+}
+async function deriveKey(password, salt) {
+  const material = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: PBKDF2_ITERATIONS }, material, 256);
+  return new Uint8Array(bits);
+}
+export async function hashPassword(password) {
+  const salt = randomBytes(16);
+  const hash = await deriveKey(password, salt);
+  return { salt: b64url(salt), hash: b64url(hash) };
+}
+export async function verifyPassword(password, salt, expectedHash) {
+  try {
+    const actual = await deriveKey(password, fromB64url(salt));
+    const expected = fromB64url(expectedHash);
+    return actual.length === expected.length && crypto.subtle.timingSafeEqual
+      ? crypto.subtle.timingSafeEqual(actual, expected)
+      : actual.every((byte, index) => byte === expected[index]);
+  } catch { return false; }
+}
+async function signingKey(env) {
+  const secret = String(env.CRM_SESSION_SECRET || "");
+  if (secret.length < 32) throw new Error("CRM session secret is not configured.");
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+  return key;
+}
+async function signSession(payload, env) {
+  const body = b64url(encoder.encode(JSON.stringify(payload)));
+  const signature = new Uint8Array(await crypto.subtle.sign("HMAC", await signingKey(env), encoder.encode(body)));
+  return body + "." + b64url(signature);
+}
+export async function createSessionCookie(email, env) {
+  const now = Math.floor(Date.now() / 1000);
+  const token = await signSession({ sub: email, iat: now, exp: now + SESSION_SECONDS }, env);
+  return COOKIE + "=" + token + "; Path=/; Max-Age=" + SESSION_SECONDS + "; HttpOnly; Secure; SameSite=Strict";
+}
+export function clearSessionCookie() {
+  return COOKIE + "=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict";
+}
+export function crmJson(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store, max-age=0",
       "x-content-type-options": "nosniff",
-      "vary": "Cookie, Cf-Access-Jwt-Assertion"
+      "vary": "Cookie",
+      ...extraHeaders
     }
   });
 }
-
 export async function requireCrmAdmin(request, env) {
-  const teamDomain = String(env.CF_ACCESS_TEAM_DOMAIN || "").trim().replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const audience = String(env.CF_ACCESS_AUD || "").trim();
-  const allowedEmails = String(env.CRM_ADMIN_EMAILS || "").split(",").map((email) => email.trim().toLowerCase()).filter(Boolean);
-  if (!teamDomain || !audience || allowedEmails.length === 0) {
-    return { ok: false, response: crmJson({ error: "CRM access is not configured. Contact the site administrator." }, 503) };
-  }
-
-  const token = request.headers.get("Cf-Access-Jwt-Assertion");
-  if (!token) return { ok: false, response: crmJson({ error: "Authentication required." }, 401) };
-
   try {
-    const parts = token.split(".");
-    if (parts.length !== 3) throw new Error("Malformed token");
-    const header = decodePart(parts[0]);
-    const claims = decodePart(parts[1]);
-    if (header.alg !== "RS256" || !header.kid) throw new Error("Unsupported token");
+    const token = cookieValue(request);
+    const [body, signature] = token.split(".");
+    if (!body || !signature) throw new Error("Missing session");
+    const valid = await crypto.subtle.verify("HMAC", await signingKey(env), fromB64url(signature), encoder.encode(body));
+    if (!valid) throw new Error("Invalid session");
+    const payload = JSON.parse(new TextDecoder().decode(fromB64url(body)));
     const now = Math.floor(Date.now() / 1000);
-    const issuer = "https://" + teamDomain;
-    if (claims.iss !== issuer || !Array.isArray(claims.aud) || !claims.aud.includes(audience)) throw new Error("Invalid issuer or audience");
-    if (typeof claims.exp !== "number" || claims.exp <= now || (typeof claims.nbf === "number" && claims.nbf > now + 60)) throw new Error("Expired token");
-    const email = String(claims.email || "").toLowerCase();
-    if (!email || !allowedEmails.includes(email)) throw new Error("Email not authorized");
-
-    const certsResponse = await fetch(issuer + "/cdn-cgi/access/certs", { headers: { "accept": "application/json" } });
-    if (!certsResponse.ok) throw new Error("Unable to retrieve signing keys");
-    const certs = await certsResponse.json();
-    const jwk = (certs.keys || []).find((key) => key.kid === header.kid && key.kty === "RSA");
-    if (!jwk) throw new Error("Signing key not found");
-    const publicKey = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-    const valid = await crypto.subtle.verify(
-      "RSASSA-PKCS1-v1_5",
-      publicKey,
-      base64UrlToBytes(parts[2]),
-      encoder.encode(parts[0] + "." + parts[1])
-    );
-    if (!valid) throw new Error("Invalid signature");
-    return { ok: true, email };
+    if (payload.sub !== ADMIN_EMAIL || !Number.isFinite(payload.exp) || payload.exp <= now) throw new Error("Expired session");
+    return { ok: true, email: ADMIN_EMAIL };
   } catch {
-    return { ok: false, response: crmJson({ error: "Your CRM session is invalid or expired. Refresh and sign in again." }, 401) };
+    return { ok: false, response: crmJson({ error: "Authentication required. Please sign in again." }, 401) };
   }
 }
-
 export function isValidStage(stage) {
   return ["new", "contacted", "qualified", "proposal_sent", "won", "lost"].includes(stage);
+}
+export function requestOriginAllowed(request) {
+  return originAllowed(request);
+}
+export function getClientIp(request) {
+  return request.headers.get("CF-Connecting-IP") || "unknown";
+}
+export async function hashIp(ip, env) {
+  const key = await signingKey(env);
+  return b64url(new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode("login-ip:" + ip))));
 }
