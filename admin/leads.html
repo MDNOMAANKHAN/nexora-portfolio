@@ -12,8 +12,8 @@
 <body>
   <main class="crm-shell">
     <header class="crm-header">
-      <a class="brand" href="/" aria-label="Nexora Technologies home"><span class="brand-mark">N.</span><span>NEXORA <small>TECHNOLOGIES</small></span></a>
-      <div class="header-right"><span id="admin-email" class="admin-email">Secure workspace</span><a href="/" class="back-link">Back to website ↗</a></div>
+      <a class="brand" href="https://nexoratechnologies.website/" aria-label="Nexora Technologies home"><span class="brand-mark">N.</span><span>NEXORA <small>TECHNOLOGIES</small></span></a>
+      <div class="header-right"><span id="admin-email" class="admin-email">admin@gmail.com</span><button id="change-password" class="secondary" type="button">Change password</button><button id="logout" class="secondary" type="button">Sign out</button><a href="https://nexoratechnologies.website/" class="back-link">Website ↗</a></div>
     </header>
     <section class="crm-intro">
       <p class="eyebrow">NEXORA / SALES WORKSPACE</p>
@@ -49,6 +49,16 @@
       <label>Internal notes<textarea id="edit-notes" rows="4" maxlength="5000" placeholder="Call summary, requirements, next steps…"></textarea></label>
       <button class="primary" type="submit">Save changes</button>
       <p id="edit-message" role="status"></p>
+    </form>
+  </dialog>
+  <dialog id="password-dialog" class="lead-dialog password-dialog">
+    <form method="dialog" class="dialog-head"><div><p class="eyebrow">ACCOUNT SECURITY</p><h2>Change password</h2></div><button class="close" aria-label="Close">×</button></form>
+    <form id="password-form" class="edit-form">
+      <label>Current password<input id="current-password" type="password" autocomplete="current-password" required></label>
+      <label>New password<input id="new-password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required><small>Use at least 12 characters.</small></label>
+      <label>Confirm new password<input id="confirm-password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+      <button class="primary" id="password-submit" type="submit">Update password</button>
+      <p id="password-message" role="status"></p>
     </form>
   </dialog>
 </body>
