@@ -18,9 +18,6 @@
       <div class="nx-chat-confirm nx-chat-hidden"><div class="nx-chat-status" role="status" aria-live="polite"></div><button type="button" class="nx-chat-submit" hidden>Try again</button></div>
     </section>`;
   document.body.append(root);
-  const dotStyle=document.createElement("style");
-  dotStyle.textContent=".nx-chat-dot{position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;box-shadow:0 0 0 2px rgba(239,68,68,.18);animation:nx-chat-dot-pulse 1.6s ease-in-out infinite;z-index:2;pointer-events:none}.nx-chat-dot.is-hidden{display:none}@keyframes nx-chat-dot-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(239,68,68,.18)}50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(239,68,68,0)}}@media(prefers-reduced-motion:reduce){.nx-chat-dot{animation:none!important}}";
-  root.append(dotStyle);
   const launcher=root.querySelector(".nx-chat-launcher"),panel=root.querySelector(".nx-chat-panel"),close=root.querySelector(".nx-chat-close");
   const messagesEl=root.querySelector(".nx-chat-messages"),input=root.querySelector("textarea"),send=root.querySelector(".nx-chat-send"),typing=root.querySelector(".nx-chat-typing");
   const confirmBox=root.querySelector(".nx-chat-confirm"),submit=root.querySelector(".nx-chat-submit"),status=root.querySelector(".nx-chat-status");
