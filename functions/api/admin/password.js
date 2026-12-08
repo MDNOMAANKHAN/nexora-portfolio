@@ -1,4 +1,4 @@
-import { crmJson, hashPassword, requireCrmAdmin, requestOriginAllowed, verifyPassword } from "../../_lib/crm-auth.js";
+import { clearSessionCookie, crmJson, hashPassword, requireCrmAdmin, requestOriginAllowed, verifyPassword } from "../../_lib/crm-auth.js";
 const ADMIN_EMAIL = "admin@gmail.com";
 export async function onRequestPatch({ request, env }) {
   const auth = await requireCrmAdmin(request, env);
@@ -16,6 +16,6 @@ export async function onRequestPatch({ request, env }) {
     const credentials = await hashPassword(newPassword);
     await env.LEADS_DB.prepare("UPDATE crm_admin_auth SET password_salt = ?, password_hash = ?, password_changed_at = ? WHERE id = 1")
       .bind(credentials.salt, credentials.hash, new Date().toISOString()).run();
-    return crmJson({ ok: true, message: "Password changed. Your current session remains active." });
+    return crmJson({ ok: true, message: "Password changed. Sign in again with your new password." }, 200, { "set-cookie": clearSessionCookie() });
   } catch { return crmJson({ error: "Password could not be changed. Try again." }, 503); }
 }
