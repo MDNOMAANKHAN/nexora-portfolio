@@ -165,7 +165,7 @@ export async function handleChat(request, env) {
           .replace(/\b\w/g, (letter) => letter.toUpperCase());
       } else if (askedBusinessName) {
         lead.business = answer;
-      } else if (/(what kind of business|what type of business|what does your business|what industry|do you mainly sell|what products do you sell|what do you sell|other (products|fragrance))/i.test(previousAssistant)) {
+      } else if (/(what kind of business|what type of business|what does your business|what industry|do you mainly sell|what products do you sell|what do you sell|what products or services does your business offer|what products or services do you offer|what services do you provide|what are the products or services|other (products|fragrance))/i.test(previousAssistant)) {
         lead.businessType = answer;
       } else if (/(budget|how much.*invest|price range)/i.test(previousAssistant)) {
         lead.budget = answer;
@@ -173,19 +173,25 @@ export async function handleChat(request, env) {
         lead.timeline = answer;
       } else if (/(phone number|contact number|best number|reach you)/i.test(previousAssistant)) {
         lead.phone = answer;
-      } else if (/(showcase|order and pay online|place orders|book appointments|visitors.*do|features|functions)/i.test(previousAssistant)) {
+      } else if (/(what are the three services|what are those services|name the services|list the services|showcase|order and pay online|place orders|book appointments|bookings|enquiries online|online orders|visitors.*do|features|functions)/i.test(previousAssistant)) {
         lead.features = answer;
         if (/\b(order|orders|ordering|buy|purchase|pay|payment|cart|checkout|online store|e-?commerce)\b/i.test(answer)) {
           lead.requirement = "Online store";
-        } else if (/\b(showcase|display|browse|catalogue|catalog|just a website|website only)\b/i.test(answer)) {
-          lead.requirement = "Business website";
+        } else if (/\b(online|website|enquir(y|ies)|contact|booking|bookings|showcase|display|browse|catalogue|catalog|just a website|website only)\b/i.test(answer)) {
+          lead.requirement = lead.requirement || "Business website";
         }
       }
     }
 
+    // Recognize a visitor volunteering the number of services even when it
+    // does not directly answer the previous website/features question.
+    if (/\b\d+\s*types?\s+services?\b/i.test(latestUser)) {
+      lead.businessType = answer;
+    }
+
     // Recognize clear intent expressed at any point in the conversation.
     const allUserText = safeMessages.filter((m) => m.role === "user").map((m) => m.content).join(" ").toLowerCase();
-    if (!lead.requirement && /\b(business|company|personal|portfolio)\s+website\b|\bwebsite\s+(for|for my|for our)\s+(business|company)\b/i.test(allUserText)) {
+    if (!lead.requirement && /\b(business|company|personal|portfolio)\s+website\b|\bwebsite\s+(for|for my|for our)\s+(business|company)\b|\bonline\s+website\s+(for\s+)?(my\s+)?business\b/i.test(allUserText)) {
       lead.requirement = "Business website";
     } else if (!lead.requirement && /\b(website|web app|web application|e-?commerce|online store|redesign)\b/i.test(allUserText)) {
       lead.requirement = latestUser.slice(0, FIELD_LIMITS.requirement);
@@ -206,9 +212,11 @@ export async function handleChat(request, env) {
       } else {
         reply = brand + " — nice name! What products or services does your business offer?";
       }
+    } else if (/\b\d+\s*types?\s+services?\b/i.test(lead.businessType) && !lead.features) {
+      reply = "Understood — you offer three types of services. What are the three services called?";
     } else if (!lead.requirement || !lead.features) {
       const type = lead.businessType.toLowerCase();
-      const isProductBusiness = /perfume|fragrance|attar|clothing|fashion|jewellery|jewelry|food|bakery|product|retail|shop/i.test(type);
+      const isProductBusiness = /perfume|fragrance|attar|clothing|fashion|jewellery|jewelry|fruit|juice|shake|drink|food|bakery|product|retail|shop/i.test(type);
       const onlineAction = /salon|clinic|doctor|consult|service|restaurant|hotel|appointment/i.test(type)
         ? "take bookings or enquiries online"
         : "let customers place orders and pay online";
