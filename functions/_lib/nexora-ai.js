@@ -250,10 +250,24 @@ export async function sendWhatsAppTemplate(env, lead, id) {
   const templateName = env.WHATSAPP_TEMPLATE_NAME || "nexora_new_lead";
   const language = env.WHATSAPP_TEMPLATE_LANGUAGE || "en";
   const reference = "NEX-" + id.replace(/-/g, "").slice(0, 10).toUpperCase();
-  const requirements = [lead.requirement, "Budget: " + lead.budget, "Features: " + lead.features].join("\n").slice(0, 700);
+  // Match the approved Meta template placeholders exactly:
+  // {{1}} Name, {{2}} Phone, {{3}} Business, {{4}} Project type,
+  // {{5}} Requirements, {{6}} Timeframe, {{7}} Lead Reference.
+  // Business type, budget and requested features are included under Requirements,
+  // so the notification retains useful context without adding template variables.
+  const requirements = [
+    "Business type: " + lead.businessType,
+    "Budget: " + lead.budget,
+    "Features: " + lead.features
+  ].join("\n").slice(0, 700);
   const payload = { messaging_product: "whatsapp", recipient_type: "individual", to: String(recipient).replace(/\D/g, ""), type: "template", template: { name: templateName, language: { code: language }, components: [{ type: "body", parameters: [
-    { type: "text", text: lead.name }, { type: "text", text: lead.phone }, { type: "text", text: lead.business },
-    { type: "text", text: lead.businessType }, { type: "text", text: requirements }, { type: "text", text: lead.timeline }, { type: "text", text: reference }
+    { type: "text", text: lead.name },
+    { type: "text", text: lead.phone },
+    { type: "text", text: lead.business },
+    { type: "text", text: lead.requirement },
+    { type: "text", text: requirements },
+    { type: "text", text: lead.timeline },
+    { type: "text", text: reference }
   ] }] } };
   try {
     const response = await fetch(`https://graph.facebook.com/${version}/${phoneNumberId}/messages`, { method: "POST", headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify(payload) });
