@@ -1,6 +1,6 @@
 # Nexora Lead CRM setup
 
-The CRM uses a dedicated administrator email/password login. Passwords are stored only as PBKDF2-SHA-256 hashes in D1; the browser never receives password hashes. Sessions are signed, HttpOnly, Secure, SameSite=Strict cookies with a 12-hour expiry.
+The CRM uses its own administrator email/password login. Passwords are stored only as PBKDF2-SHA-256 hashes in D1; the browser never receives password hashes. Sessions are signed, HttpOnly, Secure, SameSite=Strict cookies with a 12-hour expiry.
 
 ## Admin entry point
 
@@ -8,17 +8,16 @@ The CRM uses a dedicated administrator email/password login. Passwords are store
 - Login email: `admin@gmail.com`
 - Dashboard: `https://app.nexoratechnologies.website/dashboard`
 
-## Cloudflare Pages secret
+## Cloudflare Pages secrets
 
-Set `CRM_SESSION_SECRET` as a **secret** environment variable in Cloudflare Pages > nexora-technologies > Settings > Variables and Secrets for both Preview and Production. Generate a 48-byte secret in PowerShell:
+Set the following as **secret** environment variables in Cloudflare Pages > nexora-technologies > Settings > Variables and Secrets for both Preview and Production:
 
-```powershell
-node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
-```
+- `CRM_INITIAL_PASSWORD`: the one-time bootstrap password supplied to the administrator.
+- `CRM_SESSION_SECRET`: random secret of at least 32 characters used to sign sessions. Generate one in PowerShell with `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`.
 
-Use a different random value for Preview and Production. Do not commit this value. Keep the secret configured; it signs and verifies administrator sessions.
+Use the same initial password in Preview and Production. Use a different random session secret for Preview and Production. Do not commit either value.
 
-The administrator password hash is provisioned directly in each D1 environment. No plaintext password or bootstrap password is stored in Pages variables.
+The app initializes the administrator credential separately in each D1 environment on its first successful login. After testing Preview and changing the Preview password, remove `CRM_INITIAL_PASSWORD` from **Preview only**. Keep the Production bootstrap secret until the first successful Production login and password change, then remove it from **Production only**. D1 password hashes are environment-specific and do not synchronize.
 
 Keep `LEADS_DB` bound to the intended D1 database in each environment. Production database ID is `42d3eea4-885d-4a2f-a7ec-8212a082cc54`. Preview must bind `LEADS_DB` to the Preview D1 database.
 
@@ -40,7 +39,7 @@ The Preview D1 database has migrations `0002` through `0006` applied and recorde
 
 The dashboard includes a Change password action. It requires the current password and a new password of at least 12 characters. Passwords are salted and hashed with PBKDF2-SHA-256 (310,000 iterations). Changing the password revokes existing sessions; sign in again using the new password.
 
-The administrator credential is environment-specific. A password change in Preview does not change the Production password. The same initial password is provisioned in both environments; change it after the Production deployment as well.
+The administrator credential is environment-specific. A password change in Preview does not change the Production password. Change it after the Production deployment as well.
 
 ## Domain routing
 
