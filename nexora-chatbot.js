@@ -21,7 +21,8 @@
   const messagesEl=root.querySelector(".nx-chat-messages"),input=root.querySelector("textarea"),send=root.querySelector(".nx-chat-send"),typing=root.querySelector(".nx-chat-typing");
   const confirmBox=root.querySelector(".nx-chat-confirm"),submit=root.querySelector(".nx-chat-submit"),status=root.querySelector(".nx-chat-status");
   let messages=[],lead={},ready=false,busy=false,submitted=false,submissionKey=crypto.randomUUID();
-  const fields=["name","business","businessType","requirement","budget","timeline","phone","features"];
+  // Only the six approved template fields are required. Business/brand name and budget are optional.
+  const fields=["name","businessType","requirement","features","timeline","phone"];
   function addBubble(text,role){const el=document.createElement("div");el.className="nx-chat-bubble "+role;el.textContent=text;messagesEl.append(el);messagesEl.scrollTop=messagesEl.scrollHeight;}
   function showSubmissionStatus(){confirmBox.classList.remove("nx-chat-hidden");}
   function hideSubmissionStatus(){confirmBox.classList.add("nx-chat-hidden");submit.hidden=true;submit.disabled=false;status.textContent="";}
