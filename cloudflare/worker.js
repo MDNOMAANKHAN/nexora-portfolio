@@ -3,7 +3,8 @@ const ALLOWED_ORIGINS = new Set([
   "https://www.nexoratechnologies.website",
   "https://32dd16a4.nexora-technologies-3ht.pages.dev",
   "https://e3e211d5.nexora-technologies-3ht.pages.dev",
-  "https://feature-nexora-ai-chatbot.nexora-technologies-3ht.pages.dev"
+  "https://feature-nexora-ai-chatbot.nexora-technologies-3ht.pages.dev",
+  "https://feature-nexora-ai-hardening.nexora-technologies-3ht.pages.dev"
 ]);
 const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const MAX_BODY_BYTES = 12_000;
