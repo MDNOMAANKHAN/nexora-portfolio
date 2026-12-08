@@ -123,6 +123,16 @@ export async function handleChat(request, env) {
     // Recover obvious intent from plain visitor language even if the model misses a field.
     const latestUser = [...safeMessages].reverse().find((m) => m.role === "user")?.content || "";
     const lowerUser = latestUser.toLowerCase();
+
+    // The widget opens with a hard-coded "what name should I call you?" greeting.
+    // The model may omit a one-word answer like "Khan" from its JSON extraction.
+    // Recover that answer deterministically before choosing the next question.
+    if (!lead.name) {
+      const firstVisitorReply = safeMessages.find((m) => m.role === "user")?.content?.trim() || "";
+      const compactName = firstVisitorReply.match(/^(?:my name is|i am|i'm|this is|call me)?\\s*([a-z][a-z .'-]{0,48})[.!]?$/i);
+      const looksLikeName = compactName && !/^(need|i need|want|looking for|business|website|hello|hi|hey|yes|no|ok|okay)$/i.test(compactName[1].trim());
+      if (looksLikeName) lead.name = compactName[1].trim().replace(/\\s+/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+    }
     if (!lead.requirement && /\b(business|company|personal|portfolio)\s+website\b|\bwebsite\s+(for|for my|for our)\s+(business|company)\b/.test(lowerUser)) {
       lead.requirement = "Business website";
     } else if (!lead.requirement && /\b(website|web app|web application|e-?commerce|online store|redesign)\b/.test(lowerUser)) {
@@ -134,7 +144,7 @@ export async function handleChat(request, env) {
     const genericReply = /could you tell me a little more about your project|tell me a little more|how can i help with your project/i.test(reply);
     if (!reply || genericReply) {
       if (!lead.name) reply = "Of course! What name should I call you?";
-      else if (!lead.business) reply = "Absolutely — we can help you build a professional business website. What is your business or brand called?";
+      else if (!lead.business) reply = "Nice to meet you, " + lead.name + "! What is your business or brand called?";
       else if (!lead.businessType) reply = "Nice! What kind of business is " + lead.business + " — for example, a clothing brand, restaurant, salon or something else?";
       else if (!lead.requirement) reply = "Got it — you're looking for a website for " + lead.business + ". What should the website help your customers do?";
       else if (!lead.features) reply = "For your " + lead.businessType.toLowerCase() + " website, would customers mainly need to browse your services/products, place orders online, book appointments, or contact you?";
