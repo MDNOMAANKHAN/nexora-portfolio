@@ -1,12 +1,40 @@
+const PAGES_PROJECT_HOST = "nexora-technologies-3ht.pages.dev";
+
+const getAllowedOrigin = (request, env) => {
+  const origin = request.headers.get("Origin") || "";
+  if (!origin) return null;
+
+  const configured = (env.ALLOWED_ORIGINS || "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+  if (configured.includes(origin)) return origin;
+
+  // Permit this Pages project's own production and deployment-preview URLs.
+  // Do not permit arbitrary pages.dev projects or non-HTTPS origins.
+  try {
+    const parsed = new URL(origin);
+    const isThisPagesProject =
+      parsed.protocol === "https:" &&
+      !parsed.port &&
+      (parsed.hostname === PAGES_PROJECT_HOST ||
+        parsed.hostname.endsWith("." + PAGES_PROJECT_HOST)) &&
+      parsed.origin === origin;
+    return isThisPagesProject ? origin : null;
+  } catch {
+    return null;
+  }
+};
+
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {
   status,
   headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers }
 });
 
 export async function onRequestOptions({ request, env }) {
-  const origin = request.headers.get("Origin") || "";
-  const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((item) => item.trim()).filter(Boolean);
-  if (!allowed.includes(origin)) return new Response(null, { status: 403 });
+  const origin = getAllowedOrigin(request, env);
+  if (!origin) return new Response(null, { status: 403 });
   return new Response(null, {
     status: 204,
     headers: {
@@ -20,9 +48,8 @@ export async function onRequestOptions({ request, env }) {
 }
 
 export async function onRequestPost({ request, env }) {
-  const origin = request.headers.get("Origin") || "";
-  const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((item) => item.trim()).filter(Boolean);
-  if (!origin || !allowed.includes(origin)) return json({ error: "Origin not allowed." }, 403);
+  const origin = getAllowedOrigin(request, env);
+  if (!origin) return json({ error: "Origin not allowed." }, 403);
 
   const cors = { "Access-Control-Allow-Origin": origin, "Vary": "Origin" };
   if (!env.WHATSAPP_ACCESS_TOKEN || !env.WHATSAPP_PHONE_NUMBER_ID || !env.WHATSAPP_RECIPIENT) {
