@@ -22,7 +22,10 @@ assert.equal(sender(worker), sender(baseline), "Existing Worker WhatsApp sender 
 assert(frontend.includes('API_BASE + "/api" + path'), "Chatbot uses same-origin Pages API by default");
 assert(frontend.includes('fetch(api("/chat")'), "Chatbot posts to Pages chat route");
 assert(frontend.includes('fetch(api("/leads")'), "Chatbot posts to Pages lead route");
-assert(frontend.includes('consent.addEventListener("change"'), "Explicit consent triggers automatic lead creation");
+assert(frontend.includes("By sharing your contact number and completing this chat, you agree"), "Upfront consent notice is displayed before lead collection");
+assert(frontend.includes('fields.every(key=>String(lead[key]||"").trim())'), "Lead is submitted automatically after all required details are collected");
+assert(frontend.includes('body:JSON.stringify({lead,consent:true,idempotencyKey:submissionKey})'), "Lead submission records the upfront consent acknowledgement");
+assert(!frontend.includes('consent.addEventListener("change"'), "No obsolete consent checkbox handler remains");
 assert(frontend.includes("idempotencyKey:submissionKey"), "Browser reuses idempotency key for retries");
 assert(!frontend.includes("nexora-ai-api.nexora-tech-api.workers.dev"), "Chatbot no longer depends on missing Worker hostname");
 assert(chatRoute.includes("handleChat") && leadRoute.includes("handleLead"), "Pages Function routes are wired");
