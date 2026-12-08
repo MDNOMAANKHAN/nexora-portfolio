@@ -42,8 +42,9 @@ async function loadLeads() {
     $("#next").disabled = state.page * state.pageSize >= state.total;
     notify(state.total + " enquiry record(s) loaded.");
   } catch (error) {
+    if (error.message.toLowerCase().includes("authentication")) { location.replace("/login"); return; }
     state.leads = []; renderRows();
-    notify(error.message.includes("Authentication") ? "Sign in through your organization's Cloudflare Access login, then refresh this page." : error.message, true);
+    notify(error.message, true);
   }
 }
 function openLead(id) {
@@ -72,7 +73,26 @@ $("#lead-edit-form").addEventListener("submit", async (event) => {
   try {
     await api("/api/admin/leads", { method: "PATCH", body: JSON.stringify({ id: $("#edit-id").value, status: $("#edit-status").value, notes: $("#edit-notes").value, followUpAt: $("#edit-followup").value || null }) });
     $("#edit-message").textContent = "Changes saved.";
-    await loadLeads();
+    await $("#change-password").addEventListener("click", () => $("#password-dialog").showModal());
+$("#password-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = $("#password-submit");
+  const next = $("#new-password").value;
+  if (next !== $("#confirm-password").value) { $("#password-message").textContent = "The new passwords do not match."; return; }
+  button.disabled = true; $("#password-message").textContent = "Updating password…";
+  try {
+    const response = await api("/api/admin/password", { method: "PATCH", body: JSON.stringify({ currentPassword: $("#current-password").value, newPassword: next }) });
+    $("#password-message").textContent = response.message || "Password updated.";
+    $("#password-form").reset();
+  } catch (error) { $("#password-message").textContent = error.message; }
+  finally { button.disabled = false; }
+});
+$("#logout").addEventListener("click", async () => {
+  const button = $("#logout"); button.disabled = true;
+  try { await api("/api/admin/logout", { method: "POST", body: "{}" }); }
+  finally { location.replace("/login"); }
+});
+loadLeads();
     const updated = state.leads.find((item) => item.id === $("#edit-id").value);
     if (updated) state.selected = updated;
   } catch (error) { $("#edit-message").textContent = error.message; }
