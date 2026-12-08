@@ -34,7 +34,7 @@ export async function readJson(request) {
   return JSON.parse(raw || "{}");
 }
 export function clean(value, max = 500) {
-  return typeof value === "string" ? value.trim().replace(/[\\u0000-\\u001f\\u007f]/g, "").slice(0, max) : "";
+  return typeof value === "string" ? value.trim().replace(/[\u0000-\u001f\u007f]/g, "").slice(0, max) : "";
 }
 export function normalizeLead(input) {
   return Object.fromEntries(FIELDS.map((key) => [key, clean(input?.[key], FIELD_LIMITS[key])]));
@@ -42,7 +42,7 @@ export function normalizeLead(input) {
 export function validateLead(lead) {
   const missing = FIELDS.filter((key) => !lead[key]);
   if (missing.length) return { ok: false, error: "Please complete all eight enquiry details.", missing };
-  const digits = lead.phone.replace(/\\D/g, "");
+  const digits = lead.phone.replace(/\D/g, "");
   if (digits.length < 8 || digits.length > 15) return { ok: false, error: "Please enter a valid phone number." };
   return { ok: true };
 }
@@ -100,7 +100,7 @@ export async function handleChat(request, env) {
     const raw = result?.response || result?.result?.response || "";
     let parsed;
     try {
-      parsed = JSON.parse(raw.replace(/^\`\`\`(?:json)?/i, "").replace(/\`\`\`$/, "").trim());
+      parsed = JSON.parse(raw.trim());
     } catch {
       parsed = { reply: "I can help with that. Could you tell me a little more about your project?", lead: {}, readyForConfirmation: false };
     }
@@ -129,11 +129,11 @@ export async function sendWhatsAppTemplate(env, lead, id) {
     lead.requirement,
     "Budget: " + lead.budget,
     "Features: " + lead.features
-  ].join("\\n").slice(0, 700);
+  ].join("\n").slice(0, 700);
   const payload = {
     messaging_product: "whatsapp",
     recipient_type: "individual",
-    to: String(recipient).replace(/\\D/g, ""),
+    to: String(recipient).replace(/\D/g, ""),
     type: "template",
     template: {
       name: templateName,
@@ -191,7 +191,7 @@ export async function handleLead(request, env) {
       "business,business_type,requirement,budget,timeline,features,consent,notification_status,notification_updated_at,idempotency_key) " +
       "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
     ).bind(id, now, lead.name, lead.phone, lead.business, lead.businessType,
-      [lead.requirement, "Features: " + lead.features].join("\\n"), lead.timeline, "website-chatbot",
+      [lead.requirement, "Features: " + lead.features].join("\n"), lead.timeline, "website-chatbot",
       lead.business, lead.businessType, lead.requirement, lead.budget, lead.timeline, lead.features,
       1, "pending", now, key).run();
     const row = await db.prepare("SELECT id, notification_status, notification_updated_at FROM leads WHERE idempotency_key = ?").bind(key).first();
