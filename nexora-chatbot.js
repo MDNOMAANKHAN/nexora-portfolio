@@ -7,6 +7,7 @@
   root.innerHTML = `
     <button class="nx-chat-launcher" type="button" aria-label="Open Nexora AI assistant" title="Chat with Nexora AI" aria-expanded="false" aria-controls="nx-chat-panel">
       <span class="nx-chat-dot" aria-hidden="true"></span>
+      <span class="nx-chat-teaser" aria-hidden="true">Got a project idea? <b>Chat with AI</b></span>
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v5M20.5 5h7" /><rect x="8" y="12" width="32" height="27" rx="9"/><path d="M15 39v4M33 39v4M8 23H4v9h4M40 23h4v9h-4"/><path d="M17 24h.1M31 24h.1" stroke-width="3.8"/><path d="M18 31c1.7 1.8 3.7 2.7 6 2.7s4.3-.9 6-2.7"/></svg>
     </button>
     <section class="nx-chat-panel" id="nx-chat-panel" aria-label="Nexora AI assistant">
@@ -19,7 +20,7 @@
     </section>`;
   document.body.append(root);
   const dotStyle=document.createElement("style");
-  dotStyle.textContent=".nx-chat-dot{position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#ef4444;border:2px solid #fff;box-shadow:0 0 0 2px rgba(239,68,68,.18);animation:nx-chat-dot-pulse 1.6s ease-in-out infinite;z-index:2;pointer-events:none}.nx-chat-dot.is-hidden{display:none}@keyframes nx-chat-dot-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(239,68,68,.18)}50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(239,68,68,0)}}";
+  dotStyle.textContent=".nx-chat-teaser{position:absolute;right:70px;top:50%;transform:translateY(-50%);width:max-content;max-width:min(230px,calc(100vw - 110px));padding:9px 12px;border:1px solid rgba(111,220,255,.28);border-radius:12px;background:#071a30;color:#f3f8ff;font:600 12px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.28);white-space:nowrap;animation:nx-chat-teaser-in .45s ease-out both;pointer-events:none}.nx-chat-teaser b{display:block;margin-top:2px;color:#66dcf4;font-size:11px}.nx-chat-teaser.is-hidden{display:none}@keyframes nx-chat-teaser-in{from{opacity:0;transform:translate(8px,-50%)}to{opacity:1;transform:translate(0,-50%)}}.nx-chat-dot{position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#ef4444;border:2px solid #fff;box-shadow:0 0 0 2px rgba(239,68,68,.18);animation:nx-chat-dot-pulse 1.6s ease-in-out infinite;z-index:2;pointer-events:none}.nx-chat-dot.is-hidden{display:none}@keyframes nx-chat-dot-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(239,68,68,.18)}50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(239,68,68,0)}}";
   root.append(dotStyle);
   const launcher=root.querySelector(".nx-chat-launcher"),panel=root.querySelector(".nx-chat-panel"),close=root.querySelector(".nx-chat-close");
   const messagesEl=root.querySelector(".nx-chat-messages"),input=root.querySelector("textarea"),send=root.querySelector(".nx-chat-send"),typing=root.querySelector(".nx-chat-typing");
@@ -31,7 +32,7 @@
   function showSubmissionStatus(){confirmBox.classList.remove("nx-chat-hidden");}
   function hideSubmissionStatus(){confirmBox.classList.add("nx-chat-hidden");submit.hidden=true;submit.disabled=false;status.textContent="";}
   function setBusy(value){busy=value;send.disabled=value||submitted;typing.classList.toggle("nx-chat-hidden",!value);}
-  launcher.addEventListener("click",()=>{root.querySelector(".nx-chat-dot")?.classList.add("is-hidden");panel.classList.add("is-open");launcher.setAttribute("aria-expanded","true");input.focus();});
+  launcher.addEventListener("click",()=>{root.querySelector(".nx-chat-dot")?.classList.add("is-hidden");root.querySelector(".nx-chat-teaser")?.classList.add("is-hidden");panel.classList.add("is-open");launcher.setAttribute("aria-expanded","true");input.focus();});
   close.addEventListener("click",()=>{panel.classList.remove("is-open");launcher.setAttribute("aria-expanded","false");});
   async function sendMessage(){
     const text=input.value.trim();if(!text||busy||submitted)return;
