@@ -1,0 +1,34 @@
+name: Nexora AI hardening checks
+
+on:
+  push:
+    branches: [feature/nexora-ai-hardening]
+  pull_request:
+    branches: [feature/nexora-ai-chatbot]
+    paths:
+      - 'cloudflare/**'
+      - 'nexora-chatbot.js'
+      - 'tests/ai-hardening-smoke.mjs'
+      - '.github/workflows/nexora-ai-hardening.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ai-hardening:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch chatbot base branch for preservation check
+        run: git fetch origin feature/nexora-ai-chatbot
+      - name: Check Worker syntax
+        run: node --input-type=module --check < cloudflare/worker.js
+      - name: Check frontend syntax
+        run: node --check nexora-chatbot.js
+      - name: Run AI hardening smoke tests
+        run: node tests/ai-hardening-smoke.mjs
