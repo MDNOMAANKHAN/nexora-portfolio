@@ -59,9 +59,9 @@ async function signSession(payload, env) {
   const signature = new Uint8Array(await crypto.subtle.sign("HMAC", await signingKey(env), encoder.encode(body)));
   return body + "." + b64url(signature);
 }
-export async function createSessionCookie(email, env) {
+export async function createSessionCookie(email, env, passwordChangedAt) {
   const now = Math.floor(Date.now() / 1000);
-  const token = await signSession({ sub: email, iat: now, exp: now + SESSION_SECONDS }, env);
+  const token = await signSession({ sub: email, iat: now, exp: now + SESSION_SECONDS, pwd: passwordChangedAt }, env);
   return COOKIE + "=" + token + "; Path=/; Max-Age=" + SESSION_SECONDS + "; HttpOnly; Secure; SameSite=Strict";
 }
 export function clearSessionCookie() {
@@ -89,6 +89,8 @@ export async function requireCrmAdmin(request, env) {
     const payload = JSON.parse(new TextDecoder().decode(fromB64url(body)));
     const now = Math.floor(Date.now() / 1000);
     if (payload.sub !== ADMIN_EMAIL || !Number.isFinite(payload.exp) || payload.exp <= now) throw new Error("Expired session");
+    const admin = await env.LEADS_DB.prepare("SELECT password_changed_at FROM crm_admin_auth WHERE id = 1 AND email = ?").bind(ADMIN_EMAIL).first();
+    if (!admin || !payload.pwd || payload.pwd !== admin.password_changed_at) throw new Error("Session revoked");
     return { ok: true, email: ADMIN_EMAIL };
   } catch {
     return { ok: false, response: crmJson({ error: "Authentication required. Please sign in again." }, 401) };
