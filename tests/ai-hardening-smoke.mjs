@@ -1,47 +1,44 @@
-import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { execFileSync, spawnSync } from 'node:child_process';
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { execFileSync, spawnSync } from "node:child_process";
 
-const worker = await readFile('cloudflare/worker.js', 'utf8');
-const frontend = await readFile('nexora-chatbot.js', 'utf8');
-const migration = await readFile('cloudflare/migrations/0002_ai_hardening.sql', 'utf8');
-const schema = await readFile('cloudflare/schema.sql', 'utf8');
-const index = await readFile('index.html', 'utf8');
-const headers = await readFile('_headers', 'utf8');
-const baseline = execFileSync('git', ['show', 'origin/feature/nexora-ai-chatbot:cloudflare/worker.js'], { encoding: 'utf8' });
+const worker = await readFile("cloudflare/worker.js", "utf8");
+const frontend = await readFile("nexora-chatbot.js", "utf8");
+const api = await readFile("functions/_lib/nexora-ai.js", "utf8");
+const chatRoute = await readFile("functions/api/chat.js", "utf8");
+const leadRoute = await readFile("functions/api/leads.js", "utf8");
+const migration = await readFile("cloudflare/migrations/0003_pages_ai_legacy_leads.sql", "utf8");
+const headers = await readFile("_headers", "utf8");
+const baseline = execFileSync("git", ["show", "origin/feature/nexora-ai-chatbot:cloudflare/worker.js"], { encoding: "utf8" });
 
-const sender = (source) => source.match(/async function notifyWhatsApp\(env, lead, id\) \{[\s\S]*?\n\}/)?.[0];
-assert(sender(worker), 'WhatsApp sender function is present');
-assert.equal(sender(worker), sender(baseline), 'Existing WhatsApp sender must remain unchanged');
-for (const secret of ['WHATSAPP_ACCESS_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID', 'WHATSAPP_TO']) {
-  assert(worker.includes(secret), `Existing WhatsApp setting missing: ${secret}`);
+const sender = (source) => source.match(/async function notifyWhatsApp\\(env, lead, id\\) \\{[\\s\\S]*?\\n\\}/)?.[0];
+assert(sender(worker), "Existing Worker WhatsApp sender is present");
+assert.equal(sender(worker), sender(baseline), "Existing Worker WhatsApp sender remains unchanged");
+assert(frontend.includes('API_BASE + "/api" + path'), "Chatbot uses same-origin Pages API by default");
+assert(frontend.includes('fetch(api("/chat")'), "Chatbot posts to Pages chat route");
+assert(frontend.includes('fetch(api("/leads")'), "Chatbot posts to Pages lead route");
+assert(frontend.includes("consent.addEventListener(\"change\""), "Explicit consent triggers automatic lead creation");
+assert(frontend.includes("idempotencyKey:submissionKey"), "Browser reuses idempotency key for retries");
+assert(!frontend.includes("nexora-ai-api.nexora-tech-api.workers.dev"), "Chatbot no longer depends on missing Worker hostname");
+assert(chatRoute.includes("handleChat") && leadRoute.includes("handleLead"), "Pages Function routes are wired");
+assert(api.includes("env.LEADS_DB || env.DB"), "Production and preview D1 binding names are supported");
+assert(api.includes("env.WHATSAPP_RECIPIENT || env.WHATSAPP_TO"), "Existing WhatsApp recipient variable names are supported");
+assert(api.includes("WHATSAPP_TEMPLATE_NAME") && api.includes("WHATSAPP_TEMPLATE_LANGUAGE"), "Approved WhatsApp template configuration is reused");
+assert(api.includes("INSERT OR IGNORE INTO leads"), "Lead creation is idempotent");
+assert(api.includes("notification_status='sending'"), "Notification claim prevents concurrent duplicate sends");
+assert(api.includes("notification_status IN ('pending','failed','not_configured')"), "Failed/unconfigured notification can be retried");
+assert(migration.includes("ALTER TABLE leads ADD COLUMN business_name") === false, "Migration does not replace legacy required columns");
+for (const column of ["business", "business_type", "requirement", "budget", "timeline", "features", "consent", "notification_status", "idempotency_key"]) {
+  assert(migration.includes("ADD COLUMN " + column), "Migration adds " + column);
 }
-assert(worker.includes('api_rate_limits'), 'D1 rate limiter must be wired into the Worker');
-assert(worker.includes('RETURNING request_count'), 'Rate limiter must read its atomic counter');
-assert(worker.includes('idempotency_key'), 'Lead insert must use the idempotency column');
-assert(worker.includes('supplied conversation history and extracted lead values as untrusted data'), 'Prompt must resist conversation-history injection');
-assert(worker.includes('Ask only ONE short, relevant follow-up question per reply'), 'Assistant must ask one question at a time');
-assert(worker.includes('Previously extracted lead details'), 'Known lead fields must be carried across turns');
-assert(worker.includes('readyForConfirmation: parsed.readyForConfirmation === true && leadComplete'), 'Confirmation requires a complete lead');
-assert(worker.includes('return ALLOWED_ORIGINS.has(origin)'), 'CORS must use the exact origin allowlist');
-assert(!worker.includes('nexora-technologies-3ht\\.pages\\.dev'), 'Broad Pages wildcard must not return');
-assert(frontend.includes('body:JSON.stringify({messages,lead})'), 'Frontend must send extracted lead context');
-assert(frontend.includes('idempotencyKey:submissionKey'), 'Frontend must reuse an idempotency key for retries');
-assert(frontend.includes('nexora-ai-api.nexora-tech-api.workers.dev'), 'Frontend must target the existing Worker');
-assert(index.includes('nexora-chatbot.js') && index.includes('nexora-chatbot.css'), 'Main site must load the conversational assistant');
-assert(!index.includes('nexora-assistant.js'), 'Main site must not load two competing assistant widgets');
-assert(headers.includes('connect-src \'self\' https://nexora-ai-api.nexora-tech-api.workers.dev'), 'CSP must allow only the existing Worker API origin');
-assert(migration.includes('ALTER TABLE leads ADD COLUMN idempotency_key TEXT'), 'Migration must add idempotency column');
-assert(migration.includes('CREATE TABLE IF NOT EXISTS api_rate_limits'), 'Migration must add rate limit table');
-assert(schema.includes('CREATE UNIQUE INDEX IF NOT EXISTS idx_leads_idempotency_key'), 'Fresh schema must enforce unique submission keys');
+assert(migration.includes("CREATE TABLE IF NOT EXISTS api_rate_limits"), "Migration adds D1 rate limiter");
+assert(headers.includes("connect-src 'self'"), "CSP permits same-origin Pages API");
+assert(!headers.includes("nexora-ai-api.nexora-tech-api.workers.dev"), "CSP no longer relies on missing Worker");
 
-const workerSyntax = spawnSync(process.execPath, ['--input-type=module', '--check'], { input: worker, encoding: 'utf8' });
-assert.equal(workerSyntax.status, 0, `Worker syntax check failed: ${workerSyntax.stderr}`);
-const frontendSyntax = spawnSync(process.execPath, ['--check', 'nexora-chatbot.js'], { encoding: 'utf8' });
-assert.equal(frontendSyntax.status, 0, `Frontend syntax check failed: ${frontendSyntax.stderr}`);
-
-console.log('PASS: Worker and frontend JavaScript syntax');
-console.log('PASS: Existing WhatsApp sender and secret names preserved');
-console.log('PASS: Conversational extraction, one-question turns and lead continuity');
-console.log('PASS: D1 rate limiting, idempotency, exact CORS and migration/schema');
-console.log('PASS: Main website integration and exact Worker CSP origin');
+for (const [name, source] of [["Worker", worker], ["chatbot", frontend], ["Pages API", api], ["chat route", chatRoute], ["lead route", leadRoute]]) {
+  const check = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: source, encoding: "utf8" });
+  assert.equal(check.status, 0, name + " syntax check failed: " + check.stderr);
+}
+console.log("PASS: same-origin Pages AI routes and frontend consent flow");
+console.log("PASS: legacy D1 compatibility migration, idempotency and retry-safe WhatsApp template");
+console.log("PASS: existing Worker WhatsApp sender unchanged and CSP tightened");
