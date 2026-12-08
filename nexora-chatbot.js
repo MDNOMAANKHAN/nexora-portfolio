@@ -35,13 +35,13 @@
       const response=await fetch(api("/chat"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages,lead})});
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to reach the assistant.");
       lead={...lead,...(data.lead||{})};const reply=data.reply||"Could you tell me a little more?";messages.push({role:"assistant",content:reply});messages=messages.slice(-12);addBubble(reply,"bot");
-      ready=data.readyForSubmission===true&&fields.every(key=>String(lead[key]||"").trim());if(ready)showSubmissionStatus();
+      ready=data.readyForSubmission===true&&fields.every(key=>String(lead[key]||"").trim());
     }catch(error){addBubble(error.message||"The assistant is temporarily unavailable. Please try again.","bot");}
     finally{setBusy(false);input.focus();if(ready)submitLead();}
   }
   async function submitLead(){
     if(busy||(!ready&&!submitted))return;
-    setBusy(true);submit.disabled=true;showSubmissionStatus();status.textContent="Submitting your enquiry securely…";
+    setBusy(true);submit.disabled=true;
     try{
       const response=await fetch(api("/leads"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lead,consent:true,idempotencyKey:submissionKey})});
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit your enquiry.");
