@@ -1,3 +1,5 @@
+import { pbkdf2 } from "node:crypto";
+
 const encoder = new TextEncoder();
 const ADMIN_EMAIL = "admin@gmail.com";
 const COOKIE = "__Host-nexora_crm_session";
@@ -29,9 +31,12 @@ function originAllowed(request) {
   return !origin || origin === new URL(request.url).origin;
 }
 async function deriveKey(password, salt) {
-  const material = await crypto.subtle.importKey("raw", encoder.encode(password), { name: "PBKDF2" }, false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: { name: "SHA-256" }, salt: new Uint8Array(salt), iterations: PBKDF2_ITERATIONS }, material, 256);
-  return new Uint8Array(bits);
+  return new Promise((resolve, reject) => {
+    pbkdf2(password, Buffer.from(salt), PBKDF2_ITERATIONS, 32, "sha256", (error, derivedKey) => {
+      if (error) reject(error);
+      else resolve(new Uint8Array(derivedKey));
+    });
+  });
 }
 export async function hashPassword(password) {
   const salt = randomBytes(16);
