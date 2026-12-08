@@ -124,34 +124,52 @@ export async function handleChat(request, env) {
     const latestUser = [...safeMessages].reverse().find((m) => m.role === "user")?.content || "";
     const lowerUser = latestUser.toLowerCase();
 
-    // The widget opens with a hard-coded "what name should I call you?" greeting.
-    // The model may omit a one-word answer like "Khan" from its JSON extraction.
-    // Recover that answer deterministically before choosing the next question.
+    // Deterministically recover the visitor's name from the first short answer.
+    // This prevents the model from asking for a name it has already been given.
     if (!lead.name) {
       const firstVisitorReply = safeMessages.find((m) => m.role === "user")?.content?.trim() || "";
-      const compactName = firstVisitorReply.match(/^(?:my name is|i am|i'm|this is|call me)?\s*([a-z][a-z .'-]{0,48})[.!]?$/i);
-      const looksLikeName = compactName && !/^(need|i need|want|looking for|business|website|hello|hi|hey|yes|no|ok|okay)$/i.test(compactName[1].trim());
-      if (looksLikeName) lead.name = compactName[1].trim().replace(/\s+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+      const candidate = firstVisitorReply
+        .replace(/^(?:my name is|i am|i'm|this is|call me)\\s+/i, "")
+        .replace(/[.!?]+$/, "").trim();
+      const words = candidate.split(/\\s+/);
+      const intentWords = /\\b(need|want|looking|website|web|business|company|store|shop|app|application|price|budget|cost|hello|hi|hey|yes|no|okay|ok|thanks|thank|i|we|our|my|for|to|the|a|an)\\b/i;
+      if (candidate.length >= 2 && candidate.length <= 60 && words.length <= 3 &&
+          /^[a-z][a-z .'-]*$/i.test(candidate) && !intentWords.test(candidate)) {
+        lead.name = candidate.replace(/\\s+/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+      }
     }
-    if (!lead.requirement && /\b(business|company|personal|portfolio)\s+website\b|\bwebsite\s+(for|for my|for our)\s+(business|company)\b/.test(lowerUser)) {
+
+    // Capture common website intents even when the model omits them.
+    if (!lead.requirement && /\\b(business|company|personal|portfolio)\\s+website\\b|\\bwebsite\\s+(for|for my|for our)\\s+(business|company)\\b/i.test(lowerUser)) {
       lead.requirement = "Business website";
-    } else if (!lead.requirement && /\b(website|web app|web application|e-?commerce|online store|redesign)\b/.test(lowerUser)) {
+    } else if (!lead.requirement && /\\b(website|web app|web application|e-?commerce|online store|redesign)\\b/i.test(lowerUser)) {
       lead.requirement = latestUser.slice(0, FIELD_LIMITS.requirement);
     }
 
     const complete = FIELDS.every((key) => Boolean(lead[key]));
+    // The AI extracts and understands; the conversation controller chooses the
+    // next missing detail. This guarantees forward movement and one question only.
     let reply = clean(parsed.reply, 1400);
-    const genericReply = /could you tell me a little more about your project|tell me a little more|how can i help with your project/i.test(reply);
-    if (!reply || genericReply) {
-      if (!lead.name) reply = "Of course! What name should I call you?";
-      else if (!lead.business) reply = "Nice to meet you, " + lead.name + "! What is your business or brand called?";
-      else if (!lead.businessType) reply = "Nice! What kind of business is " + lead.business + " — for example, a clothing brand, restaurant, salon or something else?";
-      else if (!lead.requirement) reply = "Got it — you're looking for a website for " + lead.business + ". What should the website help your customers do?";
-      else if (!lead.features) reply = "For your " + lead.businessType.toLowerCase() + " website, would customers mainly need to browse your services/products, place orders online, book appointments, or contact you?";
-      else if (!lead.budget) reply = "That gives me a clearer picture. Do you have an approximate budget range in mind, or would you prefer to discuss it with our team?";
-      else if (!lead.timeline) reply = "When would you ideally like the website to be ready?";
-      else if (!lead.phone) reply = "What is the best contact number for our team to reach you about this project?";
-      else reply = "Thanks — I have the details I need. I'm submitting your enquiry to the Nexora team now.";
+    if (!lead.name) {
+      reply = "Of course! What name should I call you?";
+    } else if (!lead.business) {
+      const greeting = lead.name.split(" ")[0];
+      reply = "Nice to meet you, " + greeting + "! What’s the name of your business or brand?";
+    } else if (!lead.businessType) {
+      reply = "Got it — " + lead.business + ". What kind of business is it? For example, clothing, food, perfumes, a salon, or something else?";
+    } else if (!lead.requirement) {
+      reply = "Thanks, that helps me understand your business. What would you like us to create — a business website, an online store, a web application, or something else?";
+    } else if (!lead.features) {
+      const type = lead.businessType.toLowerCase();
+      reply = "For your " + type + ", what would you want visitors to do on the website — explore your products or services, place orders, book appointments, or contact you?";
+    } else if (!lead.budget) {
+      reply = "And have you set an approximate budget for this, or would you like our team to suggest an option after understanding the requirements?";
+    } else if (!lead.timeline) {
+      reply = "When are you hoping to get the website or project ready?";
+    } else if (!lead.phone) {
+      reply = "What's the best phone number for our team to reach you and discuss the details?";
+    } else if (complete) {
+      reply = "Perfect, " + lead.name.split(" ")[0] + " — I have everything I need. I'm submitting your enquiry to the Nexora team now.";
     }
     return json({
       reply,
