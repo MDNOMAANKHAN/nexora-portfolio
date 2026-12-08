@@ -126,7 +126,8 @@ export async function handleChat(request, env) {
     const latestUserIndex = safeMessages.map((m) => m.role).lastIndexOf("user");
     const latestUser = latestUserIndex >= 0 ? safeMessages[latestUserIndex].content.trim() : "";
     const lowerUser = latestUser.toLowerCase();
-    const previousAssistant = safeMessages.slice(0, latestUserIndex).reverse().find((m) => m.role === "assistant")?.content.toLowerCase() || "";
+    const previousAssistant = (safeMessages.slice(0, latestUserIndex).reverse().find((m) => m.role === "assistant")?.content || "")
+      .toLowerCase().replace(/[’‘]/g, "'");
 
     const answer = latestUser.slice(0, 120).trim();
     const isShortAnswer = answer.length >= 2 && answer.length <= 120 &&
@@ -145,24 +146,29 @@ export async function handleChat(request, env) {
       }
     }
 
-    // Use the assistant's last question to interpret short natural answers.
-    // E.g. "Al-Perfume" after "What's your brand called?" is the brand name.
+    // Interpret the visitor's latest answer against the exact question we asked.
+    // Always trust the direct answer to that question over a model guess.
     if (isShortAnswer && previousAssistant) {
-      if (!lead.business && /(business|brand|company|salon|store|shop).{0,45}(called|name)|what'?s the name of your|what is the name of your/i.test(previousAssistant)) {
+      const askedBusinessName =
+        /what(?:'s| is) the name of your (?:business|brand|company)/i.test(previousAssistant) ||
+        /what is your (?:business|brand|company)(?: or (?:brand|business))? called/i.test(previousAssistant) ||
+        /(?:business|brand|company).{0,35}(?:called|name)/i.test(previousAssistant);
+
+      if (askedBusinessName) {
         lead.business = answer;
-      } else if (!lead.businessType && /(what kind of business|what type of business|what does your business|what industry|do you mainly sell|what products do you sell|what do you sell|other (products|fragrance))/i.test(previousAssistant)) {
+      } else if (/(what kind of business|what type of business|what does your business|what industry|do you mainly sell|what products do you sell|what do you sell|other (products|fragrance))/i.test(previousAssistant)) {
         lead.businessType = answer;
-      } else if (!lead.budget && /(budget|how much.*invest|price range)/i.test(previousAssistant)) {
+      } else if (/(budget|how much.*invest|price range)/i.test(previousAssistant)) {
         lead.budget = answer;
-      } else if (!lead.timeline && /(when.*(ready|launch|start)|timeline|by when)/i.test(previousAssistant)) {
+      } else if (/(when.*(ready|launch|start)|timeline|by when)/i.test(previousAssistant)) {
         lead.timeline = answer;
-      } else if (!lead.phone && /(phone number|contact number|best number|reach you)/i.test(previousAssistant)) {
+      } else if (/(phone number|contact number|best number|reach you)/i.test(previousAssistant)) {
         lead.phone = answer;
-      } else if (!lead.features && /(showcase|order and pay online|place orders|book appointments|visitors.*do|features|functions)/i.test(previousAssistant)) {
+      } else if (/(showcase|order and pay online|place orders|book appointments|visitors.*do|features|functions)/i.test(previousAssistant)) {
         lead.features = answer;
         if (/\b(order|orders|ordering|buy|purchase|pay|payment|cart|checkout|online store|e-?commerce)\b/i.test(answer)) {
           lead.requirement = "Online store";
-        } else if (/\b(showcase|display|browse|catalogue|catalog|just a website|website only)\b/i.test(answer) && !lead.requirement) {
+        } else if (/\b(showcase|display|browse|catalogue|catalog|just a website|website only)\b/i.test(answer)) {
           lead.requirement = "Business website";
         }
       }
@@ -198,7 +204,7 @@ export async function handleChat(request, env) {
         ? "take bookings or enquiries online"
         : "let customers place orders and pay online";
       reply = isProductBusiness
-        ? "Got it! Are you looking for a website to showcase your " + type + ", or would you like customers to " + onlineAction + "?"
+        ? "Got it! Are you looking for a website to showcase your " + type + ", or would you like to " + onlineAction + "?"
         : "Got it! Would you prefer a website that explains your " + type + " and helps people contact you, or should visitors be able to " + onlineAction + "?";
     } else if (!lead.budget) {
       reply = "And have you set an approximate budget for this, or would you like our team to suggest an option after understanding the requirements?";
