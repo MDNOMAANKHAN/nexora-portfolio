@@ -156,7 +156,7 @@ export async function handleChat(request, env) {
 
       if (askedBusinessName) {
         lead.business = answer;
-      } else if (/(what kind of business|what type of business|what does your business|what industry|do you mainly sell|what products do you sell|what do you sell|other (products|fragrance))/i.test(previousAssistant)) {
+      } else if (/(what kind of business|what type of business|what does your business|what industry|do you mainly sell|what products do you sell|what do you sell|what products or services does your business offer|what products or services do you offer|what services do you provide|what are the products or services|other (products|fragrance))/i.test(previousAssistant)) {
         lead.businessType = answer;
       } else if (/(budget|how much.*invest|price range)/i.test(previousAssistant)) {
         lead.budget = answer;
@@ -164,7 +164,7 @@ export async function handleChat(request, env) {
         lead.timeline = answer;
       } else if (/(phone number|contact number|best number|reach you)/i.test(previousAssistant)) {
         lead.phone = answer;
-      } else if (/(showcase|order and pay online|place orders|book appointments|visitors.*do|features|functions)/i.test(previousAssistant)) {
+      } else if (/(what are the three services|what are those services|name the services|list the services|showcase|order and pay online|place orders|book appointments|visitors.*do|features|functions)/i.test(previousAssistant)) {
         lead.features = answer;
         if (/\b(order|orders|ordering|buy|purchase|pay|payment|cart|checkout|online store|e-?commerce)\b/i.test(answer)) {
           lead.requirement = "Online store";
@@ -197,6 +197,8 @@ export async function handleChat(request, env) {
       } else {
         reply = brand + " — nice name! What products or services does your business offer?";
       }
+    } else if (/\b\d+\s*types?\s+services?\b/i.test(lead.businessType) && !lead.features) {
+      reply = "Understood — you offer three types of services. What are the three services called?";
     } else if (!lead.requirement || !lead.features) {
       const type = lead.businessType.toLowerCase();
       const isProductBusiness = /perfume|fragrance|attar|clothing|fashion|jewellery|jewelry|food|bakery|product|retail|shop/i.test(type);
