@@ -87,6 +87,7 @@ $("#password-form").addEventListener("submit", async (event) => {
     const response = await api("/api/admin/password", { method: "PATCH", body: JSON.stringify({ currentPassword: $("#current-password").value, newPassword: next }) });
     $("#password-message").textContent = response.message || "Password updated.";
     $("#password-form").reset();
+    location.replace("/login");
   } catch (error) { $("#password-message").textContent = error.message; }
   finally { button.disabled = false; }
 });
