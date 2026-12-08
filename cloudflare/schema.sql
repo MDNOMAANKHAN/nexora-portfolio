@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS leads (
   idempotency_key TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_leads_created_at ON leads(created_at);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_leads_idempotency_key ON leads(idempotency_key);
 
 
 CREATE TABLE IF NOT EXISTS api_rate_limits (
