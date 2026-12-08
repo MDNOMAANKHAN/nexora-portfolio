@@ -4,7 +4,7 @@ const encoder = new TextEncoder();
 const ADMIN_EMAIL = "admin@gmail.com";
 const COOKIE = "__Host-nexora_crm_session";
 const SESSION_SECONDS = 12 * 60 * 60;
-const PBKDF2_ITERATIONS = 310000;
+const PBKDF2_ITERATIONS = 100000;
 
 function b64url(bytes) {
   let binary = "";
