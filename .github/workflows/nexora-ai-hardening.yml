@@ -2,7 +2,7 @@ name: Nexora AI hardening checks
 
 on:
   push:
-    branches: [feature/nexora-ai-main-conversation]
+    branches: [feature/nexora-ai-main-conversation, fix/nexora-pages-ai-leads]
   pull_request:
     branches: [main]
     paths:
