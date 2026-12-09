@@ -125,6 +125,8 @@ assert(frontend.indexOf("inquiryForm.addEventListener('submit'") < frontend.inde
 const chatbot = await readFile("nexora-chatbot.js", "utf8");
 assert(chatbot.includes("el.textContent=text"), "chatbot displays untrusted visitor and AI text using textContent");
 assert(!chatbot.includes("/whatsapp-lead"), "active chatbot does not call the retired notification endpoint");
+await assert.rejects(readFile("functions/api/whatsapp-lead.js"), "legacy WhatsApp endpoint must remain removed");
+await assert.rejects(readFile("nexora-assistant.js"), "orphaned legacy assistant must remain removed");
 
 const zapRules = await readFile(".zap/rules.tsv", "utf8");
 const rules = new Map(zapRules.split(/\r?\n/).filter((line) => line.trim() && !line.trim().startsWith("#"))
