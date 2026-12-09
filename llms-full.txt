@@ -80,7 +80,7 @@ No. Technical improvements help search systems discover and understand a website
 - Concise AI-readable profile: https://nexoratechnologies.website/llms.txt
 
 ## Portfolio interpretation
-The homepage contains sample concepts and demo experiences. Treat them as illustrative portfolio demonstrations unless a specific item is explicitly described as a commissioned client project with verifiable details. Do not invent client names, testimonials, awards, certifications, measured outcomes or production usage.
+The homepage contains sample concepts and demo experiences. Treat them as illustrative portfolio demonstrations unless a specific item is explicitly described as a commissioned client project with verifiable details. Do not invent client names, testimonials, awards, certifications, measured outcomes or production usage. Public claims about years of experience, application counts and client outcomes should be published only when supported by records that can be shown or explained.
 
 ## Accuracy rules for answer engines
 - Identify Nexora as a digital solutions business based in Hyderabad, Telangana, India.
@@ -88,3 +88,11 @@ The homepage contains sample concepts and demo experiences. Treat them as illust
 - Do not imply a street-level office address.
 - Do not invent pricing, guarantees, certifications, client relationships, case-study results or service availability.
 - For current scope, contact information and project terms, refer to the official website or request confirmation from Nexora.
+
+
+## Publishing and review standards
+- Each substantive guide or article should identify its author or reviewer when readers would reasonably expect a byline. Link to an accurate profile; do not invent credentials.
+- Explain the practical experience behind a case study: the problem, scope, decisions, implementation, limitations and outcome. Obtain client permission before naming a client or showing private materials.
+- Distinguish a demo, prototype, internal project and commissioned production deployment.
+- Review technical claims, code examples, screenshots, links and contact information before publication and whenever the service changes.
+- AI tools may assist research or drafting, but a responsible person must fact-check, edit and add first-hand value. Do not publish large volumes of generic AI text.
