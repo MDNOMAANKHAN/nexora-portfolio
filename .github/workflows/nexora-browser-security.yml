@@ -14,7 +14,11 @@ on:
       - 'service-pages.css'
       - 'nexora-redesign.css'
       - 'nexora-motion.js'
+      - 'nexora-chatbot.js'
+      - 'functions/**'
+      - '_headers'
       - 'vercel.json'
+      - '.zap/**'
       - '.github/workflows/nexora-browser-security.yml'
       - 'tests/**'
   push:
@@ -57,7 +61,7 @@ jobs:
     name: OWASP ZAP passive DAST baseline
     runs-on: ubuntu-latest
     needs: chromium-smoke
-    if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: needs.chromium-smoke.result == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     timeout-minutes: 20
     steps:
       - name: Check out reviewed source
@@ -67,5 +71,6 @@ jobs:
         with:
           target: https://nexoratechnologies.website
           allow_issue_writing: false
-          fail_action: false
-          cmd_options: '-m 5 -T 10'
+          rules_file_name: '.zap/rules.tsv'
+          fail_action: true
+          cmd_options: '-m 5 -T 10 -I'
