@@ -7,6 +7,9 @@ const htmlPaths = [
   ...readdirSync(root, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith('.html'))
     .map((entry) => entry.name),
+  ...readdirSync(join(root, 'brand'), { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.html'))
+    .map((entry) => join('brand', entry.name)),
   ...readdirSync(join(root, 'research'), { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith('.html'))
     .map((entry) => join('research', entry.name)),
@@ -90,6 +93,37 @@ for (const [file, html] of documents) {
 
   report.push(`${file}: title, canonical, IDs, JSON-LD and link checks complete`);
 }
+
+
+const identity = 'Nexora Technologies is a founder-led digital solutions business based in Hyderabad, Telangana, India. It plans and develops business websites and custom web applications for small and local businesses in Hyderabad and clients across India.';
+const brandProfile = JSON.parse(readFileSync(join(root, 'brand-profile.json'), 'utf8'));
+if (brandProfile.name !== 'Nexora Technologies') fail('brand-profile.json', 'brand name must be canonical');
+if (brandProfile.description !== identity) fail('brand-profile.json', 'canonical brand description mismatch');
+if (brandProfile.url !== 'https://nexoratechnologies.website/') fail('brand-profile.json', 'official domain mismatch');
+if (brandProfile.email !== 'contact@nexoratechnologies.website' || brandProfile.telephone !== '+91-73308-04540') fail('brand-profile.json', 'public contact details mismatch');
+if (!documents.get('brand/index.html')?.includes(identity)) fail('brand/index.html', 'canonical brand description missing');
+if (!documents.get('index.html')?.includes('href="/brand-profile.json"')) fail('index.html', 'structured brand profile is not discoverable from homepage');
+for (const referenceFile of ['llms.txt', 'llms-full.txt']) {
+  const reference = readFileSync(join(root, referenceFile), 'utf8');
+  if (!reference.includes(identity)) fail(referenceFile, 'canonical brand description missing');
+  if (!reference.includes('https://nexoratechnologies.website/brand-profile.json')) fail(referenceFile, 'structured brand profile link missing');
+}
+const homepage = documents.get('index.html') || '';
+if (!homepage.includes('Discuss your project')) fail('index.html', 'primary project CTA missing');
+if (!homepage.includes('Continue to WhatsApp')) fail('index.html', 'clear enquiry submission CTA missing');
+const customApp = documents.get('custom-web-application-development.html') || '';
+const detailTokens = [...customApp.matchAll(/<\/?details\b[^>]*>/gi)].map((match) => match[0]);
+let detailsDepth = 0;
+let maximumDetailsDepth = 0;
+for (const token of detailTokens) {
+  if (token.startsWith('</')) detailsDepth--;
+  else { detailsDepth++; maximumDetailsDepth = Math.max(maximumDetailsDepth, detailsDepth); }
+}
+if (detailsDepth !== 0 || maximumDetailsDepth > 1) fail('custom-web-application-development.html', 'FAQ details elements must be balanced and not nested');
+const customJsonLd = customApp.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+const customGraph = customJsonLd ? JSON.parse(customJsonLd[1]) : {};
+const customFaq = (customGraph['@graph'] || []).find((item) => item['@type'] === 'FAQPage');
+if (customFaq && customFaq.mainEntity.length !== (customApp.match(/<details\b/g) || []).length) fail('custom-web-application-development.html', 'visible FAQ count must match FAQPage structured data');
 
 for (const line of report) console.log('PASS ' + line);
 if (failures.length) {

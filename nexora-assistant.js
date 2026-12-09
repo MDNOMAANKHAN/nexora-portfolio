@@ -8,7 +8,7 @@
     {key:'name',type:'text',title:'First, what should we call you?',hint:'We’ll use this to personalise your enquiry.',placeholder:'Your full name',required:true},
     {key:'business',type:'text',title:'What is your business or brand name?',hint:'If this is a new idea, you can enter “Not started yet”.',placeholder:'Business or brand name',required:true},
     {key:'businessType',type:'choice',title:'What best describes your business?',hint:'Choose the closest match.',options:['Retail / shop','Restaurant / food','Healthcare / clinic','Education / coaching','Professional services','Startup / personal brand','Other']},
-    {key:'service',type:'choice',title:'What would you like Nexora to help with?',hint:'Choose the service you are most interested in.',options:['Business website development','Custom web application','Booking or management system','Cloud & DevOps solutions','Digital marketing & lead generation','Website redesign or maintenance','Not sure — help me decide']},
+    {key:'service',type:'choice',title:'What would you like Nexora to help with?',hint:'Choose the service you are most interested in.',options:['Business website design and development','Custom web application development','Booking or management workflow','Website redesign and support','Not sure — help me decide']},
     {key:'budget',type:'choice',title:'What budget range are you considering?',hint:'This helps us suggest a realistic starting scope.',options:['Below ₹10,000','₹10,000 – ₹25,000','₹25,000 – ₹50,000','₹50,000 – ₹1,00,000','Above ₹1,00,000','Need guidance first']},
     {key:'timeline',type:'choice',title:'When would you like to get started?',hint:'A rough timeline is absolutely fine.',options:['Immediately','Within 1–2 weeks','Within a month','Within 1–3 months','Just exploring']},
     {key:'phone',type:'tel',title:'What is the best phone number to reach you?',hint:'Include your country code if you are outside India.',placeholder:'+91 98765 43210',required:true},
@@ -23,7 +23,7 @@
     <section class="nx-assistant-panel" id="nx-assistant-panel" role="dialog" aria-modal="false" aria-label="Nexora project assistant">
       <header class="nx-assistant-header"><span class="nx-assistant-mark" aria-hidden="true">N.</span><span class="nx-assistant-heading"><strong>Nexora Technologies</strong><small><i class="nx-assistant-online"></i>Here to help with your project</small></span><button class="nx-assistant-close" type="button" aria-label="Close assistant">×</button></header>
       <div class="nx-assistant-progress" aria-hidden="true"><span></span></div><div class="nx-assistant-body" aria-live="polite"></div>
-      <div class="nx-assistant-foot">Your answers are sent to Nexora when you submit this enquiry. <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a>.</div>
+      <div class="nx-assistant-foot">Your answers are sent to Nexora when you submit this enquiry. <a href="/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>.</div>
     </section>`;
   const launcher = host.querySelector('.nx-assistant-launcher');
   const body = host.querySelector('.nx-assistant-body');

@@ -1,0 +1,62 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://nexoratechnologies.website/#organization",
+  "name": "Nexora Technologies",
+  "url": "https://nexoratechnologies.website/",
+  "description": "Nexora Technologies is a founder-led digital solutions business based in Hyderabad, Telangana, India. It plans and develops business websites and custom web applications for small and local businesses in Hyderabad and clients across India.",
+  "email": "contact@nexoratechnologies.website",
+  "telephone": "+91-73308-04540",
+  "founder": {
+    "@type": "Person",
+    "@id": "https://nexoratechnologies.website/#founder",
+    "name": "MD Nomaan Khan",
+    "jobTitle": "Founder",
+    "url": "https://nexoratechnologies.website/#about",
+    "sameAs": [
+      "https://www.linkedin.com/in/md-nomaan-khan-482485420/"
+    ]
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Hyderabad",
+    "addressRegion": "Telangana",
+    "addressCountry": "IN"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Hyderabad"
+    },
+    {
+      "@type": "State",
+      "name": "Telangana"
+    },
+    {
+      "@type": "Country",
+      "name": "India"
+    }
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "project enquiries",
+    "telephone": "+91-73308-04540",
+    "email": "contact@nexoratechnologies.website",
+    "availableLanguage": [
+      "English",
+      "Hindi",
+      "Telugu"
+    ]
+  },
+  "knowsAbout": [
+    "Business website design and development",
+    "Custom web application development",
+    "Admin dashboards and management tools",
+    "Customer and staff portals",
+    "Booking and appointment workflows",
+    "Website redesign and support"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/md-nomaan-khan-482485420/"
+  ]
+}
