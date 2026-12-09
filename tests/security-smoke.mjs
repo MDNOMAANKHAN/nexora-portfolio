@@ -18,6 +18,8 @@ const requiredHeaders = [
   'x-frame-options',
   'referrer-policy',
   'permissions-policy',
+  'cross-origin-opener-policy',
+  'access-control-allow-origin',
 ];
 
 const browser = await chromium.launch({ headless: true });
@@ -55,9 +57,11 @@ try {
       if (!(name in homeHeaders)) addFailure(`Missing deployed security header: ${name}`);
     }
     const csp = homeHeaders['content-security-policy'] || '';
-    for (const directive of ["default-src 'self'", "script-src 'self'", "object-src 'none'", "frame-ancestors 'none'"]) {
+    for (const directive of ["default-src 'self'", "script-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "img-src 'self' data:"]) {
       if (!csp.includes(directive)) addFailure(`CSP missing directive: ${directive}`);
     }
+    if (csp.includes("img-src 'self' data: https:")) addFailure('CSP still permits images from every HTTPS origin');
+    if (homeHeaders['access-control-allow-origin'] !== baseUrl) addFailure('Static resources must not advertise wildcard or unrelated CORS origins');
     if (!/max-age=\d+/.test(homeHeaders['strict-transport-security'] || '')) {
       addFailure('HSTS header is missing a max-age');
     }
@@ -69,6 +73,15 @@ try {
     for (const name of requiredHeaders) {
       if (!configured.has(name)) addFailure(`vercel.json does not configure ${name}`);
     }
+    const pagesHeaders = await fs.readFile('_headers', 'utf8');
+    for (const name of requiredHeaders) {
+      if (!pagesHeaders.toLowerCase().includes(name + ':')) addFailure(`_headers does not configure ${name}`);
+    }
+    const cspHeader = configured.get('content-security-policy') || '';
+    if (!cspHeader.includes("img-src 'self' data:")) addFailure('vercel.json CSP must restrict images to first-party and data URLs');
+    if (cspHeader.includes("img-src 'self' data: https:")) addFailure('vercel.json CSP still allows arbitrary HTTPS image origins');
+    if (configured.get('cross-origin-opener-policy') !== 'same-origin') addFailure('vercel.json must set COOP to same-origin');
+    if (configured.get('access-control-allow-origin') !== baseUrl) addFailure('vercel.json must use exact-origin CORS instead of wildcard CORS');
     report.push('PR source security-header configuration checked (deployment pending)');
   }
 
@@ -145,6 +158,22 @@ try {
     assert(message.includes(expected), `WhatsApp draft missing field: ${expected}`);
   }
   report.push('WhatsApp enquiry draft contains required fields (send action intercepted; nothing sent)');
+
+  // Return a hostile-looking AI response and verify it is rendered as text, not HTML.
+  const xssPayload = '<img src=x onerror="window.__xssExecuted = true">';
+  await page.route('**/api/chat', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ reply: xssPayload, lead: {}, readyForSubmission: false })
+  }));
+  await page.locator('.nx-chat-launcher').click({ force: true });
+  await page.locator('.nx-chat-compose textarea').fill(xssPayload);
+  await page.locator('.nx-chat-send').click();
+  await page.waitForFunction((expected) =>
+    document.querySelector('.nx-chat-messages')?.textContent.includes(expected), xssPayload);
+  assert.equal(await page.locator('.nx-chat-messages img').count(), 0, 'Untrusted chatbot content must not create HTML elements');
+  assert.equal(await page.evaluate(() => Boolean(window.__xssExecuted)), false, 'Chatbot content must not execute event handlers');
+  report.push('Chatbot renders untrusted messages as text; XSS regression payload was not interpreted');
 
   const cspViolations = await page.evaluate(() => (window.__cspViolations || []).filter((violation) =>
     !(violation.blockedURI || '').startsWith('https://static.cloudflareinsights.com/beacon.min.js')
