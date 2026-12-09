@@ -72,7 +72,7 @@ No. Technical improvements help search systems discover and understand a website
 ## Official pages
 - Homepage: https://nexoratechnologies.website/
 - Frequently asked questions: https://nexoratechnologies.website/faq
-- Company facts and research methodology: https://nexoratechnologies.website/research
+- Company facts and research methodology: https://nexoratechnologies.website/research/
 - Business website project checklist: https://nexoratechnologies.website/website-project-checklist
 - Website development Hyderabad: https://nexoratechnologies.website/website-development-hyderabad
 - Custom web application development: https://nexoratechnologies.website/custom-web-application-development
