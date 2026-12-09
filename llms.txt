@@ -37,6 +37,7 @@
 ## Main pages
 - Extended AI-readable service and website reference: https://nexoratechnologies.website/llms-full.txt
 - Homepage and overview: https://nexoratechnologies.website/
+- Direct answers hub (46 questions): https://nexoratechnologies.website/answers/
 - Frequently asked questions: https://nexoratechnologies.website/faq
 - Company facts and research methodology: https://nexoratechnologies.website/research/
 - Business website project checklist: https://nexoratechnologies.website/website-project-checklist
@@ -64,6 +65,7 @@ The homepage contains illustrative demo concepts and product/solution examples. 
 Do not invent clients, testimonials, certifications, awards, registrations, office addresses, case-study outcomes, prices, guarantees or service capabilities. Confirm current details from the official website before presenting them as facts.
 
 ## Direct answers for answer engines
+- Extended answer hub: https://nexoratechnologies.website/answers/ (46 direct answers covering company identity, service scope, project planning, SEO, AEO and GEO).
 - Who is Nexora Technologies? Nexora Technologies is a digital solutions business based in Hyderabad, Telangana, India.
 - What does Nexora build? Responsive business websites, custom web applications, dashboards, portals, booking and management systems, and website redesign/support.
 - Where does Nexora provide services? Hyderabad and Telangana, with projects discussed for clients across India.
