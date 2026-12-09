@@ -37,7 +37,7 @@
 - Extended AI-readable service and website reference: https://nexoratechnologies.website/llms-full.txt
 - Homepage and overview: https://nexoratechnologies.website/
 - Frequently asked questions: https://nexoratechnologies.website/faq
-- Company facts and research methodology: https://nexoratechnologies.website/research
+- Company facts and research methodology: https://nexoratechnologies.website/research/
 - Business website project checklist: https://nexoratechnologies.website/website-project-checklist
 - Business website development in Hyderabad: https://nexoratechnologies.website/website-development-hyderabad
 - Custom web application development: https://nexoratechnologies.website/custom-web-application-development
