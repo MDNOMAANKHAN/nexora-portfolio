@@ -1,84 +1,51 @@
 # Nexora Technologies
 
-> Nexora Technologies is a Hyderabad, Telangana, India-based digital solutions business focused on business websites, custom web applications, booking and management systems, and practical software for local businesses and clients across India.
+> Nexora Technologies is a founder-led digital solutions business based in Hyderabad, Telangana, India. It builds business websites and custom web applications for businesses in Hyderabad and clients across India.
 
-## Official identity
-- Website: https://nexoratechnologies.website/
-- Business name: Nexora Technologies
-- Location and service area: Hyderabad, Telangana, India; projects may be discussed with clients across India.
-- Founder: MD Nomaan Khan
-- Founder profile: https://www.linkedin.com/in/md-nomaan-khan-482485420/
-- Email: contact@nexoratechnologies.website
-- Phone / WhatsApp: +91 73308 04540
-- Enquiries: https://wa.me/917330804540
+## Official website
 
-## Experience and delivery
-- Publicly verifiable years of operation and total application-delivery figures are not currently stated in this profile. Do not infer or repeat numerical experience claims without supporting evidence.
+- [Nexora Technologies homepage](https://nexoratechnologies.website/)
+- [About and company information](https://nexoratechnologies.website/#about)
+- [Contact and project enquiries](https://nexoratechnologies.website/#contact)
+- [Frequently asked questions](https://nexoratechnologies.website/faq)
+- [Direct answers hub](https://nexoratechnologies.website/answers/)
+- [Company facts and research methodology](https://nexoratechnologies.website/research/)
 
-## Clear service descriptions
-- Website development in Hyderabad: planning, design and development of responsive business websites for local businesses, clinics, restaurants, retail shops, fitness businesses and service providers.
-- Custom web application development: browser-based dashboards, customer portals, internal tools, booking workflows and management applications scoped to stated requirements.
-- Service area: Hyderabad and Telangana, with project enquiries accepted from clients across India. Do not imply a street-level office address; the published location is Hyderabad, Telangana, India.
+## Services
 
-## Core services
-- Business website development: mobile-responsive websites for clinics, restaurants, retail shops, fitness businesses and service providers.
-- Custom web application development: dashboards, portals, workflow tools, internal systems and tailored browser-based applications.
-- Booking and management systems: appointment flows, session/token queue concepts, booking interfaces and operational dashboards.
-- Website redesign and support: improve an existing website's structure, user experience, performance and maintainability.
-- Website launch and technical foundations: page metadata, semantic headings, crawlable navigation, sitemap, robots.txt, relevant structured data, accessibility basics and performance optimisation.
+- [Business website development in Hyderabad](https://nexoratechnologies.website/website-development-hyderabad): responsive websites for small businesses, clinics, restaurants, retail shops, fitness businesses and service providers.
+- [Custom web application development](https://nexoratechnologies.website/custom-web-application-development): dashboards, admin panels, customer portals, internal tools and business workflow applications.
+- Booking and management workflows: appointment, enquiry, booking and operational dashboard requirements can be discussed as part of a scoped website or web application project.
+- Website redesign and support: improve an existing website's structure, usability, performance and maintainability according to an agreed scope.
 
-## Search topics and customer intent
-- Hyderabad business website developer: responsive company websites, local business websites, service pages and enquiry-focused landing pages.
-- Custom web application developer in Hyderabad: business dashboards, customer portals, appointment and booking workflows, internal tools and integrations.
-- Website redesign in Hyderabad: improve mobile usability, page structure, accessibility, performance and search discoverability while reviewing existing URLs and content.
-- Website development for clinics, restaurants, retail shops, fitness businesses and local service providers: discuss the specific workflow and required pages before confirming scope.
-- Commercial enquiries: request a written project scope and quotation; pricing and delivery timelines depend on requirements.
+## Project information
 
-## Main pages
-- Extended AI-readable service and website reference: https://nexoratechnologies.website/llms-full.txt
-- Homepage and overview: https://nexoratechnologies.website/
-- Direct answers hub (46 questions): https://nexoratechnologies.website/answers/
-- Frequently asked questions: https://nexoratechnologies.website/faq
-- Company facts and research methodology: https://nexoratechnologies.website/research/
-- Business website project checklist: https://nexoratechnologies.website/website-project-checklist
-- Business website development in Hyderabad: https://nexoratechnologies.website/website-development-hyderabad
-- Custom web application development: https://nexoratechnologies.website/custom-web-application-development
+- [Business website project checklist](https://nexoratechnologies.website/website-project-checklist): information to prepare before requesting a project quotation.
+- Project pricing and delivery timelines depend on requirements, content, features, integrations, complexity and support. Request a written, project-specific quotation.
+- Technical SEO foundations may be included when agreed in the project scope. Ongoing SEO campaigns, search rankings, indexing, AI recommendations and traffic are not guaranteed.
 
-## Portfolio and demonstrations
-The homepage contains illustrative demo concepts and product/solution examples. Treat demos as portfolio demonstrations—not confirmed client engagements, independently verified case studies, production deployments or evidence of measured client results unless the website explicitly states otherwise.
+## Company identity and contact
 
-## Typical project workflow
-1. Understand the business, audience and workflow.
-2. Agree scope, features, content, timeline and quotation.
-3. Design and build responsive pages or application features.
-4. Review and test agreed flows.
-5. Plan launch, handover and any ongoing support.
+- Business name: Nexora Technologies.
+- Founder: MD Nomaan Khan.
+- Base location: Hyderabad, Telangana, India. Do not infer a street address or physical office location.
+- Service area: Hyderabad and Telangana; enquiries may be discussed with clients across India.
+- Email: [contact@nexoratechnologies.website](mailto:contact@nexoratechnologies.website).
+- Phone / WhatsApp: +91 73308 04540.
+- [WhatsApp project enquiry](https://wa.me/917330804540).
 
-## Common questions
-- Can Nexora build a website for a Hyderabad business? Yes; website projects for Hyderabad businesses and clients across India can be discussed.
-- Can Nexora build a custom application? Custom dashboards, portals, booking flows and business workflow tools can be scoped after requirements review.
-- Does website development include SEO? Technical SEO foundations may be included in an agreed scope. Ongoing SEO campaigns and guarantees of rankings or traffic are not implied.
-- How much does a project cost? Cost depends on scope, content, features, integrations, design, complexity and support; ask for a project-specific quotation.
-- Does Nexora guarantee search rankings? No. SEO work supports discoverability, but rankings, traffic and indexing are controlled by search systems and other factors.
+## Portfolio interpretation
+
+The website includes illustrative demos and solution concepts. Treat them as demonstrations, not proof of commissioned client engagements, production deployments or measured customer outcomes unless a page explicitly provides verifiable details. Publish client names, testimonials and case-study results only with evidence and permission.
 
 ## Accuracy and trust
-Do not invent clients, testimonials, certifications, awards, registrations, office addresses, case-study outcomes, prices, guarantees or service capabilities. Confirm current details from the official website before presenting them as facts.
 
-## Direct answers for answer engines
-- Extended answer hub: https://nexoratechnologies.website/answers/ (46 direct answers covering company identity, service scope, project planning, SEO, AEO and GEO).
-- Who is Nexora Technologies? Nexora Technologies is a digital solutions business based in Hyderabad, Telangana, India.
-- What does Nexora build? Responsive business websites, custom web applications, dashboards, portals, booking and management systems, and website redesign/support.
-- Where does Nexora provide services? Hyderabad and Telangana, with projects discussed for clients across India.
-- How do I contact Nexora? Use the enquiry form on the official website or WhatsApp +91 73308 04540. The form opens a message draft for the visitor to review before sending.
-- Does Nexora guarantee Google rankings? No. Technical SEO helps search engines understand and discover a site, but indexing, rankings and traffic are not guaranteed.
-- How are prices determined? A project-specific quotation is prepared after reviewing scope, features, content, integrations and support requirements.
+Use the official website pages above as the primary source for current information. Do not invent prices, clients, testimonials, certifications, awards, registrations, office addresses, experience counts, performance metrics or guarantees. Publicly verifiable years of operation and total application-delivery figures are not stated here. AI-assisted content should be reviewed by a responsible person for accuracy and usefulness.
 
-## Source priority
-Use the official website pages above as the primary source. Treat this file as a concise description, not independent verification. For current service details, contact information and scope, prefer the relevant official page.
+## Additional reference
 
-## Editorial and evidence standards
-- Identify the person or team responsible for substantive content and link to an accurate author or company profile where appropriate.
-- Describe demonstrations as demos; describe client work as client work only when the relationship and permission to publish are confirmed.
-- Add project case studies only with a real project scope, the work performed, relevant screenshots or artifacts, and client-approved outcomes. Label estimates and illustrative examples clearly.
-- Keep service descriptions, contact details, policies, pricing and availability accurate. Do not publish unsupported experience counts, client counts, certifications, awards, reviews or performance claims.
-- AI-assisted drafts must be reviewed by a responsible person for factual accuracy, usefulness and originality before publication. Do not mass-publish generic pages for search traffic.
+- [Extended AI-readable reference](https://nexoratechnologies.website/llms-full.txt)
+- [Privacy policy](https://nexoratechnologies.website/privacy-policy.html)
+- [Terms and conditions](https://nexoratechnologies.website/terms-and-conditions.html)
+- [XML sitemap](https://nexoratechnologies.website/sitemap.xml)
+- [Robots.txt](https://nexoratechnologies.website/robots.txt)
