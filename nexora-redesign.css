@@ -170,3 +170,24 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 .is-scrolling .scroll-progress:after{opacity:1;animation:nexora-scroll-shimmer .8s linear infinite}
 @keyframes nexora-scroll-shimmer{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){.scroll-progress:after{animation:none!important}.is-scrolling .scroll-progress{height:2px}}
+
+
+/* Open-source project spotlight */
+.opensource-panel{display:grid;grid-template-columns:minmax(150px,.36fr) minmax(0,1fr);gap:clamp(24px,5vw,68px);align-items:center;padding:clamp(24px,4.5vw,58px);border:1px solid rgba(104,190,255,.24);border-radius:24px;background:radial-gradient(circle at 12% 18%,rgba(18,123,235,.2),transparent 34%),linear-gradient(145deg,rgba(13,32,57,.94),rgba(5,16,31,.97));box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 60px rgba(0,0,0,.2)}
+.opensource-emblem{display:grid;place-content:center;gap:8px;aspect-ratio:1;width:min(100%,210px);margin:auto;border:1px solid rgba(90,194,255,.38);border-radius:28px;background:radial-gradient(circle at 50% 35%,rgba(32,143,255,.35),rgba(8,31,58,.94) 68%);box-shadow:0 0 48px rgba(19,135,255,.16),inset 0 1px 0 rgba(255,255,255,.1);color:#e8f7ff;text-align:center}
+.opensource-emblem span{font:700 clamp(54px,7vw,78px)/.95 var(--display);letter-spacing:-.09em;text-shadow:0 0 28px rgba(80,205,255,.35)}
+.opensource-emblem small{color:#7dcfff;font-size:8px;font-weight:800;letter-spacing:.2em}
+.opensource-content{min-width:0}
+.opensource-content h3{margin:12px 0 10px;color:#f2f7ff;font:650 clamp(28px,3.2vw,40px)/1.1 var(--display);letter-spacing:-.045em}
+.opensource-content>p:not(.opensource-attribution){max-width:760px;margin:0;color:#aec0d7;font-size:13px;line-height:1.85}
+.opensource-tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.opensource-tags span{padding:7px 10px;border:1px solid rgba(93,177,245,.22);border-radius:999px;background:rgba(16,82,146,.17);color:#b8e6ff;font-size:9px;font-weight:700;letter-spacing:.04em}
+.opensource-attribution{max-width:760px;margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(138,180,224,.15);color:#849bb7;font-size:10px;line-height:1.75}
+.opensource-attribution strong{color:#c8d9eb}
+.opensource-attribution a{color:#82d5ff;text-decoration:underline;text-decoration-color:rgba(130,213,255,.4);text-underline-offset:3px}
+.opensource-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.opensource-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 15px;border:1px solid rgba(65,171,255,.42);border-radius:10px;background:linear-gradient(110deg,rgba(14,115,231,.26),rgba(14,70,148,.19));color:#d7f0ff;font-size:10px;font-weight:750;text-decoration:none;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.opensource-link:hover{transform:translateY(-2px);border-color:rgba(90,207,255,.8);background:rgba(20,112,201,.28)}
+.opensource-link-secondary{border-color:rgba(130,170,215,.22);background:rgba(255,255,255,.025);color:#afc3dc}
+@media(max-width:680px){.opensource-panel{grid-template-columns:1fr;gap:24px;padding:22px 18px;border-radius:19px}.opensource-emblem{width:126px;border-radius:22px}.opensource-emblem span{font-size:58px}.opensource-content h3{font-size:30px}.opensource-content>p:not(.opensource-attribution){font-size:12px}.opensource-actions{display:grid;grid-template-columns:1fr}.opensource-link{width:100%}}
+@media(prefers-reduced-motion:reduce){.opensource-link{transition:none}}
