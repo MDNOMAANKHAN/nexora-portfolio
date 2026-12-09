@@ -120,7 +120,7 @@ if (!openSourceSpotlight.includes('Video ShotCraft')) fail('index.html', 'Video 
 if (!openSourceSpotlight.includes('https://github.com/MDNOMAANKHAN/video-shotcraft')) fail('index.html', 'Video ShotCraft fork link is missing');
 if (!openSourceSpotlight.includes('https://github.com/Vincentwei1021/video-shotcraft')) fail('index.html', 'original project attribution link is missing');
 if (!openSourceSpotlight.includes('unchanged fork of the upstream project')) fail('index.html', 'fork status must remain transparent');
-const customApp = documents.get('custom-web-application-development.html') || '';const customApp = documents.get('custom-web-application-development.html') || '';
+const customApp = documents.get('custom-web-application-development.html') || '';
 const detailTokens = [...customApp.matchAll(/<\/?details\b[^>]*>/gi)].map((match) => match[0]);
 let detailsDepth = 0;
 let maximumDetailsDepth = 0;
