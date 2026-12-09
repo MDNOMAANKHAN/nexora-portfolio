@@ -35,6 +35,7 @@
 - Commercial enquiries: request a written project scope and quotation; pricing and delivery timelines depend on requirements.
 
 ## Main pages
+- Extended AI-readable service and website reference: https://nexoratechnologies.website/llms-full.txt
 - Homepage and overview: https://nexoratechnologies.website/
 - Business website development in Hyderabad: https://nexoratechnologies.website/website-development-hyderabad.html
 - Custom web application development: https://nexoratechnologies.website/custom-web-application-development.html
