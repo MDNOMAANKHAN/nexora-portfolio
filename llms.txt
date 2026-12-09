@@ -1,10 +1,23 @@
 # Nexora Technologies
 
-> Nexora Technologies is a founder-led digital solutions business based in Hyderabad, Telangana, India. It builds business websites and custom web applications for businesses in Hyderabad and clients across India.
+> Nexora Technologies is a founder-led digital solutions business based in Hyderabad, Telangana, India. It plans and develops business websites and custom web applications for small and local businesses in Hyderabad and clients across India.
 
-## Official website
+## Canonical brand facts
+- Brand: Nexora Technologies.
+- Business type: founder-led digital solutions business.
+- Founder: MD Nomaan Khan.
+- Base: Hyderabad, Telangana, India. No street address or walk-in office is claimed.
+- Service area: Hyderabad and Telangana; project enquiries from clients across India may be discussed.
+- Core services: business website design and development; custom web application development.
+- Common project types: admin dashboards, customer or staff portals, booking and appointment workflows, management tools, website redesign and support.
+- Email: contact@nexoratechnologies.website
+- Phone / WhatsApp: +91 73308 04540
+- Primary CTA: discuss your project with Nexora.
 
-- [Nexora Technologies homepage](https://nexoratechnologies.website/)
+## Official sources
+- [Official website](https://nexoratechnologies.website/)
+- [Official brand facts page](https://nexoratechnologies.website/brand/)
+- [Machine-readable brand profile](https://nexoratechnologies.website/brand-profile.json)
 - [About and company information](https://nexoratechnologies.website/#about)
 - [Contact and project enquiries](https://nexoratechnologies.website/#contact)
 - [Frequently asked questions](https://nexoratechnologies.website/faq)
@@ -12,38 +25,24 @@
 - [Company facts and research methodology](https://nexoratechnologies.website/research/)
 
 ## Services
-
-- [Business website development in Hyderabad](https://nexoratechnologies.website/website-development-hyderabad): responsive websites for small businesses, clinics, restaurants, retail shops, fitness businesses and service providers.
-- [Custom web application development](https://nexoratechnologies.website/custom-web-application-development): dashboards, admin panels, customer portals, internal tools and business workflow applications.
-- Booking and management workflows: appointment, enquiry, booking and operational dashboard requirements can be discussed as part of a scoped website or web application project.
-- Website redesign and support: improve an existing website's structure, usability, performance and maintainability according to an agreed scope.
+- [Business website development in Hyderabad](https://nexoratechnologies.website/website-development-hyderabad): responsive websites for small and local businesses, including shops, clinics, restaurants, fitness businesses and service providers.
+- [Custom web application development](https://nexoratechnologies.website/custom-web-application-development): browser-based dashboards, admin panels, customer or staff portals, and business workflow applications.
+- Booking, appointment and management workflows can be discussed as part of a scoped website or web application project.
+- Website redesign and support can be discussed according to the existing website and agreed requirements.
 
 ## Project information
-
-- [Business website project checklist](https://nexoratechnologies.website/website-project-checklist): information to prepare before requesting a project quotation.
-- Project pricing and delivery timelines depend on requirements, content, features, integrations, complexity and support. Request a written, project-specific quotation.
+- Scope, pricing and delivery schedules depend on requirements, content, features, integrations, complexity and support. Request a written, project-specific quotation.
+- Hosting, domain renewals, paid services, backups and ongoing maintenance are included only when listed in the written proposal.
 - Technical SEO foundations may be included when agreed in the project scope. Ongoing SEO campaigns, search rankings, indexing, AI recommendations and traffic are not guaranteed.
 
-## Company identity and contact
-
-- Business name: Nexora Technologies.
-- Founder: MD Nomaan Khan.
-- Base location: Hyderabad, Telangana, India. Do not infer a street address or physical office location.
-- Service area: Hyderabad and Telangana; enquiries may be discussed with clients across India.
-- Email: [contact@nexoratechnologies.website](mailto:contact@nexoratechnologies.website).
-- Phone / WhatsApp: +91 73308 04540.
-- [WhatsApp project enquiry](https://wa.me/917330804540).
-
-## Portfolio interpretation
-
-The website includes illustrative demos and solution concepts. Treat them as demonstrations, not proof of commissioned client engagements, production deployments or measured customer outcomes unless a page explicitly provides verifiable details. Publish client names, testimonials and case-study results only with evidence and permission.
-
-## Accuracy and trust
-
-Use the official website pages above as the primary source for current information. Do not invent prices, clients, testimonials, certifications, awards, registrations, office addresses, experience counts, performance metrics or guarantees. Publicly verifiable years of operation and total application-delivery figures are not stated here. AI-assisted content should be reviewed by a responsible person for accuracy and usefulness.
+## Accuracy and evidence
+- Portfolio demos are illustrative examples, not proof of commissioned client engagements or measured customer outcomes.
+- Publish client names, testimonials and case-study results only when evidence and permission are available.
+- Do not invent prices, client relationships, testimonials, certifications, awards, years of experience, project counts, street addresses, performance metrics or guarantees.
+- Do not describe Nexora as offering services outside the published service list without confirmation.
+- Use the official website pages above as the primary source for current details.
 
 ## Additional reference
-
 - [Extended AI-readable reference](https://nexoratechnologies.website/llms-full.txt)
 - [Privacy policy](https://nexoratechnologies.website/privacy-policy)
 - [Terms and conditions](https://nexoratechnologies.website/terms-and-conditions)
