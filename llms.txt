@@ -45,7 +45,7 @@ Use the official website pages above as the primary source for current informati
 ## Additional reference
 
 - [Extended AI-readable reference](https://nexoratechnologies.website/llms-full.txt)
-- [Privacy policy](https://nexoratechnologies.website/privacy-policy.html)
-- [Terms and conditions](https://nexoratechnologies.website/terms-and-conditions.html)
+- [Privacy policy](https://nexoratechnologies.website/privacy-policy)
+- [Terms and conditions](https://nexoratechnologies.website/terms-and-conditions)
 - [XML sitemap](https://nexoratechnologies.website/sitemap.xml)
 - [Robots.txt](https://nexoratechnologies.website/robots.txt)
