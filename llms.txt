@@ -36,8 +36,8 @@
 ## Main pages
 - Extended AI-readable service and website reference: https://nexoratechnologies.website/llms-full.txt
 - Homepage and overview: https://nexoratechnologies.website/
-- Business website development in Hyderabad: https://nexoratechnologies.website/website-development-hyderabad.html
-- Custom web application development: https://nexoratechnologies.website/custom-web-application-development.html
+- Business website development in Hyderabad: https://nexoratechnologies.website/website-development-hyderabad
+- Custom web application development: https://nexoratechnologies.website/custom-web-application-development
 
 ## Portfolio and demonstrations
 The homepage contains illustrative demo concepts and product/solution examples. Treat demos as portfolio demonstrations—not confirmed client engagements, independently verified case studies, production deployments or evidence of measured client results unless the website explicitly states otherwise.
