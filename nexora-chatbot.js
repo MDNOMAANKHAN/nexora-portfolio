@@ -10,11 +10,11 @@
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v5M20.5 5h7" /><rect x="8" y="12" width="32" height="27" rx="9"/><path d="M15 39v4M33 39v4M8 23H4v9h4M40 23h4v9h-4"/><path d="M17 24h.1M31 24h.1" stroke-width="3.8"/><path d="M18 31c1.7 1.8 3.7 2.7 6 2.7s4.3-.9 6-2.7"/></svg>
     </button>
     <section class="nx-chat-panel" id="nx-chat-panel" aria-label="Nexora AI assistant">
-      <header class="nx-chat-head"><div class="nx-chat-avatar">N.</div><div class="nx-chat-headcopy"><strong>Nexora AI Assistant</strong><small>Business websites · Web apps · Custom software</small></div><button class="nx-chat-close" type="button" aria-label="Close chat">×</button></header>
+      <header class="nx-chat-head"><div class="nx-chat-avatar">N.</div><div class="nx-chat-headcopy"><strong>Nexora AI Assistant</strong><small>Business websites · Custom web applications</small></div><button class="nx-chat-close" type="button" aria-label="Close chat">×</button></header>
       <div class="nx-chat-messages" aria-live="polite"><div class="nx-chat-bubble bot">Hi! Welcome to Nexora Technologies. 👋\n\nI’d be happy to help with your project. First, what name should I call you?</div></div>
       <div class="nx-chat-typing nx-chat-hidden">Nexora AI is typing…</div>
       <div class="nx-chat-compose"><textarea rows="1" maxlength="1200" aria-label="Your message" placeholder="Describe what you need…"></textarea><button class="nx-chat-send" type="button" aria-label="Send message">➤</button></div>
-      <p class="nx-chat-consent">By sharing your contact number and completing this chat, you agree that Nexora Technologies may save your enquiry details and share them with its team to respond. <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. Please don't share passwords or payment details.</p>
+      <p class="nx-chat-consent">By sharing your contact number and completing this chat, you agree that Nexora Technologies may save your enquiry details and share them with its team to respond. <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. Please don't share passwords or payment details.</p>
       <div class="nx-chat-confirm nx-chat-hidden"><div class="nx-chat-status" role="status" aria-live="polite"></div><button type="button" class="nx-chat-submit" hidden>Try again</button></div>
     </section>`;
   document.body.append(root);
@@ -48,7 +48,7 @@
       const response=await fetch(api("/leads"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lead,consent:true,idempotencyKey:submissionKey})});
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit your enquiry.");
       submitted=true;ready=false;
-      addBubble("Thanks, "+(lead.name||"there")+"! We’ve received your details. Our Nexora Technologies team will review your requirements and contact you within 24 hours. We look forward to helping you bring your idea to life! 😊","bot");
+      addBubble("Thanks, "+(lead.name||"there")+"! We’ve received your details. The Nexora Technologies team will review your requirements and follow up using the contact details you provided. We look forward to helping you bring your idea to life! 😊","bot");
       hideSubmissionStatus();
       // A successful lead submission is the end of this conversation. Remove the composer
       // so visitors cannot type or send messages into a completed chat.
