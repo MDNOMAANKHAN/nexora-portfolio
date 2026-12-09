@@ -75,8 +75,9 @@ for (const [file, html] of documents) {
       const targetHtml = documents.get(targetPath) ?? (targetPath.endsWith('.html') ? readFileSync(diskPath, 'utf8') : '');
       if (targetHtml) {
         const fragment = decodeURIComponent(target.hash.slice(1));
-        const escaped = fragment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        if (!new RegExp('\\bid=["\\']' + escaped + '["\\']').test(targetHtml)) {
+        const doubleQuotedId = 'id="' + fragment + '"';
+        const singleQuotedId = "id='" + fragment + "'";
+        if (!targetHtml.includes(doubleQuotedId) && !targetHtml.includes(singleQuotedId)) {
           fail(file, `fragment target does not exist: ${value}`);
         }
       }
