@@ -114,7 +114,13 @@ if (!homepage.includes('Continue to WhatsApp')) fail('index.html', 'clear enquir
 const formStart = homepage.indexOf('<form class="inquiry-form" id="project-inquiry"');
 const enquiryForm = formStart >= 0 ? homepage.slice(formStart, homepage.indexOf('>', formStart) + 1) : '';
 if (!enquiryForm.includes('method="post"')) fail('index.html', 'enquiry form must use POST so personal details are not placed in URL query strings');
-const customApp = documents.get('custom-web-application-development.html') || '';
+
+const openSourceSpotlight = homepage.slice(homepage.indexOf('<section class="open-source section-wrap"'));
+if (!openSourceSpotlight.includes('Video ShotCraft')) fail('index.html', 'Video ShotCraft spotlight is missing');
+if (!openSourceSpotlight.includes('https://github.com/MDNOMAANKHAN/video-shotcraft')) fail('index.html', 'Video ShotCraft fork link is missing');
+if (!openSourceSpotlight.includes('https://github.com/Vincentwei1021/video-shotcraft')) fail('index.html', 'original project attribution link is missing');
+if (!openSourceSpotlight.includes('unchanged fork of the upstream project')) fail('index.html', 'fork status must remain transparent');
+const customApp = documents.get('custom-web-application-development.html') || '';const customApp = documents.get('custom-web-application-development.html') || '';
 const detailTokens = [...customApp.matchAll(/<\/?details\b[^>]*>/gi)].map((match) => match[0]);
 let detailsDepth = 0;
 let maximumDetailsDepth = 0;
