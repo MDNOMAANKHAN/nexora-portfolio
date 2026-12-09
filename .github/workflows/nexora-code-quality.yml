@@ -54,6 +54,7 @@ jobs:
         run: |
           node tests/redesign-source-smoke.mjs
           node tests/ai-hardening-smoke.mjs
+          node tests/site-quality-smoke.mjs
 
   sonar:
     name: SonarQube static analysis and quality gate
