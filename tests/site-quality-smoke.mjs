@@ -111,9 +111,9 @@ for (const referenceFile of ['llms.txt', 'llms-full.txt']) {
 const homepage = documents.get('index.html') || '';
 if (!homepage.includes('Discuss your project')) fail('index.html', 'primary project CTA missing');
 if (!homepage.includes('Continue to WhatsApp')) fail('index.html', 'clear enquiry submission CTA missing');
-const enquiryForm = homepage.match(/<form\b[^>]*\bid=["']project-inquiry["'][^>]*>/i)?.[0] || '';
-if (!/\bmethod=["']post["']/i.test(enquiryForm)) fail('index.html', 'enquiry form must use POST so personal details are not placed in URL query strings');
-const customApp = documents.get('custom-web-application-development.html') || '';
+const formStart = homepage.indexOf('<form class="inquiry-form" id="project-inquiry"');
+const enquiryForm = formStart >= 0 ? homepage.slice(formStart, homepage.indexOf('>', formStart) + 1) : '';
+if (!enquiryForm.includes('method="post"')) fail('index.html', 'enquiry form must use POST so personal details are not placed in URL query strings');
 const detailTokens = [...customApp.matchAll(/<\/?details\b[^>]*>/gi)].map((match) => match[0]);
 let detailsDepth = 0;
 let maximumDetailsDepth = 0;
