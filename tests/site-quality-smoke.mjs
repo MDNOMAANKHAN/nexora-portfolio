@@ -63,7 +63,11 @@ for (const [file, html] of documents) {
     let targetPath = decodeURIComponent(target.pathname).replace(/^\/+/, '');
     if (!targetPath) targetPath = 'index.html';
     else if (targetPath.endsWith('/')) targetPath += 'index.html';
-    else if (!/\.[a-z0-9]+$/i.test(targetPath)) targetPath += '.html';
+    else if (!/\.[a-z0-9]+$/i.test(targetPath)) {
+      const cleanUrlCandidates = [targetPath + '.html', join(targetPath, 'index.html')];
+      const match = cleanUrlCandidates.find((candidate) => existsSync(join(root, candidate)));
+      targetPath = match ?? cleanUrlCandidates[0];
+    }
 
     const diskPath = join(root, targetPath);
     if (!existsSync(diskPath)) {
