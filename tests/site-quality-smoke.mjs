@@ -112,17 +112,18 @@ const homepage = documents.get('index.html') || '';
 if (!homepage.includes('Discuss your project')) fail('index.html', 'primary project CTA missing');
 if (!homepage.includes('Continue to WhatsApp')) fail('index.html', 'clear enquiry submission CTA missing');
 const customApp = documents.get('custom-web-application-development.html') || '';
-const detailTokens = [...customApp.matchAll(/<\\/?details\\b[^>]*>/gi)].map((match) => match[0]);
+const detailTokens = [...customApp.matchAll(/<\/?details\b[^>]*>/gi)].map((match) => match[0]);
 let detailsDepth = 0;
 let maximumDetailsDepth = 0;
 for (const token of detailTokens) {
-  if (/^<\\/i.test(token)) detailsDepth--;
+  if (token.startsWith('</')) detailsDepth--;
   else { detailsDepth++; maximumDetailsDepth = Math.max(maximumDetailsDepth, detailsDepth); }
 }
 if (detailsDepth !== 0 || maximumDetailsDepth > 1) fail('custom-web-application-development.html', 'FAQ details elements must be balanced and not nested');
-const customSchema = [...customApp.matchAll(/<script\\b(?=[^>]*\\btype=["']application\\/ld\\+json["'])[^>]*>([\\s\\S]*?)<\\/script>/gi)].map((match) => JSON.parse(match[1]));
-const customFaq = customSchema.flatMap((graph) => graph['@graph'] || []).find((item) => item['@type'] === 'FAQPage');
-if (customFaq && customFaq.mainEntity.length !== (customApp.match(/<details>/g) || []).length) fail('custom-web-application-development.html', 'visible FAQ count must match FAQPage structured data');
+const customJsonLd = customApp.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+const customGraph = customJsonLd ? JSON.parse(customJsonLd[1]) : {};
+const customFaq = (customGraph['@graph'] || []).find((item) => item['@type'] === 'FAQPage');
+if (customFaq && customFaq.mainEntity.length !== (customApp.match(/<details\b/g) || []).length) fail('custom-web-application-development.html', 'visible FAQ count must match FAQPage structured data');
 
 for (const line of report) console.log('PASS ' + line);
 if (failures.length) {
