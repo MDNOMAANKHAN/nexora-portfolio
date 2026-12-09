@@ -107,8 +107,8 @@ async function listHtmlFiles(directory) {
 const htmlFiles = await listHtmlFiles(".");
 for (const htmlPath of htmlFiles) {
   const html = await readFile(htmlPath, "utf8");
-  for (const match of html.matchAll(/<form\\b[^>]*>/gi)) {
-    assert.match(match[0], /\\bmethod\\s*=\\s*["']post["']/i,
+  for (const match of html.matchAll(/<form\b[^>]*>/gi)) {
+    assert.match(match[0], /\bmethod\s*=\s*["']post["']/i,
       htmlPath + " contains a form that could expose submitted values in a GET URL");
   }
 }
@@ -127,9 +127,9 @@ assert(chatbot.includes("el.textContent=text"), "chatbot displays untrusted visi
 assert(!chatbot.includes("/whatsapp-lead"), "active chatbot does not call the retired notification endpoint");
 
 const zapRules = await readFile(".zap/rules.tsv", "utf8");
-const rules = new Map(zapRules.split(/\\r?\\n/).filter((line) => line.trim() && !line.trim().startsWith("#"))
+const rules = new Map(zapRules.split(/\r?\n/).filter((line) => line.trim() && !line.trim().startsWith("#"))
   .map((line) => {
-    const [id, level] = line.split(/\\s+/);
+    const [id, level] = line.split(/\s+/);
     return [id, level];
   }));
 for (const id of ["10024", "10055", "10098"]) {
