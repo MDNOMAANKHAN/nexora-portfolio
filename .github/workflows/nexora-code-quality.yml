@@ -1,0 +1,99 @@
+name: Nexora code quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexora-code-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-quality:
+    name: Source syntax and configuration checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source with history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node --check "$file"
+            count=$((count + 1))
+          done < <(find . -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) \
+            -not -path './.git/*' -not -path './node_modules/*' -print0)
+          test "$count" -gt 0
+          echo "Syntax checks passed for $count JavaScript files."
+
+      - name: Validate deployment configuration JSON
+        run: node -e "JSON.parse(require('node:fs').readFileSync('vercel.json', 'utf8')); console.log('vercel.json is valid JSON')"
+
+      - name: Check patch whitespace
+        run: git diff --check
+
+      - name: Run existing Nexora source smoke tests
+        run: |
+          node tests/redesign-source-smoke.mjs
+          node tests/ai-hardening-smoke.mjs
+
+  sonar:
+    name: SonarQube static analysis and quality gate
+    runs-on: ubuntu-latest
+    needs: source-quality
+    timeout-minutes: 20
+    steps:
+      - name: Check out source with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check SonarQube connection settings
+        id: sonar-config
+        shell: bash
+        env:
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+        run: |
+          if [[ -z "$SONAR_HOST_URL" || -z "$SONAR_TOKEN" ]]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "SonarQube scan skipped: configure SONAR_HOST_URL and the SONAR_TOKEN secret in repository settings."
+            exit 0
+          fi
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+          if [[ -n "$SONAR_ORGANIZATION" ]]; then
+            echo "args=-Dsonar.organization=$SONAR_ORGANIZATION" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run SonarQube scanner
+        if: steps.sonar-config.outputs.enabled == 'true'
+        uses: SonarSource/sonarqube-scan-action@v6.2.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+        with:
+          args: ${{ steps.sonar-config.outputs.args }}
+
+      - name: Report missing SonarQube configuration
+        if: steps.sonar-config.outputs.enabled != 'true'
+        run: |
+          echo "::notice title=SonarQube not configured::Add SONAR_HOST_URL as a repository variable and SONAR_TOKEN as a repository secret to enable the scan."
