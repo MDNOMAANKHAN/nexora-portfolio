@@ -23,7 +23,7 @@ Typical project scope may include:
 - Landing pages and website redesigns.
 - Mobile usability, semantic page structure, accessibility basics and technical SEO foundations.
 
-Official service page: https://nexoratechnologies.website/website-development-hyderabad.html
+Official service page: https://nexoratechnologies.website/website-development-hyderabad
 
 ### Custom web application development
 Potentially scoped solutions include:
@@ -34,7 +34,7 @@ Potentially scoped solutions include:
 - Data views, forms and supported third-party integrations.
 - Role-based access and permissions where requirements call for them.
 
-Official service page: https://nexoratechnologies.website/custom-web-application-development.html
+Official service page: https://nexoratechnologies.website/custom-web-application-development
 
 ### Website support and technical foundations
 Depending on the written project scope, work may include website updates, redesign planning, performance improvements, technical SEO setup, deployment assistance and ongoing support. Hosting, domain renewals, paid services, backups and ongoing maintenance should be confirmed in the proposal rather than assumed.
@@ -71,10 +71,10 @@ No. Technical improvements help search systems discover and understand a website
 
 ## Official pages
 - Homepage: https://nexoratechnologies.website/
-- Website development Hyderabad: https://nexoratechnologies.website/website-development-hyderabad.html
-- Custom web application development: https://nexoratechnologies.website/custom-web-application-development.html
-- Privacy policy: https://nexoratechnologies.website/privacy-policy.html
-- Terms and conditions: https://nexoratechnologies.website/terms-and-conditions.html
+- Website development Hyderabad: https://nexoratechnologies.website/website-development-hyderabad
+- Custom web application development: https://nexoratechnologies.website/custom-web-application-development
+- Privacy policy: https://nexoratechnologies.website/privacy-policy
+- Terms and conditions: https://nexoratechnologies.website/terms-and-conditions
 - Sitemap: https://nexoratechnologies.website/sitemap.xml
 - Robots: https://nexoratechnologies.website/robots.txt
 - Concise AI-readable profile: https://nexoratechnologies.website/llms.txt
