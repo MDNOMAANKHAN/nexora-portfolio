@@ -69,7 +69,13 @@ The delivery schedule is agreed after requirements are understood. Timing depend
 ### Does Nexora guarantee Google or AI search rankings?
 No. Technical improvements help search systems discover and understand a website, but indexing, rankings, recommendations and traffic are controlled by search engines and other external factors.
 
+## Practical guides
+- Small business website cost in Hyderabad: https://nexoratechnologies.website/insights/small-business-website-cost-hyderabad.html
+- Business website vs web application: https://nexoratechnologies.website/insights/website-vs-web-application-business.html
+- Online booking system planning checklist: https://nexoratechnologies.website/insights/online-booking-system-business-checklist.html
+
 ## Official pages
+- Insights hub: https://nexoratechnologies.website/insights/
 - Homepage: https://nexoratechnologies.website/
 - Website development Hyderabad: https://nexoratechnologies.website/website-development-hyderabad.html
 - Custom web application development: https://nexoratechnologies.website/custom-web-application-development.html
