@@ -2,7 +2,7 @@ name: Nexora AI hardening checks
 
 on:
   push:
-    branches: [feature/nexora-ai-main-conversation, fix/nexora-pages-ai-leads]
+    branches: [feature/nexora-ai-main-conversation, fix/nexora-pages-ai-leads, feature/nexora-lead-crm]
   pull_request:
     branches: [main]
     paths:
@@ -11,6 +11,8 @@ on:
       - '_headers'
       - 'nexora-chatbot.js'
       - 'tests/ai-hardening-smoke.mjs'
+      - 'tests/lead-crm-source-smoke.mjs'
+      - 'tests/crm-password-auth-smoke.mjs'
       - '.github/workflows/nexora-ai-hardening.yml'
 
 permissions:
@@ -32,5 +34,20 @@ jobs:
         run: node --input-type=module --check < cloudflare/worker.js
       - name: Check frontend syntax
         run: node --check nexora-chatbot.js
+      - name: Check CRM authentication and dashboard syntax
+        run: |
+          node --check functions/_middleware.js
+          node --check functions/_lib/crm-auth.js
+          node --check functions/api/admin/login.js
+          node --check functions/api/admin/session.js
+          node --check functions/api/admin/logout.js
+          node --check functions/api/admin/password.js
+          node --check functions/api/admin/leads.js
+          node --check admin/login.js
+          node --check admin/leads.js
       - name: Run AI hardening smoke tests
         run: node tests/ai-hardening-smoke.mjs
+      - name: Run Lead CRM source smoke tests
+        run: node tests/lead-crm-source-smoke.mjs
+      - name: Run CRM password authentication smoke tests
+        run: node tests/crm-password-auth-smoke.mjs
