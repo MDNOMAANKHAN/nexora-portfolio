@@ -1,0 +1,30 @@
+name: Nexora Studio foundation
+
+on:
+  push:
+    branches: [feature/nexora-studio-builder]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cloudflare/migrations/0005_studio_foundation.sql'
+      - 'docs/nexora-studio-implementation.md'
+      - 'tests/studio-foundation-smoke.mjs'
+      - '.github/workflows/nexora-studio.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  studio-foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check Studio smoke test syntax
+        run: node --check tests/studio-foundation-smoke.mjs
+      - name: Run Studio foundation safety checks
+        run: node tests/studio-foundation-smoke.mjs
+      - name: Check patch whitespace
+        run: git diff --check
