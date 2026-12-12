@@ -1,0 +1,74 @@
+/*
+ * Nexora navigation — near-clear iOS glass.
+ * Only the header/navigation is affected. Contact form and all other
+ * page components retain their original styles and behaviour.
+ */
+.site-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:100!important;
+  background:rgba(4,11,24,.018)!important;
+  border:1px solid rgba(190,225,255,.16)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.075),inset 0 1px 0 rgba(255,255,255,.15)!important;
+  -webkit-backdrop-filter:blur(9px) saturate(135%)!important;
+  backdrop-filter:blur(9px) saturate(135%)!important;
+}
+.site-header:before,.site-header:after{display:none!important}
+.site-header .nav{
+  background:transparent!important;
+  border:1px solid rgba(190,225,255,.10)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border-radius:999px;
+}
+.site-header .nav a:not(.nav-cta){
+  background:transparent!important;
+  border-color:transparent!important;
+  color:rgba(239,247,255,.96)!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.32);
+  transition:background .2s ease,color .2s ease;
+}
+.site-header .nav a:not(.nav-cta):hover{
+  background:rgba(210,235,255,.10)!important;
+  border-color:rgba(210,235,255,.16)!important;
+  color:#fff!important;
+}
+.site-header .nav .nav-cta{
+  background:linear-gradient(110deg,rgba(20,116,255,.72),rgba(15,183,221,.58))!important;
+  border:1px solid rgba(180,225,255,.35)!important;
+  box-shadow:0 6px 20px rgba(0,100,255,.12),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+.site-header .menu-toggle{
+  background:rgba(220,240,255,.055)!important;
+  border:1px solid rgba(190,225,255,.16)!important;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+@media(max-width:900px){
+  .site-header{background:rgba(4,11,24,.012)!important}
+}
+@media(max-width:680px){
+  .site-header .nav{
+    display:none;
+    position:absolute;top:calc(100% + 8px);left:0;right:0;
+    margin:0 10px;padding:14px 18px 20px;
+    border:1px solid rgba(190,225,255,.18)!important;
+    border-radius:0 0 18px 18px;
+    background:rgba(4,11,24,.12)!important;
+    box-shadow:0 14px 32px rgba(0,0,0,.10)!important;
+    -webkit-backdrop-filter:blur(12px) saturate(140%)!important;
+    backdrop-filter:blur(12px) saturate(140%)!important;
+  }
+  .site-header .nav.open{display:flex}
+  .site-header .nav a:not(.nav-cta){padding:13px 12px}
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  .site-header{background:rgba(7,20,39,.38)!important}
+}
+@media(prefers-reduced-transparency:reduce){
+  .site-header{background:rgba(7,20,39,.82)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header .nav a{transition:none!important}
+}

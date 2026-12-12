@@ -4,11 +4,18 @@ import { readFileSync, existsSync } from 'node:fs';
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const html = read('../index.html');
 const css = read('../nexora-redesign.css');
+const glass = read('../nexora-glass.css');
 const motion = read('../nexora-motion.js');
 const appScript = read('../script.js');
 const security = read('../vercel.json');
 
 assert.match(html, /href="nexora-redesign\.css"/, 'homepage must load the redesign stylesheet');
+assert.match(html, /href="nexora-glass\.css"/, 'homepage must load the iOS-inspired glass layer');
+assert.match(glass, /backdrop-filter:blur/, 'glass surfaces must use backdrop blur');
+assert.match(glass, /prefers-reduced-transparency/, 'reduced-transparency preference must be respected');
+assert.match(glass, /prefers-reduced-motion/, 'glass interactions must respect reduced-motion preferences');
+assert.equal((glass.match(/\{/g) || []).length, (glass.match(/\}/g) || []).length, 'glass stylesheet braces must be balanced');
+
 assert.match(html, /src="nexora-motion\.js"/, 'homepage must load the motion script');
 assert.match(html, /<div class="hero-console" aria-hidden="true">/, 'decorative systems ribbon must be hidden from assistive technology');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'animations must respect reduced-motion preferences');
