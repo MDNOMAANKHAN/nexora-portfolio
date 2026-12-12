@@ -1,58 +1,134 @@
-# Nexora Studio implementation
+# Nexora 2.0 — Studio, customer workspace and growth tools
 
 ## Product decisions
 
-- Audience: both Nexora internal users and customer self-service.
-- Publishing: approval required. A customer cannot approve or publish their own project.
-- First priority: the website builder. Sales, CRM, WhatsApp automation and the client portal remain later phases.
-- Existing public website, contact form, AI lead assistant and WhatsApp notification flow must remain unchanged.
+- Audience: customer self-service and Nexora internal staff.
+- Customers may create websites, edit content and design, preview, save versions and submit work.
+- Publishing: approval required. A customer cannot publish until an authorized Nexora reviewer approves the exact submitted version. Customers cannot approve or publish their own work.
+- The public Nexora website and existing contact form, AI lead conversation, lead consent/persistence and WhatsApp notification endpoint remain separate and unchanged.
+- This branch is a Preview implementation. Production rollout is deliberately gated on Access, isolated production storage, R2, WhatsApp verification and a full regression pass.
 
-## Repository and hosting baseline (2026-12-12)
+## Repository and hosting baseline
 
 - Repository: `MDNOMAANKHAN/nexora-portfolio`.
 - Production branch: `main`.
+- Feature branch: `feature/nexora-studio-builder`.
 - Cloudflare Pages project: `nexora-technologies`.
-- Production deployment observed: `8877e310-277d-4640-af4a-9bcb634c14b3`, successful, built from `main` commit `def46ca1f12703803ba857a5f36a7ab7169555cc`.
+- Production branch currently serves the existing public website; no production deployment or production D1 migration is part of this change.
 - Existing lead Preview D1: `nexora-leads-preview` / `cbadde06-4841-45be-9246-5788bbed620c`.
-- Dedicated Studio Preview D1: `nexora-studio-preview` / `149b0f4d-81c2-406a-ae35-3f94a3301d58` (created 2026-12-12; isolated from lead data).
-- Production D1: `42d3eea4-885d-4a2f-a7ec-8212a082cc54`.
-- Production currently has legacy CRM auth tables; Preview does not. Neither is assumed to be a complete Studio identity system.
-- Pages has an AI binding in both environments. Existing AI endpoints have overlapping legacy implementations; Studio generation must use a new isolated module rather than modifying either lead assistant.
+- Dedicated Studio Preview D1: `nexora-studio-preview` / `149b0f4d-81c2-406a-ae35-3f94a3301d58`.
+- Production lead D1: `42d3eea4-885d-4a2f-a7ec-8212a082cc54`.
+- Pages Preview has `DB` and `LEADS_DB` bound to the existing Preview lead DB, plus `STUDIO_DB` bound to the isolated Studio Preview DB. Production bindings were not changed.
+- Workers AI is already bound to Pages Preview. Studio generation uses its own API module and does not change the public lead chatbot.
 
-## Architecture boundaries
+## Nexora 2.0 product scope
 
-- Keep the current static website and its Pages Functions.
-- Add Studio under a separate `/studio/` route and `/api/studio/*` namespace.
-- Use a structured, validated website document (pages, sections, content and theme tokens). Never execute arbitrary AI-generated HTML or JavaScript.
-- Store project metadata and version/review records in D1; store uploaded media in a dedicated R2 bucket.
-- Use Workers AI only through a server-side generation endpoint with input limits and schema validation.
-- Use isolated Studio storage. Do not add Studio tables to the existing lead databases by default.
-- Every API must authenticate the caller, enforce role checks, and verify project ownership on the server.
-- The publish endpoint must independently verify an approved review for the exact project version being published. UI state is not authorization.
-- Do not expose lead records through Studio APIs.
+### Customer workspace — `/studio/`
 
-## Initial additive schema
+- Customer self-service workspace backed by Cloudflare Access email one-time PIN.
+- Project onboarding with starter layouts for service businesses, restaurants/cafes, salons/beauty, retail and professional services.
+- AI-assisted first-draft generation through Workers AI.
+- Multi-page structured website document with editable sections, copy, calls to action, page names and brand colour tokens.
+- Live in-browser preview, save/reopen, version history and restore.
+- Submit a version for review and read Nexora feedback.
+- Customer projects and private project data are restricted by server-side ownership checks.
 
-`cloudflare/migrations/0005_studio_foundation.sql` creates only `studio_*` tables and indexes. It does not alter, copy, or delete existing lead/CRM data. It has been applied and verified against the newly created, empty `nexora-studio-preview` database only. It has NOT been applied to either existing lead database or Production. The dedicated Studio D1 is not yet bound to Pages.
+### Nexora team workspace
 
-## Authentication gate
+- Review queue for submitted websites.
+- Approve, request changes or reject with feedback.
+- Exact-version approval: the reviewer decision is tied to the saved version ID; publishing rejects a different or newer version.
+- Owner-controlled team roles and suspended-account handling.
+- Lead command centre using only the existing Preview lead database.
+- AI Sales Copilot for staff guidance and reply drafting; it does not send messages.
+- Lead pipeline, internal notes, follow-up dates and business analytics.
+- WhatsApp integration-readiness view. It reads Preview configuration state only; it does not send test or customer messages.
 
-The current repository does not contain a complete customer self-service identity flow. Production D1 contains legacy CRM authentication tables, but Preview does not. Do not reuse the legacy CRM password/session design as customer authentication.
+### Published customer websites
 
-Before enabling Studio APIs, select and configure an identity provider that supports both customer sign-in and internal roles. Map the provider's immutable subject to `studio_users.id`; derive role from trusted server-side records/claims, never from request JSON. Until that is implemented and tested, Studio must not accept project writes or expose private project data.
+- Public renderer under `/sites/<slug>` and `/sites/<slug>/<page>`.
+- Public routes return only projects whose server-side state is `published`.
+- Site output is built from a validated structured document. AI output is treated as untrusted data; arbitrary generated HTML or JavaScript is never executed.
+- Publishing is a dynamic Pages route using the already-deployed site runtime. It is recorded in the Studio deployment ledger; it is not a separate per-customer Pages project or an uploaded static build.
 
-## Delivery phases
+## Architecture and security
 
-1. Foundation: dedicated branch, schema, identity-provider integration, role/ownership middleware, isolated preview resources and tests.
-2. Builder: onboarding, template catalog, structured AI generation, section editor, responsive preview, save/reopen and version restore.
-3. Review/publish: customer submission, internal review, revision loop, approval-bound deployment and rollback.
-4. Expansion: AI sales agent, business command center, WhatsApp workflows, client portal and analytics.
+- Static site remains the existing Cloudflare Pages project. No new front-end framework is introduced.
+- Studio API namespace: `/api/studio/*`; Nexora staff tools: `/api/nexora/*`.
+- Authentication verifies the `Cf-Access-Jwt-Assertion` RS256 signature against Cloudflare Access JWKS and checks issuer, expiry and an allowlisted application audience.
+- Set `STUDIO_ACCESS_AUD` to the comma-separated AUD values for the protected Studio UI, Studio API and Nexora staff API Access applications.
+- The immutable Cloudflare Access subject is mapped to `studio_users.id`. The email must be present in the verified Access assertion.
+- First-time users are provisioned as customers by default. Internal role assignment is server-controlled:
+  - `STUDIO_OWNER_EMAILS`: comma-separated owner email addresses.
+  - `STUDIO_REVIEWER_EMAILS`: comma-separated reviewer email addresses.
+  - `STUDIO_STAFF_EMAILS`: comma-separated staff email addresses.
+- Never accept role, owner ID or approval authority from browser JSON. A customer cannot access another customer's project or the lead command centre.
+- The Nexora staff API separately requires a staff, reviewer or owner role before it reads `LEADS_DB`.
+- Access verification fails closed when the Access assertion or required configuration is missing.
+- The old CRM password/session scheme is not reused for Studio authentication. The starting repository did not contain a complete customer self-service identity flow, so this implementation uses Cloudflare Access rather than inventing a password/session system.
 
-## Release and rollback rules
+## Cloudflare Access activation — Preview only
 
-- Work on `feature/nexora-studio-builder`; do not commit Studio work to `main`.
-- Preview must use the dedicated Studio D1 database and a dedicated R2 bucket, not either lead database. R2 is currently not enabled on the Cloudflare account; bucket creation is blocked until R2 is enabled in the dashboard.
-- Keep schema migration unapplied until the dedicated database exists and backup/restore is verified.
-- Run existing syntax, AI hardening, security, site quality and redesign smoke tests unchanged.
-- Verify the homepage, navigation, contact form, lead consent/persistence, chatbot and WhatsApp notification flow before merge.
-- No production deploy, production migration, secret changes or real WhatsApp notification is part of this foundation commit.
+Cloudflare Access was disabled when this implementation was prepared, and the Cloudflare Access API returned `access.api.error.not_enabled`. The app therefore does not claim to have live sign-in until this account-level switch is enabled.
+
+1. In the Cloudflare dashboard, select the Nexora account and open **Zero Trust / Access**. Click **Enable Access** and finish the initial Zero Trust team setup.
+2. In **Settings → Authentication**, enable **One-time PIN** as a login method.
+3. Create self-hosted Access applications for the current Pages Preview host `feature-nexora-studio-builde.nexora-technologies-3ht.pages.dev`:
+   - `/studio/*` — protects the customer/team workspace and its static assets.
+   - `/api/studio/*` — protects Studio project and review APIs.
+   - `/api/nexora/*` — protects internal CRM, analytics and Copilot APIs.
+4. Attach an Allow policy to each application for authenticated identities. Customer self-service is enabled by allowing sign-in with the configured email PIN method; Nexora privileges are assigned separately by the server-side email allowlists above.
+5. Copy the team domain and the AUD value shown by each Access application.
+6. In **Workers & Pages → nexora-technologies → Settings → Variables and Secrets → Preview**, set:
+   - `STUDIO_ACCESS_TEAM_DOMAIN`: the Access team domain (for example, `your-team.cloudflareaccess.com`).
+   - `STUDIO_ACCESS_AUD`: the three Access application AUD values, separated by commas.
+   - `STUDIO_OWNER_EMAILS`: the exact verified email address that should receive the initial owner role.
+   - `STUDIO_REVIEWER_EMAILS` and `STUDIO_STAFF_EMAILS`: optional comma-separated internal email allowlists.
+7. Trigger a new Preview deployment after saving Preview variables. Sign in through the Preview host and test with a customer email and the configured owner/reviewer email addresses.
+
+Do not create a broad Access application over the production hostname at this stage. Protecting the production app and APIs requires a separate rollout with production Studio storage and a production security review.
+
+## Storage and integration prerequisites
+
+### D1
+
+- The dedicated Studio D1 database is isolated from the existing lead databases and is bound to Pages Preview only.
+- Migration `0005_studio_foundation.sql` created the isolated `studio_*` schema. It is applied and verified against the newly created, empty `nexora-studio-preview` database only; the database remains free of customer project data.
+- Migration `0006_studio_review_versions.sql` adds `studio_reviews.version_id`, which binds each review decision to the exact saved version.
+- Both migrations are applied and verified on `nexora-studio-preview` only.
+- Neither Studio migration was applied to the Preview lead DB or Production DB.
+
+### R2 media
+
+- The Studio asset metadata table, upload API, private preview image route and public-published image route are implemented.
+- Cloudflare R2 was not enabled on the account during this implementation, so uploads are deliberately inactive until the bucket binding exists.
+- To activate media on Preview: enable R2, create a dedicated bucket named `nexora-studio-assets-preview`, then add an R2 bucket binding named `STUDIO_ASSETS` to Pages Preview only. Trigger a new Preview deployment after saving the binding.
+- The uploader accepts JPEG, PNG and WebP files up to 5 MB and verifies the file signature. Private preview images require project ownership or staff access; public media is served only when its parent project is published. Do not reuse lead or production storage.
+
+### WhatsApp
+
+- Existing lead notification code, approved template handling and public chatbot were not modified.
+- The Preview WhatsApp access token is not configured. The Nexora 2.0 panel reports readiness without sending messages.
+- Follow-up reminders and project-update templates remain gated on a verified Meta sender, approved templates, Preview secrets and delivery testing. Never send real notifications during automated smoke tests.
+
+## Release checklist
+
+- [x] Dedicated Studio Preview D1 created and bound without changing the lead DB bindings.
+- [x] Studio schema and exact-version review column applied to Studio Preview only.
+- [x] Access JWT verification and fail-closed authentication code added.
+- [x] Structured AI builder and public published-site renderer added.
+- [x] Customer ownership checks and reviewer/owner separation implemented in the API.
+- [x] Staff lead, Copilot, analytics and WhatsApp readiness surfaces added.
+- [ ] Enable Cloudflare Access and create the three Preview applications.
+- [ ] Add Preview Access domain, AUD values and owner email allowlist.
+- [ ] Enable R2 and bind `nexora-studio-assets-preview` as `STUDIO_ASSETS` in Preview before media uploads.
+- [ ] Configure Preview WhatsApp token and test the approved template with an explicitly controlled test recipient.
+- [ ] Run authenticated customer/staff acceptance tests and inspect the UI on desktop/mobile.
+- [ ] Run the existing chatbot, contact form, consent/persistence, CRM and security regression checks.
+- [ ] Provision a separate production Studio D1, apply reviewed migrations, set production Access protection and complete a production data/security review before any production rollout.
+
+## Rollback
+
+- Revert the Studio feature commit on the feature branch if Preview regressions occur.
+- The additive Studio tables remain isolated in `nexora-studio-preview`; do not delete the database as part of a code rollback.
+- Keep production branch, production databases, production secrets, WhatsApp sender and public contact/chat routes untouched until a separately approved release.

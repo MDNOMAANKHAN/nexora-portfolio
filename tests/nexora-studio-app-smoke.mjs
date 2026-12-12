@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(path, "utf8");
+const [
+  foundation, migration, reviewMigration, auth, api, nexora, assetsApi, mediaRoute, published,
+  rootRoute, pageRoute, ui, homepage, workflow, headers
+] = await Promise.all([
+  read("cloudflare/migrations/0005_studio_foundation.sql"),
+  read("cloudflare/migrations/0006_studio_review_versions.sql"),
+  read("cloudflare/migrations/0006_studio_review_versions.sql"),
+  read("functions/_lib/studio.js"),
+  read("functions/api/studio/[[path]].js"),
+  read("functions/api/nexora/[[path]].js"),
+  read("functions/api/studio/assets/[id].js"),
+  read("functions/media/[id].js"),
+  read("functions/_lib/published-site.js"),
+  read("functions/sites/[slug].js"),
+  read("functions/sites/[slug]/[[page]].js"),
+  read("studio/studio.js"),
+  read("index.html"),
+  read(".github/workflows/nexora-studio.yml"),
+  read("_headers")
+]);
+
+for (const table of ["studio_users","studio_projects","studio_pages","studio_versions","studio_assets","studio_reviews","studio_deployments","studio_events"]) {
+  assert.match(foundation, new RegExp("CREATE TABLE IF NOT EXISTS " + table + "\\b"), table + " table exists");
+}
+assert.match(foundation, /role IN \('customer', 'staff', 'reviewer', 'owner'\)/);
+assert.match(foundation, /approval_review_id TEXT NOT NULL REFERENCES studio_reviews/);
+assert.match(foundation, /json_valid\(site_document_json\)/);
+assert.match(reviewMigration, /ALTER TABLE studio_reviews ADD COLUMN version_id TEXT/);
+assert.match(reviewMigration, /idx_studio_reviews_version/);
+assert.match(auth, /Cf-Access-Jwt-Assertion/);
+assert.match(auth, /crypto\.subtle\.verify/);
+assert.match(auth, /STUDIO_ACCESS_TEAM_DOMAIN/);
+assert.match(auth, /STUDIO_ACCESS_AUD/);
+assert.match(auth, /STUDIO_OWNER_EMAILS/);
+assert.match(auth, /role: desiredRole/);
+assert.match(auth, /cloudflare-access:/);
+assert.match(auth, /claimAudiences\.some/);
+assert.match(api, /project\.owner_user_id === user\.id/);
+assert.match(api, /review\.version_id !== latest\.id/);
+assert.match(api, /requireRole\(user, \["owner"\]\)/);
+assert.match(api, /review\.version_id/);
+assert.match(api, /status = 'published'/);
+assert.match(nexora, /requireRole\(user, STAFF_ROLES\)/);
+assert.match(nexora, /LEADS_DB/);
+assert.match(nexora, /AI Sales Copilot|copilot/);
+assert.match(api, /STUDIO_ASSETS/);
+assert.match(api, /verifyProjectAssets/);
+assert.match(api, /5 \* 1024 \* 1024/);
+assert.match(api, /image\/jpeg/);
+assert.match(assetsApi, /owner_user_id !== user\.id/);
+assert.match(assetsApi, /STUDIO_ASSETS\.get/);
+assert.match(mediaRoute, /p\.status = 'published'/);
+assert.match(mediaRoute, /STUDIO_ASSETS\.get/);
+assert.match(published, /imageAssetId/);
+assert.match(published, /\/media\//);
+assert.match(published, /requested_slug = \? AND status = 'published'/);
+assert.match(published, /escapeHtml/);
+assert.match(published, /document\.pages\.find/);
+assert.doesNotMatch(published, /eval\s*\(|new Function\s*\(/);
+assert.match(rootRoute, /renderPublishedSite/);
+assert.match(pageRoute, /params\.page/);
+assert.match(ui, /Generate with Nexora AI/);
+assert.match(ui, /review-decision/);
+assert.match(ui, /Lead command|lead-results/);
+assert.match(ui, /AI Sales Copilot/);
+assert.match(ui, /Version history/);
+assert.match(ui, /Upload to media library/);
+assert.match(ui, /imageAssetId/);
+assert.match(homepage, /NEXORA 2\.0 \/ ONE CONNECTED WORKSPACE/);
+assert.match(homepage, /href="\/studio\//);
+assert.match(homepage, /id="project-inquiry"/, "existing contact form remains present");
+assert.match(homepage, /nexora-chatbot\.js/, "existing public chatbot script remains present");
+assert.match(workflow, /tests\/nexora-studio-app-smoke\.mjs/);
+assert.match(workflow, /functions\/api\/studio\/\*\*/);
+assert.match(headers, /style-src 'self' 'unsafe-inline'/);
+
+console.log("PASS: Nexora 2.0 Studio routes, Access identity, ownership, exact-version review, publishing, staff APIs and homepage are covered.");
