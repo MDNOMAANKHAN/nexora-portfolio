@@ -92,7 +92,7 @@ export async function onRequest(context) {
     return json({ error: message }, status);
   }
 
-  const route = Array.isArray(params?.path) ? params.path : (params?.path ? [params.path] : []);
+  const route = Array.isArray(params?.path) ? params.path : clean(params?.path, 600).split("/").filter(Boolean);
   const method = request.method.toUpperCase();
 
   try {
@@ -132,6 +132,8 @@ export async function onRequest(context) {
         return json({ error: "Media is locked while this website is under review or published." }, 409);
       }
       if (!env.STUDIO_ASSETS) return json({ error: "Studio media storage is not enabled yet. Enable R2 and add the STUDIO_ASSETS Preview bucket binding." }, 503);
+      const declaredBytes = Number(request.headers.get("Content-Length") || 0);
+      if (declaredBytes > 5 * 1024 * 1024 + 65536) return json({ error: "The upload must be smaller than 5 MB." }, 413);
       let form;
       try { form = await request.formData(); } catch { return json({ error: "Upload an image using multipart form data." }, 400); }
       const file = form.get("file");
@@ -351,7 +353,7 @@ export async function onRequest(context) {
     return json({ error: "Studio API route not found." }, 404);
   } catch (error) {
     const message = clean(error?.message, 320) || "Studio request failed.";
-    const status = /too large/i.test(message) ? 413 : /invalid|choose|describe|add at least/i.test(message) ? 400 : 500;
+    const status = /too large/i.test(message) ? 413 : /invalid|choose|describe|add at least|selected images/i.test(message) ? 400 : 500;
     return json({ error: message }, status);
   }
 }

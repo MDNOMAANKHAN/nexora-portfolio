@@ -48,6 +48,7 @@
 
 - Public renderer under `/sites/<slug>` and `/sites/<slug>/<page>`.
 - Public routes return only projects whose server-side state is `published`.
+- A Nexora owner can publish only after a reviewer approves the exact latest saved version; customers cannot self-publish.
 - Site output is built from a validated structured document. AI output is treated as untrusted data; arbitrary generated HTML or JavaScript is never executed.
 - Publishing is a dynamic Pages route using the already-deployed site runtime. It is recorded in the Studio deployment ledger; it is not a separate per-customer Pages project or an uploaded static build.
 

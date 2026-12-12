@@ -15,7 +15,7 @@ export async function onRequest(context) {
   if (!requireRole(user, STAFF_ROLES)) return json({ error: "This workspace is available to Nexora staff only." }, 403);
   if (!env.LEADS_DB) return json({ error: "The Preview lead database is not connected." }, 503);
 
-  const route = Array.isArray(params?.path) ? params.path : (params?.path ? [params.path] : []);
+  const route = Array.isArray(params?.path) ? params.path : clean(params?.path, 600).split("/").filter(Boolean);
   const method = request.method.toUpperCase();
 
   try {

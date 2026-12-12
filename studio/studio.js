@@ -115,7 +115,7 @@
     const page=doc.pages[state.activePage];
     const latestReview=state.selected.reviews?.[0];
     const locked=["submitted","in_review","approved","published"].includes(project.status);
-    let html='<div class="toolbar"><div>'+labelStatus(project.status)+' <span class="helper">Last updated '+new Date(project.updatedAt||Date.now()).toLocaleString()+'</span></div><div class="inline-actions"><button class="btn-secondary" data-action="back-projects">← Websites</button>'+(!locked?'<button class="btn" data-action="save-project">Save draft</button><button class="btn btn-primary" data-action="submit-project">Submit for review</button>':"")+'</div></div>';
+    let html='<div class="toolbar"><div>'+labelStatus(project.status)+' <span class="helper">Last updated '+new Date(project.updatedAt||Date.now()).toLocaleString()+'</span></div><div class="inline-actions"><button class="btn-secondary" data-action="back-projects">← Websites</button>'+(!locked?'<button class="btn" data-action="save-project">Save draft</button><button class="btn btn-primary" data-action="submit-project">Submit for review</button>':(project.status==="approved"&&state.user.role==="owner"?'<button class="btn btn-primary" data-action="publish-project">Publish website</button>':""))+'</div></div>';
     if(latestReview?.feedback) html+='<div class="notice">Nexora review feedback: '+esc(latestReview.feedback)+'</div>';
     if(project.status==="approved") html+='<div class="notice good">This version has been approved. Nexora will publish it after final release checks.</div>';
     if(project.status==="published") html+='<div class="notice good">Your website is published: <a target="_blank" rel="noopener" href="/sites/'+esc(project.requestedSlug)+'">/sites/'+esc(project.requestedSlug)+' ↗</a></div>';
@@ -134,6 +134,18 @@
     const data=await studioApi("projects/"+project.id,{method:"PUT",body:JSON.stringify({name:project.name,businessName:project.businessName,industry:project.industry,requestedSlug:project.requestedSlug,siteDocument:doc})});
     toast("Draft saved. Version "+data.versionId.slice(0,8));
     const refreshed=await studioApi("projects/"+project.id); state.selected=refreshed; renderEditor();
+  }
+  async function publishProject() {
+    const projectId=state.selected.project.id;
+    const slug=state.selected.project.requestedSlug||"";
+    if(!confirm("Publish the Nexora-approved website"+(slug?" at /sites/"+slug:"")+"?")) return;
+    const button=$('[data-action="publish-project"]'); if(button){button.disabled=true;button.textContent="Publishing…";}
+    try {
+      const result=await studioApi("projects/"+projectId+"/publish",{method:"POST",body:"{}"});
+      toast("Website published.");
+      const refreshed=await studioApi("projects/"+projectId); state.selected=refreshed; renderEditor();
+      if(result.url) window.open(result.url,"_blank","noopener");
+    } catch(error) { toast(error.message); if(button){button.disabled=false;button.textContent="Publish website";} }
   }
   async function submitProject() {
     await saveProject();
@@ -243,6 +255,7 @@
       if(action==="open-project") openProject(id);
       if(action==="save-project") { try{await saveProject();}catch(error){toast(error.message);} }
       if(action==="submit-project") { if(confirm("Submit this website version to Nexora for review? You will not be able to edit it while it is under review.")){try{await submitProject();}catch(error){toast(error.message);}} }
+      if(action==="publish-project") publishProject();
       if(action==="generate-site") generateSite();
       if(action==="upload-asset") uploadAsset();
       if(action==="add-section") { const doc=currentDocumentFromForm();doc.pages[state.activePage].sections.push({id:"section-"+crypto.randomUUID().slice(0,8),type:"text",eyebrow:"",heading:"New section",body:"Write useful information for your visitors.",ctaLabel:"",ctaHref:"",items:[]});renderEditor(); }
