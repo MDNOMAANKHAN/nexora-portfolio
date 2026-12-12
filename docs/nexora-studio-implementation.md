@@ -13,7 +13,8 @@
 - Production branch: `main`.
 - Cloudflare Pages project: `nexora-technologies`.
 - Production deployment observed: `8877e310-277d-4640-af4a-9bcb634c14b3`, successful, built from `main` commit `def46ca1f12703803ba857a5f36a7ab7169555cc`.
-- Preview D1: `nexora-leads-preview` / `cbadde06-4841-45be-9246-5788bbed620c`.
+- Existing lead Preview D1: `nexora-leads-preview` / `cbadde06-4841-45be-9246-5788bbed620c`.
+- Dedicated Studio Preview D1: `nexora-studio-preview` / `149b0f4d-81c2-406a-ae35-3f94a3301d58` (created 2026-12-12; isolated from lead data).
 - Production D1: `42d3eea4-885d-4a2f-a7ec-8212a082cc54`.
 - Production currently has legacy CRM auth tables; Preview does not. Neither is assumed to be a complete Studio identity system.
 - Pages has an AI binding in both environments. Existing AI endpoints have overlapping legacy implementations; Studio generation must use a new isolated module rather than modifying either lead assistant.
@@ -32,7 +33,7 @@
 
 ## Initial additive schema
 
-`cloudflare/migrations/0005_studio_foundation.sql` creates only `studio_*` tables and indexes. It does not alter, copy, or delete existing lead/CRM data. It is a proposed schema and has not been applied to Preview or Production.
+`cloudflare/migrations/0005_studio_foundation.sql` creates only `studio_*` tables and indexes. It does not alter, copy, or delete existing lead/CRM data. It has been applied and verified against the newly created, empty `nexora-studio-preview` database only. It has NOT been applied to either existing lead database or Production. The dedicated Studio D1 is not yet bound to Pages.
 
 ## Authentication gate
 
@@ -50,7 +51,7 @@ Before enabling Studio APIs, select and configure an identity provider that supp
 ## Release and rollback rules
 
 - Work on `feature/nexora-studio-builder`; do not commit Studio work to `main`.
-- Preview must use a dedicated Studio D1 database and R2 bucket, not either lead database.
+- Preview must use the dedicated Studio D1 database and a dedicated R2 bucket, not either lead database. R2 is currently not enabled on the Cloudflare account; bucket creation is blocked until R2 is enabled in the dashboard.
 - Keep schema migration unapplied until the dedicated database exists and backup/restore is verified.
 - Run existing syntax, AI hardening, security, site quality and redesign smoke tests unchanged.
 - Verify the homepage, navigation, contact form, lead consent/persistence, chatbot and WhatsApp notification flow before merge.
