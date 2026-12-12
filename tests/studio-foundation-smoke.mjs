@@ -18,7 +18,7 @@ assert.match(migration, /approval_review_id TEXT NOT NULL REFERENCES studio_revi
 assert.match(migration, /json_valid\(site_document_json\)/, "Website document JSON is validated");
 assert.doesNotMatch(migration, /ALTER TABLE leads|DROP TABLE|DELETE FROM leads|UPDATE leads/i, "Migration does not mutate lead records");
 assert.match(docs, /Publishing: approval required/i, "Approval-required product decision is documented");
-assert.match(docs, /has not been applied/i, "Migration is documented as unapplied");
+assert.match(docs, /applied and verified against the newly created, empty `nexora-studio-preview` database only/i, "Migration is documented as applied only to isolated Studio Preview");
 assert.match(docs, /dedicated Studio D1 database/i, "Studio data is isolated from lead databases");
 assert.match(docs, /customer self-service identity flow/i, "Authentication dependency is explicit");
 
