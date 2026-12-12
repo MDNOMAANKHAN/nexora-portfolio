@@ -1,0 +1,16 @@
+# ZAP rule IDs are pinned to the reviewed production baseline.
+# Fail the scan for issues the application owns and can prevent.
+10024	FAIL	(Sensitive information in URL must not recur)
+10055	FAIL	(CSP must not allow arbitrary HTTPS image origins)
+10098	FAIL	(Static responses must not expose wildcard CORS)
+# Low-confidence hotspot detection is not proof of XSS; retain it for analyst review.
+10031	WARN	(User-controllable HTML attribute hotspot; verify before classifying as exploitable)
+# These remaining rules include platform-generated error resources or accepted third-party assets.
+10038	WARN	(Cloudflare-generated error response does not carry the site CSP)
+90003	WARN	(Google Fonts stylesheet varies by user agent and is not SRI-pinned)
+90004	WARN	(COEP is not required for this site; COOP is configured separately)
+10063	WARN	(Cloudflare email-protection resources are platform generated)
+10035	WARN	(Cloudflare error resources do not inherit the site HSTS header)
+10021	WARN	(Cloudflare error-resource styles do not inherit nosniff)
+10015	INFO	(Public static cache-control metadata)
+10049	INFO	(Public static cacheability metadata)

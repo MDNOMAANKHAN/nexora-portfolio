@@ -26,16 +26,26 @@ Return ONLY valid JSON:
 {"reply":"message for visitor","lead":{"name":"","business":"","businessType":"","requirement":"","budget":"","timeline":"","phone":"","features":""},"readyForSubmission":false}
 Keep known values when not changed. Use empty strings for unknown values. Set readyForSubmission true only when all six required template fields are non-empty; business/brand name and budget are optional. Use concise, natural English. Understand Hindi or Telugu but keep the JSON structure.`;
 
-export function json(data, status = 200) {
+export function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      ...extraHeaders
+    }
   });
 }
 export function getDB(env) {
   return env.LEADS_DB || env.DB || null;
 }
 export async function readJson(request) {
+  const contentType = request.headers.get("Content-Type") || "";
+  if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
+    throw new Error("Content-Type must be application/json.");
+  }
   const declaredLength = Number(request.headers.get("Content-Length") || 0);
   if (declaredLength > MAX_BODY_BYTES) throw new Error("Request is too large.");
   const raw = await request.text();
@@ -55,6 +65,12 @@ export function validateLead(lead) {
   if (digits.length < 8 || digits.length > 15) return { ok: false, error: "Please enter a valid phone number." };
   return { ok: true };
 }
+const RATE_LIMIT_RETENTION_MS = 24 * 60 * 60 * 1000;
+
+export async function cleanupRateLimitRows(db, cutoff = Date.now() - RATE_LIMIT_RETENTION_MS) {
+  return db.prepare("DELETE FROM api_rate_limits WHERE window_start < ?").bind(cutoff).run();
+}
+
 export async function enforceRateLimit(db, request, pathname) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
@@ -70,11 +86,30 @@ export async function enforceRateLimit(db, request, pathname) {
     "WHEN api_rate_limits.window_start = excluded.window_start THEN api_rate_limits.request_count + 1 ELSE 1 END, " +
     "window_start = excluded.window_start RETURNING request_count"
   ).bind(bucket, windowStart).first();
-  return { allowed: Number(row?.request_count || 0) <= limit, retryAfter: Math.max(1, Math.ceil((windowStart + windowMs - now) / 1000)) };
+
+  // D1 stores only a one-way IP hash, but inactive hashes still need pruning.
+  // Sample cleanup to avoid adding a DELETE write to every public API request.
+  if (Math.random() < 1 / 128) {
+    try {
+      await cleanupRateLimitRows(db, now - RATE_LIMIT_RETENTION_MS);
+    } catch {
+      // Cleanup is best-effort; it must not weaken or block the active rate check.
+    }
+  }
+
+  return {
+    allowed: Number(row?.request_count || 0) <= limit,
+    retryAfter: Math.max(1, Math.ceil((windowStart + windowMs - now) / 1000))
+  };
 }
 export function sameOrigin(request) {
   const origin = request.headers.get("Origin");
-  return !origin || origin === new URL(request.url).origin;
+  if (!origin) return false;
+  try {
+    return origin === new URL(request.url).origin;
+  } catch {
+    return false;
+  }
 }
 export async function handleChat(request, env) {
   if (!sameOrigin(request)) return json({ error: "Origin not allowed." }, 403);
@@ -82,9 +117,7 @@ export async function handleChat(request, env) {
   if (!db || !env.AI) return json({ error: "The assistant is not configured yet." }, 503);
   try {
     const rate = await enforceRateLimit(db, request, "/api/chat");
-    if (!rate.allowed) return new Response(JSON.stringify({ error: "Too many requests. Please wait and try again." }), {
-      status: 429, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "retry-after": String(rate.retryAfter) }
-    });
+    if (!rate.allowed) return json({ error: "Too many requests. Please wait and try again." }, 429, { "retry-after": String(rate.retryAfter) });
   } catch {
     return json({ error: "Request protection is temporarily unavailable. Please try again shortly." }, 503);
   }
@@ -282,9 +315,7 @@ export async function handleLead(request, env) {
   if (!db) return json({ error: "Lead storage is not configured." }, 503);
   try {
     const rate = await enforceRateLimit(db, request, "/api/leads");
-    if (!rate.allowed) return new Response(JSON.stringify({ error: "Too many submissions. Please wait and try again." }), {
-      status: 429, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "retry-after": String(rate.retryAfter) }
-    });
+    if (!rate.allowed) return json({ error: "Too many submissions. Please wait and try again." }, 429, { "retry-after": String(rate.retryAfter) });
   } catch {
     return json({ error: "Request protection is temporarily unavailable. Please try again shortly." }, 503);
   }

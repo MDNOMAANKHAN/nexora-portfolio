@@ -48,6 +48,8 @@ if (inquiryForm) {
     const url = 'https://wa.me/917330804540?text=' + encodeURIComponent(lines.join('\n'));
     window.open(url, '_blank', 'noopener,noreferrer');
   });
+  const submitButton = inquiryForm.querySelector('button[type="submit"]');
+  if (submitButton) submitButton.disabled = false;
 }
 
 

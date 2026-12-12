@@ -1,56 +1,65 @@
 # Nexora WhatsApp lead notifications
 
-This repository uses a Cloudflare Pages Function at `/api/whatsapp-lead` to send the approved `nexora_new_lead` template to the Nexora notification recipient. The Meta access token is read only by the server function; never put it in browser JavaScript or commit it to Git.
+Nexora's active public enquiry flow uses the same-origin Cloudflare Pages Functions:
+
+- `POST /api/chat` handles the AI assistant conversation.
+- `POST /api/leads` validates consent and required fields, rate-limits submissions, stores the lead in D1, deduplicates retries, and then sends the configured WhatsApp template from the server.
+
+The retired `/api/whatsapp-lead` endpoint and its unused guided-assistant frontend are removed. Do not recreate a browser-callable notification endpoint without the same validation, D1 rate limiting, idempotency, consent and abuse controls.
 
 ## Cloudflare Pages configuration
 
-In Cloudflare Dashboard → Workers & Pages → **nexora-technologies** → Settings → Variables and Secrets, configure the following for the **Preview** environment first:
+In Cloudflare Dashboard → Workers & Pages → **nexora-technologies** → Settings → Variables and Secrets, configure Preview first, test it, then configure Production separately.
 
 ### Encrypted secret
 
 | Name | Value |
 |---|---|
-| `WHATSAPP_ACCESS_TOKEN` | A fresh Meta access token with `whatsapp_business_messaging` permission |
+| `WHATSAPP_ACCESS_TOKEN` | A Meta access token with the required WhatsApp Business messaging permission. Keep it encrypted; never put it in browser JavaScript or commit it to Git. |
 
 ### Plain-text variables
 
 | Name | Value |
 |---|---|
-| `WHATSAPP_PHONE_NUMBER_ID` | Phone Number ID of the WhatsApp API sender (use the temporary test sender ID for initial testing) |
-| `WHATSAPP_RECIPIENT` | `917330804540` |
-| `WHATSAPP_TEMPLATE_NAME` | `nexora_new_lead` |
-| `WHATSAPP_TEMPLATE_LANGUAGE` | Exact language code shown for the approved template in WhatsApp Manager (commonly `en` or `en_US`; verify before sending) |
-| `WHATSAPP_API_VERSION` | `v27.0` |
-| `ALLOWED_ORIGINS` | Exact comma-separated preview origins, e.g. `https://feature-nexora-guided-whatsa.nexora-technologies-3ht.pages.dev,https://ee52ce45.nexora-technologies-3ht.pages.dev` |
+| `WHATSAPP_PHONE_NUMBER_ID` | Phone Number ID of the WhatsApp API sender. |
+| `WHATSAPP_RECIPIENT` | Notification recipient number, digits with country code. |
+| `WHATSAPP_TO` | Legacy-compatible recipient variable; the active sender uses `WHATSAPP_RECIPIENT` first, then this fallback. |
+| `WHATSAPP_TEMPLATE_NAME` | Approved template name, normally `nexora_new_lead`. |
+| `WHATSAPP_TEMPLATE_LANGUAGE` | Exact language code configured for the approved template. Verify in WhatsApp Manager. |
+| `WHATSAPP_API_VERSION` | Supported Graph API version configured for the Meta app. |
 
-Add the encrypted secret using **Encrypt**. Do not add the token as a plain-text variable.
+Set the D1 binding used by the Pages Function as `LEADS_DB` (preferred) or `DB`. Preview and Production should point to the intended Nexora leads database for each environment. The active handlers fail closed if the D1 rate-limit or lead-storage binding is unavailable.
 
-After preview testing succeeds, configure the same names separately for **Production**, replacing the test Phone Number ID/token with credentials for the real production WhatsApp API sender. Do not register or migrate the personal WhatsApp number until its Business app/coexistence eligibility is confirmed.
+Do not copy Preview credentials or test sender IDs into Production. Do not register or migrate a personal WhatsApp number until its Business app/coexistence eligibility has been confirmed.
 
 ## Local development
 
-Use a local `.dev.vars` file (never commit it) with the same names and values. Keep it out of Git. The Pages Function requires an exact matching `Origin` in `ALLOWED_ORIGINS`.
+Use a local `.dev.vars` file for secrets and keep it out of Git. Never commit tokens, phone-number IDs, database credentials, or customer data. The active same-origin Pages Functions do not require the old `ALLOWED_ORIGINS` allow-list.
 
-## Template mapping
+## Approved WhatsApp template mapping
+
+The server-side sender uses the approved template parameters in this order:
 
 1. Customer name
 2. Customer phone
-3. Business name
-4. Project type / service
-5. Requirements
+3. Business type / industry
+4. Project type
+5. Requirements and useful features
 6. Timeframe
 7. Generated lead reference
 
-The Function sends a template message to the configured business recipient. It does not send a message to the customer. The website still offers the customer the existing optional click-to-WhatsApp handoff.
+The template is sent to the configured Nexora notification recipient. It is not sent to the customer. The separate website WhatsApp link opens a customer-side draft for the visitor to review and send.
 
-## Important deployment safety
+## Abuse prevention and operations
 
-- Configure secrets for Preview before testing the preview deployment.
-- Keep Production variables separate until the production sender is ready.
-- A test sender can only send templates available to its own WhatsApp Business Account. If `nexora_new_lead` is not available to the test WABA, use the Meta test template for smoke testing or connect the correct WABA/sender.
-- Add Cloudflare rate limiting and Turnstile protection before promoting the public endpoint to production. CORS is not an anti-bot control.
-- Do not log access tokens, customer enquiry bodies, or Meta authorization headers.
+- The active `/api/chat` and `/api/leads` endpoints use D1-backed per-IP rate limits. The API rejects requests without a same-origin Origin header and requires JSON request bodies.
+- The lead route validates consent, validates required fields, limits body size, and uses an idempotency key to prevent duplicate lead records and notification sends.
+- Old rate-limit buckets are pruned opportunistically after 24 hours. This cleanup is best-effort and does not bypass active rate checks.
+- CORS is not authentication. Origin validation is a browser request-integrity control; public endpoints still need abuse monitoring and Cloudflare edge protections.
+- Consider enabling Cloudflare rate-limiting rules and Turnstile after configuring the site and server-side secrets. These require Cloudflare dashboard configuration and are not created by a repository-only code change.
+- Rotate a token immediately if it was ever committed, pasted into client-side code, or shared in an insecure location.
+- Never log Meta Authorization headers, access tokens, full enquiry bodies, or unredacted customer phone numbers.
 
-## Current Preview binding note
+## Current deployment note
 
-The guided /api/whatsapp-lead Function sends the approved WhatsApp template directly through Meta and does not query D1 or Workers AI. The Cloudflare Pages Preview project may retain a D1 binding named DB; if present, it must reference the existing nexora-client-leads database in this account (database ID 42d3eea4-885d-4a2f-a7ec-8212a082cc54), not an obsolete database ID. This Function does not persist enquiry records in D1; its successful response confirms that Meta accepted the WhatsApp template request.
+This document describes repository-side configuration only. It does not prove that Preview and Production have identical secrets, D1 bindings, or Cloudflare account-level rate-limiting rules. Verify those settings in the Cloudflare dashboard before declaring the production controls fully configured.
