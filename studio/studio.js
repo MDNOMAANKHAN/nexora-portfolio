@@ -243,7 +243,8 @@
       if(action==="open-project") openProject(id);
       if(action==="save-project") { try{await saveProject();}catch(error){toast(error.message);} }
       if(action==="submit-project") { if(confirm("Submit this website version to Nexora for review? You will not be able to edit it while it is under review.")){try{await submitProject();}catch(error){toast(error.message);}} }
-      if(action==="generate-site") generateSite();\n      if(action==="upload-asset") uploadAsset();
+      if(action==="generate-site") generateSite();
+      if(action==="upload-asset") uploadAsset();
       if(action==="add-section") { const doc=currentDocumentFromForm();doc.pages[state.activePage].sections.push({id:"section-"+crypto.randomUUID().slice(0,8),type:"text",eyebrow:"",heading:"New section",body:"Write useful information for your visitors.",ctaLabel:"",ctaHref:"",items:[]});renderEditor(); }
       if(action==="remove-section") { const doc=currentDocumentFromForm();doc.pages[state.activePage].sections.splice(Number(el.dataset.index),1);renderEditor(); }
       if(action==="add-page") { const doc=currentDocumentFromForm();const id="page-"+crypto.randomUUID().slice(0,8);doc.pages.push({id,title:"New page",path:"/"+id,sections:[{id:"hero",type:"hero",eyebrow:"",heading:"New page",body:"Add your page content.",ctaLabel:"",ctaHref:"",items:[]}]});state.activePage=doc.pages.length-1;renderEditor(); }
