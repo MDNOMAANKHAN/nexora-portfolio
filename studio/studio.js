@@ -310,17 +310,19 @@
     const scope = project.websiteScope || {};
     const templates = state.selected.templateOptions || [];
     const price = Number(project.packagePriceInr || (project.packageType === "dynamic" ? 20000 : 10000));
-    let html = '<div class="toolbar"><div><span class="eyebrow">STEP 02 / DESIGN OPTIONS</span><p class="muted">Nexora AI has scanned your requirements. Choose the website design you like best.</p></div><button class="btn-secondary" data-action="back-projects">← Websites</button></div>';
-    html += '<div class="scope-scan-card"><div><span class="eyebrow">YOUR RECOMMENDED PACKAGE</span><strong>'+(project.packageType === "dynamic" ? "Dynamic Website" : "Static Website")+'</strong><p>'+(scope.scannerReasons || []).map(esc).join(" · ")+'</p></div><div class="scope-price"><small>PACKAGE PRICE</small><strong>₹'+price.toLocaleString("en-IN")+'</strong><span>One-time website build</span></div></div>';
-    html += '<div class="section-heading"><div><h2>Three designs, one business.</h2><p>Each option is tailored to '+esc(project.businessName || project.name)+'. Select one to open the private preview.</p></div><button class="btn-secondary" data-action="generate-site">↻ Refresh / rebuild with AI</button></div>';
-    if (!templates.length) {
-      html += '<div class="empty"><strong>Your design options are not ready yet</strong>Generate the three Nexora AI templates to continue.</div><button class="btn btn-primary" data-action="generate-site">✳ Generate templates</button>';
-    } else {
+    let html = '<div class="customer-step-head"><div><span class="eyebrow">STEP 02 OF 04 · YOUR DESIGN</span><h2>Choose the look that feels right.</h2><p>We created three private website concepts for ' + esc(project.businessName || project.name) + '. Preview each one before choosing.</p></div><button class="btn-secondary" data-action="back-projects">← My websites</button></div>';
+    html += '<div class="scope-scan-card"><div><span class="eyebrow">RECOMMENDED PACKAGE</span><strong>' + (project.packageType === "dynamic" ? "Dynamic Website" : "Static Website") + '</strong><p>' + (scope.scannerReasons || []).map(esc).join(" · ") + '</p></div><div class="scope-price"><small>PACKAGE PRICE</small><strong>₹' + price.toLocaleString("en-IN") + '</strong><span>One-time website build</span></div></div>';
+    if (templates.length) {
       html += '<div class="template-choice-grid">';
-      html += templates.map((template,index) => '<article class="template-choice-card"><div class="template-choice-top"><span class="tag">DESIGN 0'+(index+1)+'</span><span class="helper">'+esc(template.direction || "Nexora AI concept")+'</span></div><h3>'+esc(template.name)+'</h3><p>'+esc(template.summary || "A tailored website design direction for your business.")+'</p><div class="template-preview">'+previewHtml(template.document || {},project)+'</div><button class="btn btn-primary" style="width:100%;margin-top:13px" data-action="choose-template" data-id="'+esc(template.id)+'">Choose this template</button></article>').join("");
+      html += templates.map((template,index) =>
+        '<article class="template-choice-card"><div class="template-choice-top"><span class="tag">OPTION 0' + (index+1) + '</span><span class="helper">' + esc(template.direction || "Nexora AI concept") + '</span></div><h3>' + esc(template.name) + '</h3><p>' + esc(template.summary || "A tailored website design direction for your business.") + '</p><div class="template-preview">' + previewHtml(template.document || {}, project) + '</div><button class="btn btn-primary" style="width:100%;margin-top:13px" data-action="choose-template" data-id="' + esc(template.id) + '">Preview this design</button></article>'
+      ).join("");
       html += '</div>';
+    } else {
+      html += '<div class="empty"><strong>Your design options are being prepared</strong>Generate your first three Nexora AI design directions.</div>';
     }
-    html += '<p class="helper" style="margin-top:18px">The selected design is a website draft. Dynamic functions such as live ordering, payments, bookings or customer accounts are built and tested as part of the agreed dynamic package; they are not activated by a visual template alone.</p>';
+    html += '<section class="panel rebuild-panel"><div><span class="eyebrow">NOT QUITE YOUR STYLE?</span><h3>Ask Nexora AI to try again.</h3><p class="sub">Tell us what to change — for example, brighter colours, a luxury feel, a simpler layout, a stronger product focus or a different language and tone.</p></div><label class="field"><span>WHAT WOULD YOU LIKE US TO CHANGE? (OPTIONAL)</span><textarea id="rebuild-feedback" rows="3" maxlength="900" placeholder="I want a clean white design with warm colours, larger product photos and a more premium look."></textarea></label><div class="rebuild-actions"><span class="helper">You can rebuild the three options before choosing one.</span><button class="btn btn-primary" data-action="generate-site">' + (templates.length ? "↻ Rebuild all 3 designs" : "✳ Generate 3 designs") + '</button></div></section>';
+    html += '<p class="helper template-disclaimer">These are private design previews. Features such as live ordering, booking, online payments and customer accounts are implemented and tested separately as part of the agreed package; a visual preview alone does not activate them.</p>';
     $("#view-content").innerHTML = html;
     bindActions();
   }
@@ -437,26 +439,25 @@
     const project = state.selected?.project;
     if (!project) return;
     const hasPrevious = (state.selected.templateOptions || []).length > 0;
-    const feedback = hasPrevious ? prompt("What should Nexora AI change in the new designs? For example: brighter colours, a more premium look, a simpler layout or more product photos.") : "";
-    if (hasPrevious && feedback === null) return;
+    const feedback = ($("#rebuild-feedback")?.value || "").trim();
     const button = $('[data-action="generate-site"]');
-    if (button) { button.disabled = true; button.textContent = "Nexora AI is creating three designs…"; }
+    if (button) { button.disabled = true; button.textContent = "Rebuilding your 3 designs…"; }
     try {
-      await studioApi("projects/"+project.id+"/generate", {
-        method:"POST",
-        body:JSON.stringify({
-          businessName:project.businessName,
-          industry:project.industry,
-          scope:project.websiteScope || {},
-          feedback:feedback || ""
+      await studioApi("projects/" + project.id + "/generate", {
+        method: "POST",
+        body: JSON.stringify({
+          businessName: project.businessName,
+          industry: project.industry,
+          scope: project.websiteScope || {},
+          feedback: feedback || (hasPrevious ? "Create three clearly different fresh design directions. Do not repeat the previous layouts." : "")
         })
       });
-      state.selected = await studioApi("projects/"+project.id);
-      toast("Nexora AI created three website options. Choose your favourite.");
+      state.selected = await studioApi("projects/" + project.id);
+      toast("Nexora AI prepared three website designs. Compare them and choose your favourite.");
       renderTemplateChooser();
     } catch(error) {
       toast(error.message);
-      if (button) { button.disabled=false; button.textContent="✳ Generate templates"; }
+      if (button) { button.disabled = false; button.textContent = hasPrevious ? "↻ Rebuild all 3 designs" : "✳ Generate 3 designs"; }
     }
   }
   async function renderReviews() {
