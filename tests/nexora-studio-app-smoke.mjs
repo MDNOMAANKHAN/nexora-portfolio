@@ -124,7 +124,7 @@ assert.match(ui, /STEP 03 OF 04 · PAYMENT/);
 assert.match(ui, /7330804540@ybl/);
 assert.match(ui, /payment-decision/);
 assert.match(ui, /refresh-payment/);
-assert.match(ui, /Refresh \/ rebuild with AI/);
+assert.match(ui, /Rebuild all 3 designs/);
 assert.match(ui, /Use AI conversation as my website brief/);
 assert.match(ui, /contactConsent: data.get\("contactConsent"\) === "yes"/);
 assert.match(ui, /template-choice-grid/);
