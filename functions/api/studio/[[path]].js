@@ -166,6 +166,7 @@ export async function onRequest(context) {
     if (route[0] === "projects" && route.length === 3 && route[2] === "assets" && method === "POST") {
       const project = await loadProject(env.STUDIO_DB, route[1]);
       if (!canAccessProject(user, project)) return notFound();
+      if (!isStaff(user) && project.payment_status !== "verified") return json({ error: "Payment must be verified before editing or uploading media." }, 402);
       if (["submitted", "in_review", "approved", "published"].includes(project.status)) {
         return json({ error: "Media is locked while this website is under review or published." }, 409);
       }
@@ -217,6 +218,7 @@ export async function onRequest(context) {
       const body = await readJson(request, 8000);
       const project = await loadProject(env.STUDIO_DB, route[1]);
       if (!project || project.owner_user_id !== user.id) return notFound();
+      if (project.payment_status !== "verified") return json({ error: "Nexora must verify your payment before you can submit this website for approval." }, 402);
       if (!project.selected_template_id) return json({ error: "Choose a website design before submitting payment." }, 409);
       if (project.payment_status === "verified") return json({ error: "Payment is already verified for this project." }, 409);
       const utr = clean(body.utr, 80).replace(/\\s/g, "");
@@ -264,7 +266,7 @@ export async function onRequest(context) {
           packageType: project.package_type || "static", packagePriceInr: Number(project.package_price_inr || 10000),
           websiteScope: JSON.parse(project.website_scope_json || "{}"),
           templateOptions: JSON.parse(project.template_options_json || "[]"),
-          selectedTemplateId: project.selected_template_id || "",
+          selectedTemplateId: project.selected_template_id || "", paymentStatus: project.payment_status || "unpaid",
           updatedAt: project.updated_at, publishedAt: project.published_at
         },
         versions: versions.results || [], reviews: reviews.results || [],
@@ -276,6 +278,7 @@ export async function onRequest(context) {
       const body = await readJson(request);
       const project = await loadProject(env.STUDIO_DB, route[1]);
       if (!canAccessProject(user, project)) return notFound();
+      if (!isStaff(user) && project.payment_status !== "verified") return json({ error: "Payment must be verified before editing or uploading media." }, 402);
       if (["submitted", "in_review", "approved", "published"].includes(project.status)) {
         return json({ error: "This version is locked while it is awaiting review or already approved. Ask for changes before editing." }, 409);
       }
@@ -413,6 +416,7 @@ export async function onRequest(context) {
       const body = await readJson(request);
       const project = await loadProject(env.STUDIO_DB, route[1]);
       if (!canAccessProject(user, project)) return notFound();
+      if (!isStaff(user) && project.payment_status !== "verified") return json({ error: "Payment must be verified before restoring or editing versions." }, 402);
       if (["submitted", "in_review", "approved", "published"].includes(project.status)) return json({ error: "A locked project cannot be restored until Nexora requests changes." }, 409);
       const version = await env.STUDIO_DB.prepare("SELECT * FROM studio_versions WHERE id = ? AND project_id = ?").bind(clean(body.versionId, 100), project.id).first();
       if (!version) return json({ error: "The selected version was not found." }, 404);
@@ -433,6 +437,7 @@ export async function onRequest(context) {
       if (!requireRole(user, ["owner"])) return forbidden();
       const project = await loadProject(env.STUDIO_DB, route[1]);
       if (!project || project.status !== "approved") return json({ error: "Only an approved project can be published." }, 409);
+      if (project.payment_status !== "verified") return json({ error: "Payment must be verified before publishing." }, 402);
       await verifyProjectAssets(env.STUDIO_DB, project.id, normalizeDocument(JSON.parse(project.site_document_json || "{}")));
       const review = await env.STUDIO_DB.prepare(
         "SELECT * FROM studio_reviews WHERE project_id = ? AND status = 'approved' ORDER BY updated_at DESC LIMIT 1"
