@@ -205,6 +205,49 @@ export async function onRequest(context) {
       return json({ ok: true, asset: { id, file_name: fileName, content_type: contentType, byte_size: bytes.byteLength, created_at: now, url: "/media/" + id } }, 201);
     }
 
+
+    if (route[0] === "projects" && route[1] && route[2] === "payment" && method === "GET") {
+      const project = await loadProject(env.STUDIO_DB, route[1]);
+      if (!canAccessProject(user, project)) return notFound();
+      const payment = await env.STUDIO_DB.prepare("SELECT amount_inr, upi_id, utr, status, submitted_at, verified_at, reviewer_note FROM studio_payments WHERE project_id = ? ORDER BY submitted_at DESC LIMIT 1").bind(project.id).first();
+      return json({ payment: payment || null, packagePriceInr: Number(project.package_price_inr || 10000), paymentStatus: project.payment_status || "unpaid", upiId: "7330804540@ybl" });
+    }
+
+    if (route[0] === "projects" && route[1] && route[2] === "payment" && method === "POST") {
+      const body = await readJson(request, 8000);
+      const project = await loadProject(env.STUDIO_DB, route[1]);
+      if (!project || project.owner_user_id !== user.id) return notFound();
+      if (!project.selected_template_id) return json({ error: "Choose a website design before submitting payment." }, 409);
+      if (project.payment_status === "verified") return json({ error: "Payment is already verified for this project." }, 409);
+      const utr = clean(body.utr, 80).replace(/\\s/g, "");
+      if (!/^[A-Za-z0-9-]{8,80}$/.test(utr)) return json({ error: "Enter a valid UPI transaction reference / UTR (8–80 letters or numbers)." }, 400);
+      const duplicate = await env.STUDIO_DB.prepare("SELECT project_id FROM studio_payments WHERE utr = ? AND project_id != ?").bind(utr, project.id).first();
+      if (duplicate) return json({ error: "This UTR has already been submitted for another project." }, 409);
+      const now = new Date().toISOString();
+      const amount = Number(project.package_price_inr || 10000);
+      await env.STUDIO_DB.prepare("INSERT INTO studio_payments (id, project_id, customer_user_id, amount_inr, upi_id, utr, status, submitted_at) VALUES (?, ?, ?, ?, '7330804540@ybl', ?, 'pending', ?) ON CONFLICT(project_id) DO UPDATE SET amount_inr = excluded.amount_inr, utr = excluded.utr, status = 'pending', submitted_at = excluded.submitted_at, verified_at = NULL, verified_by_user_id = NULL, reviewer_note = ''").bind(crypto.randomUUID(), project.id, user.id, amount, utr, now).run();
+      await env.STUDIO_DB.prepare("UPDATE studio_projects SET payment_status = 'pending', updated_at = ? WHERE id = ?").bind(now, project.id).run();
+      await recordEvent(env.STUDIO_DB, project.id, user.id, "payment.submitted", { amountInr: amount, utr });
+      return json({ ok: true, paymentStatus: "pending", amountInr: amount });
+    }
+
+    if (route[0] === "projects" && route[1] && route[2] === "payment" && route[3] === "decision" && method === "POST") {
+      if (!requireRole(user, ["owner"])) return forbidden();
+      const body = await readJson(request, 8000);
+      const decision = clean(body.decision, 20);
+      const note = clean(body.note, 500);
+      if (!["verified", "rejected"].includes(decision)) return json({ error: "Choose verified or rejected." }, 400);
+      const project = await loadProject(env.STUDIO_DB, route[1]);
+      if (!project) return notFound();
+      const payment = await env.STUDIO_DB.prepare("SELECT * FROM studio_payments WHERE project_id = ?").bind(project.id).first();
+      if (!payment || payment.status !== "pending") return json({ error: "There is no pending payment to review." }, 409);
+      const now = new Date().toISOString();
+      await env.STUDIO_DB.prepare("UPDATE studio_payments SET status = ?, verified_at = ?, verified_by_user_id = ?, reviewer_note = ? WHERE project_id = ?").bind(decision, decision === "verified" ? now : null, user.id, note, project.id).run();
+      await env.STUDIO_DB.prepare("UPDATE studio_projects SET payment_status = ?, updated_at = ? WHERE id = ?").bind(decision, now, project.id).run();
+      await recordEvent(env.STUDIO_DB, project.id, user.id, "payment." + decision, { amountInr: payment.amount_inr, utr: payment.utr, note });
+      return json({ ok: true, paymentStatus: decision });
+    }
+
     if (route[0] === "projects" && route.length === 2 && method === "GET") {
       const project = await loadProject(env.STUDIO_DB, route[1]);
       if (!canAccessProject(user, project)) return notFound();
