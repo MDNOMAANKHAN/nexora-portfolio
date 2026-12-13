@@ -3,13 +3,14 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(path, "utf8");
 const [
-  foundation, migration, reviewMigration, scopeMigration, auth, api, nexora, assetsApi, mediaRoute, published,
+  foundation, migration, reviewMigration, scopeMigration, paymentMigration, auth, api, nexora, assetsApi, mediaRoute, published,
   rootRoute, pageRoute, ui, homepage, publicScript, workflow, headers
 ] = await Promise.all([
   read("cloudflare/migrations/0005_studio_foundation.sql"),
   read("cloudflare/migrations/0006_studio_review_versions.sql"),
   read("cloudflare/migrations/0006_studio_review_versions.sql"),
   read("cloudflare/migrations/0007_website_scope_templates.sql"),
+  read("cloudflare/migrations/0008_studio_payments.sql"),
   read("functions/_lib/studio.js"),
   read("functions/api/studio/[[path]].js"),
   read("functions/api/nexora/[[path]].js"),
@@ -38,6 +39,11 @@ assert.match(scopeMigration, /package_price_inr/);
 assert.match(scopeMigration, /website_scope_json/);
 assert.match(scopeMigration, /template_options_json/);
 assert.match(scopeMigration, /selected_template_id/);
+assert.match(paymentMigration, /payment_status/);
+assert.match(paymentMigration, /studio_payments/);
+assert.match(paymentMigration, /amount_inr/);
+assert.match(paymentMigration, /utr TEXT NOT NULL UNIQUE/);
+assert.match(paymentMigration, /verified_by_user_id/);
 assert.match(auth, /Cf-Access-Jwt-Assertion/);
 assert.match(auth, /crypto\.subtle\.verify/);
 assert.match(auth, /STUDIO_ACCESS_TEAM_DOMAIN/);
@@ -57,6 +63,13 @@ assert.match(api, /requireRole\(user, \["owner"\]\)/);
 assert.match(api, /review\.version_id/);
 assert.match(api, /scanWebsiteScope/);
 assert.match(api, /generateWebsiteTemplates/);
+assert.match(api, /route\[0\] === "assistant"/);
+assert.match(api, /createStudioLead/);
+assert.match(api, /route\[0\] === "payments"/);
+assert.match(api, /route\[2\] === "payment"/);
+assert.match(api, /payment_status !== "verified"/);
+assert.match(api, /Payment must be verified before publishing/);
+assert.match(api, /payment_verified/);
 assert.match(api, /select-template/);
 assert.match(api, /Choose a website template before submitting/);
 assert.match(api, /status = 'published'/);
@@ -81,6 +94,13 @@ assert.match(rootRoute, /renderPublishedSite/);
 assert.match(pageRoute, /params\.page/);
 assert.match(ui, /Scan requirements & generate 3 templates/);
 assert.match(ui, /Generate templates/);
+assert.match(ui, /function renderPaymentGate/);
+assert.match(ui, /STEP 03 \/ SECURE PAYMENT/);
+assert.match(ui, /7330804540@ybl/);
+assert.match(ui, /payment-decision/);
+assert.match(ui, /Refresh \/ rebuild with AI/);
+assert.match(ui, /Use AI conversation as my website brief/);
+assert.match(ui, /contactConsent: data.get\("contactConsent"\) === "yes"/);
 assert.match(ui, /template-choice-grid/);
 assert.match(ui, /₹20,000/);
 assert.match(ui, /const dynamicWords = .*payment/);
