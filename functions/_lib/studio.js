@@ -202,13 +202,13 @@ export function scanWebsiteScope(input = {}) {
     [/\b(order|ordering|orders|checkout|shopping cart|add to cart|e-?commerce)\b/i, "Online ordering or shopping cart"],
     [/\b(book|booking|appointment|appointments|reservation|reservations|schedule|scheduling)\b/i, "Online booking or appointments"],
     [/\b(customer login|customer account|user account|sign.?in|portal)\b/i, "Customer sign-in or portal"],
-    [/\b(online payment|payment gateway|pay online|checkout payment)\b/i, "Online payments"],
+    [/\b(payment|payments|online payment|payment gateway|pay online|checkout payment|checkout)\b/i, "Online payments"],
     [/\b(admin dashboard|management dashboard|manage orders|staff dashboard|inventory|stock management)\b/i, "Business management dashboard"]
   ];
   for (const [pattern, label] of keywordRules) {
     if (pattern.test(combined) && !reasons.includes(label)) reasons.push(label);
   }
-  const dynamicGoals = new Set(["orders", "booking", "management", "application"]);
+  const dynamicGoals = new Set(["orders", "booking", "payments", "management", "application"]);
   const isDynamic = reasons.length > 0 || dynamicGoals.has(goal);
   const packageType = isDynamic ? "dynamic" : "static";
   return {
