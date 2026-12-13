@@ -100,7 +100,9 @@
     html += '<div class="field field-full"><label>DO YOU NEED ANY OF THESE FEATURES?</label><div class="scope-feature-grid">';
     html += featureChoices.map(([value,label]) => '<label class="scope-feature"><input type="checkbox" name="features" value="'+value+'"><span>'+label+'</span></label>').join("");
     html += '</div><small>Select every feature you need. Choosing any interactive feature moves the estimate to the dynamic package.</small></div>';
+    html += '<div class="field"><label for="new-contact-phone">YOUR PHONE / WHATSAPP NUMBER</label><input id="new-contact-phone" name="contactPhone" class="input" maxlength="24" required placeholder="+91 73308 45400"></div><div class="field"><label for="new-timeframe">WHEN DO YOU NEED IT?</label><select id="new-timeframe" name="timeframe"><option value="As soon as possible">As soon as possible</option><option value="Within 2–4 weeks">Within 2–4 weeks</option><option value="Within 1–2 months">Within 1–2 months</option><option value="Just exploring">Just exploring</option></select></div>';
     html += '<div class="field field-full"><label for="new-description">DESCRIBE THE WEBSITE YOU HAVE IN MIND</label><textarea id="new-description" name="description" rows="4" maxlength="1800" required placeholder="What should visitors see first? What should they be able to do? Mention any special requirements."></textarea></div>';
+    html += '<div class="field field-full"><label class="scope-feature"><input type="checkbox" name="contactConsent" value="yes" required><span>I agree that Nexora Technologies may save my enquiry and contact me about this website request via phone or WhatsApp.</span></label></div>';
     html += '</div>';
     html += '<div class="scope-scan-card"><div><span class="eyebrow">NEXORA SCOPE SCANNER</span><strong id="scope-tier">Static Website</strong><p id="scope-reason">Your requirements fit an information-led business website.</p></div><div class="scope-price"><small>PACKAGE PRICE</small><strong id="scope-price">₹10,000</strong><span>One-time website build</span></div></div>';
     html += '<p class="helper" style="margin:12px 0">The scanner classifies the features you select. Domain, hosting, paid third-party services and additional custom integrations are confirmed separately before work begins. No payment is collected on this step.</p>';
@@ -147,7 +149,10 @@
       audience: String(data.get("audience") || "").trim(),
       goal: String(data.get("goal") || "presence"),
       features,
-      description: String(data.get("description") || "").trim()
+      description: String(data.get("description") || "").trim(),
+      contactPhone: String(data.get("contactPhone") || "").trim(),
+      timeframe: String(data.get("timeframe") || "").trim(),
+      contactConsent: data.get("contactConsent") === "yes"
     };
     const button = $("#create-site-submit");
     if (button) { button.disabled = true; button.textContent = "Scanning scope and creating your project…"; }
