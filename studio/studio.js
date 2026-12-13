@@ -80,6 +80,11 @@
     if (tier) tier.textContent = estimate.packageType === "dynamic" ? "Dynamic Website" : "Static Website";
     if (reason) reason.textContent = estimate.explanation;
   }
+  function setCustomerStartMode(mode) {
+    const selected = mode === "form" ? "form" : "chat";
+    document.querySelectorAll("[data-start-panel]").forEach(panel => { panel.hidden = panel.dataset.startPanel !== selected; });
+    document.querySelectorAll("[data-action='start-mode']").forEach(button => button.classList.toggle("active", button.dataset.mode === selected));
+  }
   function renderNewProject() {
     const featureChoices = [
       ["online-orders","Online ordering / shopping cart"],
@@ -92,9 +97,10 @@
       ["workflow","Other business workflow automation"]
     ];
     state.aiChat = [];
-    let html = '<div class="toolbar"><p class="muted">Tell us about your business or chat with Nexora AI for help planning your website. Your customer workspace is separate from Nexora staff administration.</p><button class="btn-secondary" data-view="projects">← My websites</button></div>';
-    html += '<section class="panel" style="margin-bottom:18px"><span class="eyebrow">NEXORA AI · 24/7 WEBSITE SUPPORT</span><h2>Not sure what website you need?</h2><p class="sub">Explain your idea in your own words. AI will help clarify your business, audience, pages and features before generating designs.</p><div id="ai-chat-messages" class="notice" style="min-height:64px;margin:14px 0">Hi! Tell me about your business and what you want your website to help you achieve.</div><form id="ai-chat-form" class="inline-actions"><input id="ai-chat-input" class="input" style="flex:1;min-width:220px" maxlength="1800" placeholder="I run a bakery and want customers to see products…" required><button class="btn btn-primary" type="submit">Ask Nexora AI</button></form><button class="btn-secondary" id="use-ai-brief" type="button" style="margin-top:10px">Use AI conversation as my website brief</button></section>';
-    html += '<form id="new-site-form" class="panel scope-form">';
+    let html = '<div class="toolbar"><p class="muted">Choose how you would like to brief us: chat naturally with Nexora AI or complete the business form yourself.</p></div>';
+    html += '<div class="customer-mode-switch"><button class="customer-mode-button active" data-action="start-mode" data-mode="chat">✳ Chat with 24/7 AI</button><button class="customer-mode-button" data-action="start-mode" data-mode="form">▤ Fill in the form</button></div>';
+    html += '<section class="panel customer-start-panel" data-start-panel="chat" style="margin-bottom:18px"><span class="eyebrow">NEXORA AI · 24/7 WEBSITE SUPPORT</span><h2>Not sure what website you need?</h2><p class="sub">Explain your idea in your own words. AI will help clarify your business, audience, pages and features before generating designs.</p><div id="ai-chat-messages" class="notice" style="min-height:64px;margin:14px 0">Hi! Tell me about your business and what you want your website to help you achieve.</div><form id="ai-chat-form" class="inline-actions"><input id="ai-chat-input" class="input" style="flex:1;min-width:220px" maxlength="1800" placeholder="I run a bakery and want customers to see products…" required><button class="btn btn-primary" type="submit">Ask Nexora AI</button></form><button class="btn-secondary" id="use-ai-brief" type="button" style="margin-top:10px">Use AI conversation as my website brief</button></section>';
+    html += '<form id="new-site-form" class="panel scope-form" data-start-panel="form" hidden>';
     html += '<div class="scope-form-heading"><span class="eyebrow">STEP 01 / YOUR BUSINESS</span><h2>Tell us what you need.</h2><p class="sub">Nexora AI uses these answers to prepare three website design options made for your business.</p></div>';
     html += '<div class="form-grid" style="margin-top:18px">';
     html += '<div class="field"><label for="new-business-name">BUSINESS NAME</label><input id="new-business-name" name="businessName" class="input" maxlength="140" required placeholder="For example, Fresh Fruits & Juices"></div>';
@@ -146,7 +152,9 @@
     });
     $("#use-ai-brief").addEventListener("click", () => {
       const summary = state.aiChat.map(item => (item.role==="assistant"?"Nexora AI: ":"Customer: ")+item.content).join("\n");
-      const field = $("#new-description"); if (field) { field.value = summary.slice(0,1800); field.dispatchEvent(new Event("input",{bubbles:true})); toast("AI conversation added to your website brief."); }
+      const field = $("#new-description"); if (field) { field.value = summary.slice(0,1800); field.dispatchEvent(new Event("input",{bubbles:true})); }
+      setCustomerStartMode("form");
+      toast("AI conversation added to your business brief. Review the details and continue.");
     });
     bindActions();
   }
@@ -466,6 +474,7 @@
     document.querySelectorAll("[data-action]").forEach(el=>el.onclick=async()=>{
       const action=el.dataset.action,id=el.dataset.id;
       if(action==="menu") $("#sidebar").classList.toggle("open");
+      if(action==="start-mode") setCustomerStartMode(el.dataset.mode);
       if(action==="new-project") createProject();
       if(action==="choose-template") chooseTemplate(id);
       if(action==="change-template") changeTemplate();
@@ -493,7 +502,7 @@
     try {
       const data=await studioApi("me");
       state.user=data.user;state.stats=data.stats||{};
-      if (state.user.role === "customer" && Number(state.stats.total || 0) === 0) state.view = "newProject";
+      if (state.user.role === "customer") state.view = "newProject";
       renderShell();
     } catch(error) {
       showGate(error.message+" If Cloudflare Access has not been enabled for the Preview workspace, enable it first, then sign in with your email one-time PIN.");
