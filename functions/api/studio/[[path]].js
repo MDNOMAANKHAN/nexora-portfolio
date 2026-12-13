@@ -381,6 +381,13 @@ export async function onRequest(context) {
       return json({ ok: true, reviewId, versionId, status: "submitted" });
     }
 
+
+    if (route.length === 1 && route[0] === "payments" && method === "GET") {
+      if (!requireRole(user, ["owner"])) return forbidden();
+      const rows = await env.STUDIO_DB.prepare("SELECT pay.project_id, pay.amount_inr, pay.utr, pay.status, pay.submitted_at, p.business_name, p.name, p.package_type, u.email AS customer_email, u.display_name AS customer_name FROM studio_payments pay JOIN studio_projects p ON p.id = pay.project_id JOIN studio_users u ON u.id = pay.customer_user_id WHERE pay.status = 'pending' ORDER BY pay.submitted_at ASC LIMIT 100").all();
+      return json({ payments: rows.results || [] });
+    }
+
     if (route.length === 1 && route[0] === "reviews" && method === "GET") {
       if (!requireRole(user, ["reviewer", "owner"])) return forbidden();
       const rows = await env.STUDIO_DB.prepare(
