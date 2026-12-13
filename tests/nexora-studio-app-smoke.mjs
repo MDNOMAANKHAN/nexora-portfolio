@@ -96,7 +96,7 @@ assert.match(ui, /Scan requirements & generate 3 templates/);
 assert.match(ui, /Generate templates/);
 assert.match(ui, /function renderCustomerShell/);
 assert.match(ui, /customer-mode-switch/);
-assert.match(ui, /Chat with 24\\/7 AI/);
+assert.match(ui, /Chat with 24\/7 AI/);
 assert.match(ui, /Fill in the form/);
 assert.match(ui, /if \(state\.user\.role === "customer"\) state\.view = "newProject"/);
 assert.match(ui, /function renderPaymentGate/);
