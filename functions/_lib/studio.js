@@ -219,6 +219,9 @@ export function scanWebsiteScope(input = {}) {
     goal,
     description,
     features,
+    contactPhone: clean(source.contactPhone, 24),
+    contactConsent: source.contactConsent === true,
+    timeframe: clean(source.timeframe, 100),
     packageType,
     packagePriceInr: isDynamic ? 20000 : 10000,
     scannerReasons: isDynamic ? reasons : [
