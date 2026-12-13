@@ -83,6 +83,7 @@ assert.match(ui, /Scan requirements & generate 3 templates/);
 assert.match(ui, /Generate templates/);
 assert.match(ui, /template-choice-grid/);
 assert.match(ui, /₹20,000/);
+assert.match(ui, /const dynamicWords = .*payment/);
 assert.match(ui, /₹10,000/);
 assert.match(ui, /review-decision/);
 assert.match(ui, /Lead command|lead-results/);
