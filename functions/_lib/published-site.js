@@ -20,7 +20,7 @@ export async function renderPublishedSite(env, slugInput, pageParts = []) {
   const slug = clean(slugInput, 80).toLowerCase();
   if (!/^[a-z0-9-]{2,70}$/.test(slug)) return new Response("Not found", { status: 404 });
   const project = await env.STUDIO_DB.prepare(
-    "SELECT name, business_name, site_document_json FROM studio_projects WHERE requested_slug = ? AND status = 'published' LIMIT 1"
+    "SELECT name, business_name, site_document_json FROM studio_projects WHERE requested_slug = ? AND status = 'published' AND payment_status = 'verified' LIMIT 1"
   ).bind(slug).first();
   if (!project) return new Response("This website is not published.", { status: 404 });
   let document;
