@@ -220,7 +220,7 @@
     const price = Number(project.packagePriceInr || (project.packageType === "dynamic" ? 20000 : 10000));
     let html = '<div class="toolbar"><div><span class="eyebrow">STEP 02 / DESIGN OPTIONS</span><p class="muted">Nexora AI has scanned your requirements. Choose the website design you like best.</p></div><button class="btn-secondary" data-action="back-projects">← Websites</button></div>';
     html += '<div class="scope-scan-card"><div><span class="eyebrow">YOUR RECOMMENDED PACKAGE</span><strong>'+(project.packageType === "dynamic" ? "Dynamic Website" : "Static Website")+'</strong><p>'+(scope.scannerReasons || []).map(esc).join(" · ")+'</p></div><div class="scope-price"><small>PACKAGE PRICE</small><strong>₹'+price.toLocaleString("en-IN")+'</strong><span>One-time website build</span></div></div>';
-    html += '<div class="section-heading"><div><h2>Three designs, one business.</h2><p>Each option is tailored to '+esc(project.businessName || project.name)+'. Select one to open the visual editor.</p></div></div>';
+    html += '<div class="section-heading"><div><h2>Three designs, one business.</h2><p>Each option is tailored to '+esc(project.businessName || project.name)+'. Select one to open the private preview.</p></div><button class="btn-secondary" data-action="generate-site">↻ Refresh / rebuild with AI</button></div>';
     if (!templates.length) {
       html += '<div class="empty"><strong>Your design options are not ready yet</strong>Generate the three Nexora AI templates to continue.</div><button class="btn btn-primary" data-action="generate-site">✳ Generate templates</button>';
     } else {
