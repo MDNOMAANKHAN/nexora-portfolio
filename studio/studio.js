@@ -24,7 +24,7 @@
   async function loadProjects() { const data=await studioApi("projects"); state.projects=data.projects||[]; }
   function metric(title,value,description) { return '<article class="metric"><small>'+title+'</small><strong>'+Number(value||0).toLocaleString()+'</strong><span>'+description+'</span></article>'; }
   function projectCard(project) {
-    return '<article class="project-card" data-action="open-project" data-id="'+esc(project.id)+'"><div class="card-row">'+labelStatus(project.status)+'<span class="helper">'+new Date(project.updated_at).toLocaleDateString()+'</span></div><h3 style="margin-top:13px">'+esc(project.name)+'</h3><p>'+esc(project.business_name||project.industry||"Website project")+'</p><div class="card-row"><span class="helper">'+esc(project.requested_slug?"/sites/"+project.requested_slug:"Draft website")+'</span><span class="helper">Open project ↗</span></div></article>';
+    return '<article class="project-card" data-action="open-project" data-id="'+esc(project.id)+'"><div class="card-row">'+labelStatus(project.status)+'<span class="helper">'+new Date(project.updated_at).toLocaleDateString()+'</span></div><h3 style="margin-top:13px">'+esc(project.name)+'</h3><p>'+esc(project.business_name||project.industry||"Website project")+'</p><div class="card-row"><span class="helper">'+(project.package_type==="dynamic"?"Dynamic website · ₹20,000":"Static website · ₹10,000")+'</span><span class="helper">'+esc(project.requested_slug?"/sites/"+project.requested_slug:"Draft website")+'</span></div></article>';
   }
   async function renderHome() {
     await loadProjects();
@@ -44,17 +44,97 @@
     $("#view-content").innerHTML='<div class="toolbar"><p class="muted">Drafts, submissions, approved projects and published websites.</p><button class="btn btn-primary" data-action="new-project">＋ Create website</button></div>'+(state.projects.length?'<div class="project-grid">'+state.projects.map(projectCard).join("")+'</div>':'<div class="empty"><strong>No websites yet</strong>Create a project to start building.</div>');
     bindActions();
   }
-  async function createProject() {
-    const business=prompt("What is the business or brand name?");
-    if(!business||!business.trim()) return;
-    const industry=prompt("What type of business is it? (for example, salon, restaurant, retail, professional service)")||"";
-    const selected=prompt("Choose a website starter:\n1 — Service business\n2 — Restaurant / cafe\n3 — Salon / beauty\n4 — Retail / shop\n5 — Professional services","1")||"1";
-    const template=({"1":"service","2":"restaurant","3":"salon","4":"retail","5":"professional"})[selected.trim()]||"service";
+  function createProject() {
+    state.view = "newProject";
+    renderShell();
+  }
+  function estimateWebsitePackage(goal, features, description) {
+    const text = String(description || "").toLowerCase();
+    const dynamicFeatureIds = ["online-orders","booking-system","customer-accounts","online-payments","admin-dashboard","inventory","delivery","workflow"];
+    const dynamicWords = /\b(order|ordering|orders|checkout|shopping cart|add to cart|e-?commerce|book|booking|appointment|appointments|reservation|reservations|schedule|scheduling|customer login|customer account|user account|sign.?in|portal|online payment|payment gateway|pay online|admin dashboard|management dashboard|manage orders|staff dashboard|inventory|stock management)\b/i;
+    const dynamic = ["orders","booking","management","application"].includes(goal) ||
+      features.some((feature) => dynamicFeatureIds.includes(feature)) || dynamicWords.test(text);
+    return {
+      packageType: dynamic ? "dynamic" : "static",
+      packagePriceInr: dynamic ? 20000 : 10000,
+      explanation: dynamic
+        ? "Your requirements include an interactive workflow. Nexora recommends the Dynamic Website package."
+        : "Your requirements fit an information-led business website. Nexora recommends the Static Website package."
+    };
+  }
+  function updateScopeEstimate() {
+    const form = $("#new-site-form");
+    if (!form) return;
+    const data = new FormData(form);
+    const features = data.getAll("features").map(String);
+    const estimate = estimateWebsitePackage(String(data.get("goal") || ""), features, String(data.get("description") || "") + " " + String(data.get("services") || ""));
+    const price = $("#scope-price");
+    const tier = $("#scope-tier");
+    const reason = $("#scope-reason");
+    if (price) price.textContent = "₹" + estimate.packagePriceInr.toLocaleString("en-IN");
+    if (tier) tier.textContent = estimate.packageType === "dynamic" ? "Dynamic Website" : "Static Website";
+    if (reason) reason.textContent = estimate.explanation;
+  }
+  function renderNewProject() {
+    const featureChoices = [
+      ["online-orders","Online ordering / shopping cart"],
+      ["booking-system","Online booking / appointments"],
+      ["customer-accounts","Customer sign-in / customer portal"],
+      ["online-payments","Online payments / checkout"],
+      ["admin-dashboard","Staff or admin dashboard"],
+      ["inventory","Inventory / stock management"],
+      ["delivery","Delivery / order tracking"],
+      ["workflow","Other business workflow automation"]
+    ];
+    let html = '<div class="toolbar"><p class="muted">Tell Nexora AI what your business does. The scope scanner recommends a package before AI creates your design options.</p><button class="btn-secondary" data-view="projects">← My websites</button></div>';
+    html += '<form id="new-site-form" class="panel scope-form">';
+    html += '<div class="scope-form-heading"><span class="eyebrow">STEP 01 / YOUR BUSINESS</span><h2>Tell us what you need.</h2><p class="sub">Nexora AI uses these answers to prepare three website design options made for your business.</p></div>';
+    html += '<div class="form-grid" style="margin-top:18px">';
+    html += '<div class="field"><label for="new-business-name">BUSINESS NAME</label><input id="new-business-name" name="businessName" class="input" maxlength="140" required placeholder="For example, Fresh Fruits & Juices"></div>';
+    html += '<div class="field"><label for="new-industry">BUSINESS TYPE</label><select id="new-industry" name="industry" required><option value="">Choose business type</option><option value="restaurant">Restaurant / cafe / food</option><option value="salon">Salon / beauty / spa</option><option value="retail">Retail / shop / store</option><option value="professional">Professional services</option><option value="healthcare">Healthcare / clinic</option><option value="fitness">Fitness / wellness</option><option value="education">Education / coaching</option><option value="service">Local service business</option><option value="other">Other</option></select></div>';
+    html += '<div class="field field-full"><label for="new-services">WHAT DO YOU SELL OR PROVIDE?</label><textarea id="new-services" name="services" rows="3" maxlength="1000" required placeholder="List your products, services, menus, treatments or main offers."></textarea></div>';
+    html += '<div class="field"><label for="new-audience">WHO ARE YOUR CUSTOMERS?</label><input id="new-audience" name="audience" class="input" maxlength="400" placeholder="For example, families and nearby customers"></div>';
+    html += '<div class="field"><label for="new-goal">MAIN WEBSITE GOAL</label><select id="new-goal" name="goal"><option value="presence">Show my business and services</option><option value="enquiries">Get enquiries and WhatsApp leads</option><option value="catalogue">Display products / menu / catalogue</option><option value="orders">Accept online orders</option><option value="booking">Take appointments / reservations</option><option value="management">Manage customers, orders or operations</option></select></div>';
+    html += '<div class="field field-full"><label>DO YOU NEED ANY OF THESE FEATURES?</label><div class="scope-feature-grid">';
+    html += featureChoices.map(([value,label]) => '<label class="scope-feature"><input type="checkbox" name="features" value="'+value+'"><span>'+label+'</span></label>').join("");
+    html += '</div><small>Select every feature you need. Choosing any interactive feature moves the estimate to the dynamic package.</small></div>';
+    html += '<div class="field field-full"><label for="new-description">DESCRIBE THE WEBSITE YOU HAVE IN MIND</label><textarea id="new-description" name="description" rows="4" maxlength="1800" required placeholder="What should visitors see first? What should they be able to do? Mention any special requirements."></textarea></div>';
+    html += '</div>';
+    html += '<div class="scope-scan-card"><div><span class="eyebrow">NEXORA SCOPE SCANNER</span><strong id="scope-tier">Static Website</strong><p id="scope-reason">Your requirements fit an information-led business website.</p></div><div class="scope-price"><small>PACKAGE PRICE</small><strong id="scope-price">₹10,000</strong><span>One-time website build</span></div></div>';
+    html += '<p class="helper" style="margin:12px 0">The scanner classifies the features you select. Domain, hosting, paid third-party services and additional custom integrations are confirmed separately before work begins. No payment is collected on this step.</p>';
+    html += '<div class="inline-actions" style="justify-content:flex-end;margin-top:15px"><button class="btn btn-primary" id="create-site-submit" type="submit">✳ Scan requirements & generate 3 templates</button></div>';
+    html += '</form>';
+    $("#view-content").innerHTML = html;
+    $("#new-site-form").addEventListener("input", updateScopeEstimate);
+    $("#new-site-form").addEventListener("change", updateScopeEstimate);
+    $("#new-site-form").addEventListener("submit", submitNewProject);
+    bindActions();
+  }
+  async function submitNewProject(event) {
+    event.preventDefault();
+    const form = $("#new-site-form");
+    if (!form || !form.reportValidity()) return;
+    const data = new FormData(form);
+    const features = data.getAll("features").map(String);
+    const scope = {
+      businessName: String(data.get("businessName") || "").trim(),
+      industry: String(data.get("industry") || "").trim(),
+      services: String(data.get("services") || "").trim(),
+      audience: String(data.get("audience") || "").trim(),
+      goal: String(data.get("goal") || "presence"),
+      features,
+      description: String(data.get("description") || "").trim()
+    };
+    const button = $("#create-site-submit");
+    if (button) { button.disabled = true; button.textContent = "Scanning scope and creating your project…"; }
     try {
-      const created=await studioApi("projects",{method:"POST",body:JSON.stringify({name:business.trim()+" website",businessName:business.trim(),industry,template})});
+      const created = await studioApi("projects", { method: "POST", body: JSON.stringify({ businessName: scope.businessName, industry: scope.industry, scope }) });
       await openProject(created.id);
-      toast("Your website project is ready from the "+template+" starter.");
-    } catch(error) { toast(error.message); }
+      await generateSite();
+    } catch (error) {
+      toast(error.message);
+      if (button) { button.disabled = false; button.textContent = "✳ Scan requirements & generate 3 templates"; }
+    }
   }
   async function openProject(id) {
     try {
@@ -108,14 +188,52 @@
     const imageOptions=(state.selected.assets||[]).map(asset=>'<option value="'+esc(asset.id)+'" '+(section.imageAssetId===asset.id?"selected":"")+'>'+esc(asset.file_name)+' ('+esc(asset.content_type)+')</option>').join("");
     return '<article class="section-editor" data-section-id="'+esc(section.id||"section-"+index)+'"><div class="section-top"><strong>SECTION '+String(index+1).padStart(2,"0")+'</strong><button class="btn-danger" data-action="remove-section" data-index="'+index+'">Remove</button></div><div class="section-fields"><div class="field"><label>SECTION TYPE</label><select data-field="type">'+types.map(type=>'<option value="'+type+'" '+(section.type===type?"selected":"")+'>'+type+'</option>').join("")+'</select></div><div class="field"><label>EYEBROW</label><input class="input" data-field="eyebrow" value="'+esc(section.eyebrow)+'" placeholder="A short label"></div><div class="field field-full"><label>HEADING</label><input class="input" data-field="heading" value="'+esc(section.heading)+'" placeholder="Clear, useful headline"></div><div class="field field-full"><label>BODY COPY</label><textarea data-field="body" rows="3" placeholder="Explain the value to your customer">'+esc(section.body)+'</textarea></div><div class="field"><label>BUTTON LABEL</label><input class="input" data-field="ctaLabel" value="'+esc(section.ctaLabel)+'" placeholder="Get in touch"></div><div class="field"><label>BUTTON LINK</label><input class="input" data-field="ctaHref" value="'+esc(section.ctaHref)+'" placeholder="#contact"></div><div class="field field-full"><label>IMAGE (OPTIONAL)</label><select data-field="imageAssetId"><option value="">No image</option>'+imageOptions+'</select></div><div class="field field-full"><label>LIST ITEMS (ONE PER LINE)</label><textarea data-field="items" rows="3" placeholder="Service one&#10;Service two">'+esc((section.items||[]).join("\n"))+'</textarea></div></div></article>';
   }
+  function renderTemplateChooser() {
+    const project = state.selected.project;
+    const scope = project.websiteScope || {};
+    const templates = state.selected.templateOptions || [];
+    const price = Number(project.packagePriceInr || (project.packageType === "dynamic" ? 20000 : 10000));
+    let html = '<div class="toolbar"><div><span class="eyebrow">STEP 02 / DESIGN OPTIONS</span><p class="muted">Nexora AI has scanned your requirements. Choose the website design you like best.</p></div><button class="btn-secondary" data-action="back-projects">← Websites</button></div>';
+    html += '<div class="scope-scan-card"><div><span class="eyebrow">YOUR RECOMMENDED PACKAGE</span><strong>'+(project.packageType === "dynamic" ? "Dynamic Website" : "Static Website")+'</strong><p>'+(scope.scannerReasons || []).map(esc).join(" · ")+'</p></div><div class="scope-price"><small>PACKAGE PRICE</small><strong>₹'+price.toLocaleString("en-IN")+'</strong><span>One-time website build</span></div></div>';
+    html += '<div class="section-heading"><div><h2>Three designs, one business.</h2><p>Each option is tailored to '+esc(project.businessName || project.name)+'. Select one to open the visual editor.</p></div></div>';
+    if (!templates.length) {
+      html += '<div class="empty"><strong>Your design options are not ready yet</strong>Generate the three Nexora AI templates to continue.</div><button class="btn btn-primary" data-action="generate-site">✳ Generate templates</button>';
+    } else {
+      html += '<div class="template-choice-grid">';
+      html += templates.map((template,index) => '<article class="template-choice-card"><div class="template-choice-top"><span class="tag">DESIGN 0'+(index+1)+'</span><span class="helper">'+esc(template.direction || "Nexora AI concept")+'</span></div><h3>'+esc(template.name)+'</h3><p>'+esc(template.summary || "A tailored website design direction for your business.")+'</p><div class="template-preview">'+previewHtml(template.document || {},project)+'</div><button class="btn btn-primary" style="width:100%;margin-top:13px" data-action="choose-template" data-id="'+esc(template.id)+'">Choose this template</button></article>').join("");
+      html += '</div>';
+    }
+    html += '<p class="helper" style="margin-top:18px">The selected design is a website draft. Dynamic functions such as live ordering, payments, bookings or customer accounts are built and tested as part of the agreed dynamic package; they are not activated by a visual template alone.</p>';
+    $("#view-content").innerHTML = html;
+    bindActions();
+  }
+  async function chooseTemplate(templateId) {
+    const projectId = state.selected.project.id;
+    try {
+      await studioApi("projects/"+projectId+"/select-template", { method:"POST", body:JSON.stringify({templateId}) });
+      state.selected = await studioApi("projects/"+projectId);
+      state.activePage = 0;
+      renderEditor();
+      toast("Template selected. Your website editor is ready.");
+    } catch (error) { toast(error.message); }
+  }
+  async function changeTemplate() {
+    const projectId = state.selected.project.id;
+    try {
+      await studioApi("projects/"+projectId+"/unselect-template", { method:"POST", body:"{}" });
+      state.selected = await studioApi("projects/"+projectId);
+      renderTemplateChooser();
+    } catch (error) { toast(error.message); }
+  }
   function renderEditor() {
     const project=state.selected.project, doc=project.siteDocument;
+    if (!project.selectedTemplateId) { renderTemplateChooser(); return; }
     if(!doc.pages?.length) doc.pages=[{id:"home",title:"Home",path:"/",sections:[]}];
     state.activePage=Math.min(state.activePage,doc.pages.length-1);
     const page=doc.pages[state.activePage];
     const latestReview=state.selected.reviews?.[0];
     const locked=["submitted","in_review","approved","published"].includes(project.status);
-    let html='<div class="toolbar"><div>'+labelStatus(project.status)+' <span class="helper">Last updated '+new Date(project.updatedAt||Date.now()).toLocaleString()+'</span></div><div class="inline-actions"><button class="btn-secondary" data-action="back-projects">← Websites</button>'+(!locked?'<button class="btn" data-action="save-project">Save draft</button><button class="btn btn-primary" data-action="submit-project">Submit for review</button>':(project.status==="approved"&&state.user.role==="owner"?'<button class="btn btn-primary" data-action="publish-project">Publish website</button>':""))+'</div></div>';
+    let html='<div class="toolbar"><div>'+labelStatus(project.status)+' <span class="helper">'+(project.packageType==="dynamic"?"Dynamic Website · ₹20,000":"Static Website · ₹10,000")+' · Last updated '+new Date(project.updatedAt||Date.now()).toLocaleString()+'</span></div><div class="inline-actions"><button class="btn-secondary" data-action="back-projects">← Websites</button>'+(!locked?'<button class="btn-secondary" data-action="change-template">Change design</button><button class="btn" data-action="save-project">Save draft</button><button class="btn btn-primary" data-action="submit-project">Submit for review</button>':(project.status==="approved"&&state.user.role==="owner"?'<button class="btn btn-primary" data-action="publish-project">Publish website</button>':""))+'</div></div>';
     if(latestReview?.feedback) html+='<div class="notice">Nexora review feedback: '+esc(latestReview.feedback)+'</div>';
     if(project.status==="approved") html+='<div class="notice good">This version has been approved. Nexora will publish it after final release checks.</div>';
     if(project.status==="published") html+='<div class="notice good">Your website is published: <a target="_blank" rel="noopener" href="/sites/'+esc(project.requestedSlug)+'">/sites/'+esc(project.requestedSlug)+' ↗</a></div>';
@@ -123,7 +241,7 @@
     html+='<div class="divider"></div><div class="card-row"><div><h2>Pages and sections</h2><p class="sub">Build each page with sections you can edit.</p></div>'+(!locked?'<button class="btn-secondary" data-action="add-page">＋ Add page</button>':"")+'</div><div class="page-tabs">'+doc.pages.map((p,i)=>'<button class="page-tab '+(i===state.activePage?"active":"")+'" data-action="select-page" data-index="'+i+'">'+esc(p.title||"Page "+(i+1))+'</button>').join("")+'</div><div class="field"><label>PAGE NAME</label><input id="page-title-input" class="input" value="'+esc(page.title)+'" '+(locked?"disabled":"")+'></div>'+page.sections.map((section,index)=>sectionEditor(section,index)).join("")+(!locked?'<button class="btn-secondary" style="margin-top:12px" data-action="add-section">＋ Add section</button>':"");
     html+='<div class="divider"></div><h2>Brand colours</h2><div class="form-grid" style="margin-top:12px">'+[["primary","Primary"],["accent","Accent"],["background","Background"],["text","Text"]].map(([key,title])=>'<div class="field"><label>'+title.toUpperCase()+'</label><input id="theme-'+key+'" class="input" type="color" value="'+esc(doc.theme[key])+'" '+(locked?"disabled":"")+'></div>').join("")+'</div>';
     html+='<div class="divider"></div><div class="card-row"><div><h2>Media library</h2><p class="sub">Upload a photo and attach it to any page section.</p></div><span class="pill">'+(state.selected.assets||[]).length+' files</span></div><div class="grid grid-3" style="margin-top:12px">'+(state.selected.assets||[]).map(asset=>'<div><img src="/api/studio/assets/'+esc(asset.id)+'" alt="'+esc(asset.file_name)+'" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;border:1px solid var(--line)"><p class="helper">'+esc(asset.file_name)+'</p></div>').join("")+'</div>'+(!locked?'<div class="field" style="margin-top:12px"><label>UPLOAD IMAGE (JPG, PNG OR WEBP · MAX 5 MB)</label><input id="asset-upload" class="input" type="file" accept="image/jpeg,image/png,image/webp"></div><button class="btn-secondary" style="margin-top:9px" data-action="upload-asset">Upload to media library</button>':'')+'<p class="helper" style="margin-top:9px">Media uploads require the dedicated Studio Preview R2 bucket. Customer projects do not share files with the public lead system.</p></section>';
-    html+='<section><div class="preview-shell"><div class="preview-bar"><span>LIVE WEBSITE PREVIEW</span><span>Desktop / responsive layout</span></div><div class="preview-frame" id="preview-frame">'+previewHtml(doc,project)+'</div></div><div class="panel" style="margin-top:14px"><h2>AI website starter</h2><p class="sub">Generate or replace the first-draft website content. You can edit every section afterwards.</p><div class="field" style="margin-top:12px"><label>DESCRIBE YOUR BUSINESS AND WEBSITE GOAL</label><textarea id="ai-brief" rows="4" placeholder="Example: A Hyderabad salon offering hair, skin and bridal services. Customers should explore services and book an appointment."></textarea></div><button class="btn btn-primary" style="margin-top:10px;width:100%" data-action="generate-site" '+(locked?"disabled":"")+'>✳ Generate with Nexora AI</button><p class="helper">AI-generated content is a draft. Review claims, prices, details and copy before submitting.</p></div>';
+    html+='<section><div class="preview-shell"><div class="preview-bar"><span>LIVE WEBSITE PREVIEW</span><span>Desktop / responsive layout</span></div><div class="preview-frame" id="preview-frame">'+previewHtml(doc,project)+'</div></div><div class="panel" style="margin-top:14px"><span class="eyebrow">YOUR NEXORA PACKAGE</span><h2>'+(project.packageType==="dynamic"?"Dynamic Website":"Static Website")+' · ₹'+Number(project.packagePriceInr||10000).toLocaleString("en-IN")+'</h2><p class="sub">'+((project.websiteScope?.scannerReasons||[]).map(esc).join(" · "))+'</p><p class="helper" style="margin-top:10px">The package price is shown for scope clarity. Nexora confirms payment milestones and any third-party charges with you before implementation. No payment is collected in this workspace yet.</p></div>';
     if(state.selected.versions?.length) html+='<div class="panel" style="margin-top:14px"><h2>Version history</h2><p class="sub">Restore an earlier saved version.</p><div class="bar-list">'+state.selected.versions.map(v=>'<div class="card-row"><span class="helper">'+esc(v.label||"Saved version")+' · '+new Date(v.created_at).toLocaleString()+'</span><button class="btn-secondary" data-action="restore-version" data-id="'+esc(v.id)+'" '+(locked?"disabled":"")+'>Restore</button></div>').join("")+'</div></div>';
     html+='</section></div>';
     $("#view-content").innerHTML=html; bindActions();
@@ -169,13 +287,26 @@
     } catch(error) { toast(error.message); const current=$('[data-action="upload-asset"]'); if(current){current.disabled=false;current.textContent="Upload to media library";} }
   }
   async function generateSite() {
-    const description=$("#ai-brief").value.trim(); if(!description){toast("Describe the business first.");return;}
-    const button=$('[data-action="generate-site"]'); button.disabled=true; button.textContent="Generating your first draft…";
+    const project = state.selected?.project;
+    if (!project) return;
+    const button = $('[data-action="generate-site"]');
+    if (button) { button.disabled = true; button.textContent = "Nexora AI is creating three designs…"; }
     try {
-      const project=state.selected.project;
-      await studioApi("projects/"+project.id+"/generate",{method:"POST",body:JSON.stringify({businessName:project.businessName,industry:project.industry,description,audience:"Local customers and people searching online"})});
-      state.selected=await studioApi("projects/"+project.id); toast("AI first draft generated. Review and edit the content."); renderEditor();
-    } catch(error){toast(error.message);button.disabled=false;button.textContent="✳ Generate with Nexora AI";}
+      await studioApi("projects/"+project.id+"/generate", {
+        method:"POST",
+        body:JSON.stringify({
+          businessName:project.businessName,
+          industry:project.industry,
+          scope:project.websiteScope || {}
+        })
+      });
+      state.selected = await studioApi("projects/"+project.id);
+      toast("Nexora AI created three website options. Choose your favourite.");
+      renderTemplateChooser();
+    } catch(error) {
+      toast(error.message);
+      if (button) { button.disabled=false; button.textContent="✳ Generate templates"; }
+    }
   }
   async function renderReviews() {
     const data=await studioApi("reviews"); state.reviews=data.reviews||[];
@@ -235,6 +366,7 @@
     try {
       if(state.view==="home") await renderHome();
       else if(state.view==="projects") await renderProjects();
+      else if(state.view==="newProject") renderNewProject();
       else if(state.view==="editor") renderEditor();
       else if(state.view==="reviews") await renderReviews();
       else if(state.view==="leads") await renderLeads();
@@ -251,6 +383,8 @@
       const action=el.dataset.action,id=el.dataset.id;
       if(action==="menu") $("#sidebar").classList.toggle("open");
       if(action==="new-project") createProject();
+      if(action==="choose-template") chooseTemplate(id);
+      if(action==="change-template") changeTemplate();
       if(action==="back-projects") setView("projects");
       if(action==="open-project") openProject(id);
       if(action==="save-project") { try{await saveProject();}catch(error){toast(error.message);} }
