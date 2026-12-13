@@ -26,12 +26,18 @@
 ### Customer workspace — `/studio/`
 
 - Customer self-service workspace backed by Cloudflare Access email one-time PIN.
-- Project onboarding with starter layouts for service businesses, restaurants/cafes, salons/beauty, retail and professional services.
-- AI-assisted first-draft generation through Workers AI.
+- Guided business intake collects business name, industry, services/products, audience, website goal, feature requirements and a free-text brief.
+- The server-side scope scanner recommends a static package at ₹10,000 or a dynamic package at ₹20,000. Ordering, booking, customer accounts, online payments, inventory, delivery tracking, admin dashboards and custom workflows classify as dynamic.
+- Nexora AI generates three distinct design directions for the supplied business details. Customers preview the options and explicitly choose one before the editor and review submission are enabled.
+- Generated documents remain structured, editable content. AI does not output executable HTML or JavaScript and never represents an unbuilt ordering/payment/booking workflow as functional.
+- The static package is for up to five agreed information pages, responsive layouts, service/product presentation and contact/WhatsApp enquiry actions.
+- The dynamic package is for up to five agreed pages plus one agreed core interactive workflow (for example, online ordering or appointments), basic staff management and database-backed records. Additional workflows and complex third-party integrations are separately scoped.
+- Package classification and price are recalculated and stored on the server; the browser cannot lower the price by changing client-side fields.
 - Multi-page structured website document with editable sections, copy, calls to action, page names and brand colour tokens.
 - Live in-browser preview, save/reopen, version history and restore.
-- Submit a version for review and read Nexora feedback.
+- Submit a selected template version for Nexora review and read Nexora feedback.
 - Customer projects and private project data are restricted by server-side ownership checks.
+- The scanner and template-selection screens display the package price but do not collect payment. An online checkout provider and credentials must be configured before Studio can collect payments.
 
 ### Nexora team workspace
 
@@ -118,13 +124,16 @@ Do not create a broad Access application over the production hostname at this st
 - [x] Studio schema and exact-version review column applied to Studio Preview only.
 - [x] Access JWT verification and fail-closed authentication code added.
 - [x] Structured AI builder and public published-site renderer added.
+- [x] Static/dynamic scope scanner, ₹10,000/₹20,000 package classification and AI-generated three-template selection added.
 - [x] Customer ownership checks and reviewer/owner separation implemented in the API.
 - [x] Staff lead, Copilot, analytics and WhatsApp readiness surfaces added.
 - [ ] Enable Cloudflare Access and create the three Preview applications.
 - [ ] Add Preview Access domain, AUD values and owner email allowlist.
 - [ ] Enable R2 and bind `nexora-studio-assets-preview` as `STUDIO_ASSETS` in Preview before media uploads.
 - [ ] Configure Preview WhatsApp token and test the approved template with an explicitly controlled test recipient.
+- [ ] Apply migration `0007_website_scope_templates.sql` to the isolated Studio Preview D1 database.
 - [ ] Run authenticated customer/staff acceptance tests and inspect the UI on desktop/mobile.
+- [ ] Select and configure a payment provider (for example, a business payment gateway) before enabling in-Studio online collection; do not collect payment using an unverified link or account.
 - [ ] Run the existing chatbot, contact form, consent/persistence, CRM and security regression checks.
 - [ ] Provision a separate production Studio D1, apply reviewed migrations, set production Access protection and complete a production data/security review before any production rollout.
 
