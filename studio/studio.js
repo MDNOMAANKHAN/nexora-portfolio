@@ -348,6 +348,9 @@
   async function generateSite() {
     const project = state.selected?.project;
     if (!project) return;
+    const hasPrevious = (state.selected.templateOptions || []).length > 0;
+    const feedback = hasPrevious ? prompt("What should Nexora AI change in the new designs? For example: brighter colours, a more premium look, a simpler layout or more product photos.") : "";
+    if (hasPrevious && feedback === null) return;
     const button = $('[data-action="generate-site"]');
     if (button) { button.disabled = true; button.textContent = "Nexora AI is creating three designs…"; }
     try {
@@ -356,7 +359,8 @@
         body:JSON.stringify({
           businessName:project.businessName,
           industry:project.industry,
-          scope:project.websiteScope || {}
+          scope:project.websiteScope || {},
+          feedback:feedback || ""
         })
       });
       state.selected = await studioApi("projects/"+project.id);
