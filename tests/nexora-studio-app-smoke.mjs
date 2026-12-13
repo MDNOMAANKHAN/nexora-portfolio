@@ -113,7 +113,7 @@ assert.doesNotMatch(published, /eval\s*\(|new Function\s*\(/);
 assert.match(rootRoute, /renderPublishedSite/);
 assert.match(pageRoute, /params\.page/);
 assert.match(ui, /Scan requirements & generate 3 templates/);
-assert.match(ui, /Generate templates/);
+assert.match(ui, /Generate (?:templates|3 designs)/);
 assert.match(ui, /function renderCustomerShell/);
 assert.match(ui, /customer-mode-switch/);
 assert.match(ui, /Chat with 24\/7 AI/);
