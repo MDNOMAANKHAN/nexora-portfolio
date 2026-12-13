@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 const read = (path) => readFile(path, "utf8");
 const [
   foundation, migration, reviewMigration, scopeMigration, auth, api, nexora, assetsApi, mediaRoute, published,
-  rootRoute, pageRoute, ui, homepage, workflow, headers
+  rootRoute, pageRoute, ui, homepage, publicScript, workflow, headers
 ] = await Promise.all([
   read("cloudflare/migrations/0005_studio_foundation.sql"),
   read("cloudflare/migrations/0006_studio_review_versions.sql"),
@@ -20,6 +20,7 @@ const [
   read("functions/sites/[slug]/[[page]].js"),
   read("studio/studio.js"),
   read("index.html"),
+  read("script.js"),
   read(".github/workflows/nexora-studio.yml"),
   read("_headers")
 ]);
@@ -42,6 +43,8 @@ assert.match(auth, /crypto\.subtle\.verify/);
 assert.match(auth, /STUDIO_ACCESS_TEAM_DOMAIN/);
 assert.match(auth, /STUDIO_ACCESS_AUD/);
 assert.match(auth, /STUDIO_OWNER_EMAILS/);
+assert.match(auth, /scanWebsiteScope/);
+assert.match(auth, /"payments"/);
 assert.match(auth, /role: desiredRole/);
 assert.match(auth, /cloudflare-access:/);
 assert.match(auth, /claimAudiences\.some/);
@@ -94,6 +97,10 @@ assert.match(homepage, /href="\/studio\//);
 assert.match(homepage, /₹10,000/);
 assert.match(homepage, /₹20,000/);
 assert.match(homepage, /advisor-result-price/);
+assert.match(homepage, /value="orders"/);
+assert.match(homepage, /value="payments"/);
+assert.match(publicScript, /Online Ordering System/);
+assert.match(publicScript, /goal\.value === 'orders' \|\| goal\.value === 'payments'/);
 assert.match(homepage, /id="project-inquiry"/, "existing contact form remains present");
 assert.match(homepage, /nexora-chatbot\.js/, "existing public chatbot script remains present");
 assert.match(workflow, /tests\/nexora-studio-app-smoke\.mjs/);
