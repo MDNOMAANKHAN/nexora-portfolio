@@ -15,6 +15,7 @@ assert.match(glass, /backdrop-filter:blur/, 'glass surfaces must use backdrop bl
 assert.match(glass, /prefers-reduced-transparency/, 'reduced-transparency preference must be respected');
 assert.match(glass, /prefers-reduced-motion/, 'glass interactions must respect reduced-motion preferences');
 assert.ok(glass.includes('background:rgba(5,16,31,.98)!important'), 'mobile menu must have an opaque high-contrast background');
+assert.ok(glass.includes('.site-header .menu-toggle{') && glass.includes('height:44px;display:none;place-items:center;') && glass.includes('.site-header .menu-toggle{display:grid}'), 'menu toggle must be hidden on desktop and visible on mobile');
 assert.ok(!glass.includes('rgba(4,11,24,.018)') && !glass.includes('rgba(4,11,24,.12)'), 'navigation must not use near-transparent backgrounds');
 assert.ok(html.includes('<nav class="nav" id="nav" aria-label="Main navigation">'), 'homepage navigation must have an accessible label');
 assert.ok(html.includes('<a href="#about">About</a>'), 'compact homepage navigation must include About');
