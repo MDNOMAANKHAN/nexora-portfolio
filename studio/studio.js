@@ -123,7 +123,16 @@
     ];
     let html = '<div class="toolbar"><p class="muted">Choose how you would like to brief us: chat naturally with Nexora AI or complete the business form yourself.</p></div>';
     html += '<div class="customer-mode-switch"><button class="customer-mode-button active" data-action="start-mode" data-mode="chat">✳ Chat with 24/7 AI</button><button class="customer-mode-button" data-action="start-mode" data-mode="form">▤ Fill in the form</button></div>';
-    html += '<section class="panel customer-start-panel" data-start-panel="chat" style="margin-bottom:18px"><span class="eyebrow">NEXORA AI · 24/7 WEBSITE SUPPORT</span><h2>Not sure what website you need?</h2><p class="sub">Explain your idea in your own words. AI will help clarify your business, audience, pages and features before generating designs.</p><div id="ai-chat-messages" class="notice" style="min-height:64px;margin:14px 0">Hi! Tell me about your business and what you want your website to help you achieve.</div><form id="ai-chat-form" class="inline-actions"><input id="ai-chat-input" class="input" style="flex:1;min-width:220px" maxlength="1800" placeholder="I run a bakery and want customers to see products…" required><button class="btn btn-primary" type="submit">Ask Nexora AI</button></form><button class="btn-secondary" id="use-ai-brief" type="button" style="margin-top:10px">Use AI conversation as my website brief</button></section>';
+    html += '<section class="panel customer-start-panel ai-chat-card" data-start-panel="chat">' +
+      '<div class="ai-chat-heading"><div><span class="eyebrow">NEXORA AI · AVAILABLE 24/7</span><h2>Tell us about your business.</h2><p class="sub">Chat naturally. Nexora AI will ask one question at a time, understand what you need and prepare your website brief.</p></div><span class="ai-agent-avatar">N<span>✳</span></span></div>' +
+      '<div class="ai-chat-capabilities"><span>● Online assistant</span><span>Automatic language detection</span><span>Private to your account</span></div>' +
+      '<div id="ai-chat-messages" class="ai-chat-messages" aria-live="polite" aria-label="Conversation with Nexora AI"></div>' +
+      '<form id="ai-chat-form" class="ai-chat-compose">' +
+        '<label class="ai-language-control" for="ai-chat-language"><span>REPLY LANGUAGE</span><select id="ai-chat-language"><option value="auto">Auto-detect my language</option><option value="English">English</option><option value="Hindi">हिन्दी</option><option value="Telugu">తెలుగు</option><option value="Urdu">اردو</option><option value="Tamil">தமிழ்</option><option value="Bengali">বাংলা</option><option value="Arabic">العربية</option><option value="Spanish">Español</option><option value="French">Français</option></select></label>' +
+        '<div class="ai-chat-input-row"><textarea id="ai-chat-input" maxlength="1800" rows="2" placeholder="Write in your language… For example, tell us what your business does." required></textarea><button class="btn btn-primary" type="submit"><span>Send</span><b>↑</b></button></div>' +
+      '</form>' +
+      '<div class="ai-chat-footer"><span>Supports English, Hindi, Telugu, Urdu and more.</span><button class="btn-secondary" id="use-ai-brief" type="button">Use this conversation as my website brief ↗</button></div>' +
+    '</section>';
     html += '<form id="new-site-form" class="panel scope-form" data-start-panel="form" hidden>';
     html += '<div class="scope-form-heading"><span class="eyebrow">STEP 01 / YOUR BUSINESS</span><h2>Tell us what you need.</h2><p class="sub">Nexora AI uses these answers to prepare three website design options made for your business.</p></div>';
     html += '<div class="form-grid" style="margin-top:18px">';
@@ -148,6 +157,20 @@
     $("#new-site-form").addEventListener("change", updateScopeEstimate);
     $("#new-site-form").addEventListener("submit", submitNewProject);
     const chatForm = $("#ai-chat-form");
+    const transcript = $("#ai-chat-messages");
+    const renderMessages = () => {
+      if (!transcript) return;
+      if (!state.aiChat.length) {
+        transcript.innerHTML = '<div class="ai-message assistant"><span class="ai-message-label">NEXORA AI · READY TO HELP</span><p>Hi! Tell me what your business does and what you want your website to achieve. You can write in the language you feel most comfortable using.</p></div>';
+      } else {
+        transcript.innerHTML = state.aiChat.map(item =>
+          '<div class="ai-message ' + (item.role === "assistant" ? "assistant" : "user") + '"><span class="ai-message-label">' +
+          (item.role === "assistant" ? "NEXORA AI" : "YOU") + '</span><p>' + esc(item.content) + '</p></div>'
+        ).join("");
+      }
+      transcript.scrollTop = transcript.scrollHeight;
+    };
+    renderMessages();
     chatForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const input = $("#ai-chat-input");
@@ -155,12 +178,24 @@
       if (!message) return;
       state.aiChat.push({ role: "user", content: message });
       input.value = "";
-      const transcript = $("#ai-chat-messages");
-      transcript.innerHTML = state.aiChat.map(item => '<p><strong>'+(item.role==="assistant"?"Nexora AI":"You")+':</strong> '+esc(item.content)+'</p>').join("");
-      const button = chatForm.querySelector("button"); button.disabled = true; button.textContent = "Thinking…";
+      renderMessages();
+      const button = chatForm.querySelector("button[type=submit]");
+      if (button) { button.disabled = true; button.innerHTML = "<span>Thinking…</span><b>⋯</b>"; }
+      const typing = document.createElement("div");
+      typing.className = "ai-typing";
+      typing.textContent = "Nexora AI is thinking…";
+      transcript.appendChild(typing);
+      transcript.scrollTop = transcript.scrollHeight;
       try {
-        const response = await studioApi("assistant", { method:"POST", body:JSON.stringify({ message, history:state.aiChat.slice(0,-1) }) });
-        state.aiChat.push({ role:"assistant", content:response.answer });
+        const response = await studioApi("assistant", {
+          method: "POST",
+          body: JSON.stringify({
+            message,
+            languagePreference: $("#ai-chat-language")?.value || "auto",
+            history: state.aiChat.slice(0, -1)
+          })
+        });
+        state.aiChat.push({ role: "assistant", content: response.answer });
         const extracted = response.extracted || {};
         if (extracted.businessName && $("#new-business-name")) $("#new-business-name").value = extracted.businessName;
         if (extracted.industry && $("#new-industry")) $("#new-industry").value = extracted.industry;
@@ -170,15 +205,21 @@
         if (extracted.description && $("#new-description")) $("#new-description").value = extracted.description;
         if (Array.isArray(extracted.features)) document.querySelectorAll('input[name="features"]').forEach(input => { input.checked = extracted.features.includes(input.value); });
         updateScopeEstimate();
-        transcript.innerHTML = state.aiChat.map(item => '<p><strong>'+(item.role==="assistant"?"Nexora AI":"You")+':</strong> '+esc(item.content)+'</p>').join("");
-      } catch(error) { toast(error.message); }
-      finally { button.disabled=false; button.textContent="Ask Nexora AI"; }
+      } catch(error) {
+        toast(error.message);
+        state.aiChat.push({ role: "assistant", content: "I’m sorry, I couldn’t reach Nexora AI just now. Please try sending your message again." });
+      } finally {
+        renderMessages();
+        if (button) { button.disabled = false; button.innerHTML = "<span>Send</span><b>↑</b>"; }
+        input.focus();
+      }
     });
     $("#use-ai-brief").addEventListener("click", () => {
-      const summary = state.aiChat.map(item => (item.role==="assistant"?"Nexora AI: ":"Customer: ")+item.content).join("\n");
-      const field = $("#new-description"); if (field) { field.value = summary.slice(0,1800); field.dispatchEvent(new Event("input",{bubbles:true})); }
+      const summary = state.aiChat.map(item => (item.role === "assistant" ? "Nexora AI: " : "Customer: ") + item.content).join("\n");
+      const field = $("#new-description");
+      if (field) { field.value = summary.slice(0, 1800); field.dispatchEvent(new Event("input", { bubbles: true })); }
       setCustomerStartMode("form");
-      toast("AI conversation added to your business brief. Review the details and continue.");
+      toast("Your AI conversation has been added to the website brief. Review it and complete any missing details.");
     });
     bindActions();
   }
