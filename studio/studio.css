@@ -203,3 +203,13 @@
   .ai-chat-footer{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.ai-chat-messages{scroll-behavior:auto}.customer-mode-button{transition:none}}
+
+.project-progress{display:grid;gap:8px;margin-top:17px;padding-top:14px;border-top:1px solid rgba(133,184,232,.12)}
+.project-progress-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.project-progress-segment{height:4px;border-radius:99px;background:#1a314b}
+.project-progress-segment.complete{background:linear-gradient(90deg,#1689e7,#25b8ca)}
+.project-progress-segment.current{background:linear-gradient(90deg,#258fff,#46d2ee);box-shadow:0 0 10px rgba(56,183,241,.28)}
+.project-progress-copy{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.project-progress-copy strong{color:#dcefff;font-size:10px}
+.project-progress-copy span{color:#7690aa;text-align:right;font-size:9px}
+@media(max-width:760px){.project-progress-copy{align-items:flex-start;flex-direction:column;gap:3px}.project-progress-copy span{text-align:left}}
