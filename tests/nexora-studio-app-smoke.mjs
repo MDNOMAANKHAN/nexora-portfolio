@@ -98,6 +98,7 @@ assert.match(ui, /function renderPaymentGate/);
 assert.match(ui, /STEP 03 \/ SECURE PAYMENT/);
 assert.match(ui, /7330804540@ybl/);
 assert.match(ui, /payment-decision/);
+assert.match(ui, /refresh-payment/);
 assert.match(ui, /Refresh \/ rebuild with AI/);
 assert.match(ui, /Use AI conversation as my website brief/);
 assert.match(ui, /contactConsent: data.get\("contactConsent"\) === "yes"/);
