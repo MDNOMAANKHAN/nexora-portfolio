@@ -120,7 +120,7 @@ assert.match(ui, /Chat with 24\/7 AI/);
 assert.match(ui, /Fill in the form/);
 assert.match(ui, /if \(state\.user\.role === "customer"\) state\.view = "newProject"/);
 assert.match(ui, /function renderPaymentGate/);
-assert.match(ui, /STEP 03 \/ SECURE PAYMENT/);
+assert.match(ui, /STEP 03 OF 04 · PAYMENT/);
 assert.match(ui, /7330804540@ybl/);
 assert.match(ui, /payment-decision/);
 assert.match(ui, /refresh-payment/);
