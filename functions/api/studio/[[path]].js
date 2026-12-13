@@ -194,8 +194,8 @@ export async function onRequest(context) {
 
     if (route.length === 1 && route[0] === "projects" && method === "GET") {
       const rows = isStaff(user)
-        ? await env.STUDIO_DB.prepare("SELECT id, owner_user_id, name, business_name, industry, status, requested_slug, package_type, package_price_inr, updated_at, submitted_at, approved_at, published_at FROM studio_projects ORDER BY updated_at DESC LIMIT 100").all()
-        : await env.STUDIO_DB.prepare("SELECT id, owner_user_id, name, business_name, industry, status, requested_slug, package_type, package_price_inr, updated_at, submitted_at, approved_at, published_at FROM studio_projects WHERE owner_user_id = ? ORDER BY updated_at DESC LIMIT 100").bind(user.id).all();
+        ? await env.STUDIO_DB.prepare("SELECT id, owner_user_id, name, business_name, industry, status, requested_slug, package_type, package_price_inr, payment_status, selected_template_id, template_options_json, updated_at, submitted_at, approved_at, published_at FROM studio_projects ORDER BY updated_at DESC LIMIT 100").all()
+        : await env.STUDIO_DB.prepare("SELECT id, owner_user_id, name, business_name, industry, status, requested_slug, package_type, package_price_inr, payment_status, selected_template_id, template_options_json, updated_at, submitted_at, approved_at, published_at FROM studio_projects WHERE owner_user_id = ? ORDER BY updated_at DESC LIMIT 100").bind(user.id).all();
       return json({ projects: rows.results || [] });
     }
 
