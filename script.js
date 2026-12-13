@@ -128,6 +128,12 @@ if (inquiryForm) {
   const resultPackage = document.getElementById('advisor-result-package');
 
   const recommendations = {
+    ordering: {
+      title: 'Online Ordering System',
+      summary: 'A dynamic ordering experience is the right fit when customers need to browse items, build an order and send it to your business online.',
+      reasons: ['Your goal includes taking orders or accepting customer checkout online.', 'An ordering workflow needs structured product or menu data, order capture and a staff process for handling incoming orders.'],
+      includes: ['Mobile-friendly menu or product catalogue', 'Customer order submission and confirmation flow', 'Basic staff order-management view', 'Payment gateway integration only when separately agreed and configured']
+    },
     website: {
       title: 'Business Website',
       summary: 'A polished, mobile-first website is the strongest starting point for making your business easier to discover and contact.',
@@ -173,6 +179,7 @@ if (inquiryForm) {
 
     let key = 'website';
     if (goal.value === 'booking') key = 'booking';
+    else if (goal.value === 'orders' || goal.value === 'payments') key = 'ordering';
     else if (goal.value === 'operations' || complexity.value === 'workflow') key = 'application';
     else if (goal.value === 'commerce' && complexity.value !== 'simple') key = 'application';
     else if (complexity.value === 'interactive' && ['leads', 'commerce'].includes(goal.value)) key = 'application';
@@ -181,7 +188,7 @@ if (inquiryForm) {
     if (complexity.value === 'simple' && ['presence', 'leads', 'commerce', 'redesign'].includes(goal.value) && goal.value !== 'leads') key = goal.value === 'redesign' ? 'redesign' : 'website';
 
     const item = recommendations[key];
-    const dynamicPackage = key === 'application' || key === 'booking';
+    const dynamicPackage = key === 'application' || key === 'booking' || key === 'ordering';
     const packagePrice = dynamicPackage ? '₹20,000' : '₹10,000';
     const packageName = dynamicPackage ? 'Dynamic Website' : 'Static Website';
     const businessLabel = business.options[business.selectedIndex].text;
@@ -196,7 +203,7 @@ if (inquiryForm) {
     includes.replaceChildren(...item.includes.map(text => {
       const li = document.createElement('li'); li.textContent = text; return li;
     }));
-    const enquiryValue = key === 'booking' ? 'Booking or management system' : key === 'application' ? 'Custom web application' : key === 'redesign' ? 'Website redesign' : 'Business website';
+    const enquiryValue = key === 'booking' ? 'Booking or management system' : key === 'ordering' ? 'Online ordering system' : key === 'application' ? 'Custom web application' : key === 'redesign' ? 'Website redesign' : 'Business website';
     const detailsText = 'Nexora website scope scanner recommendation: ' + item.title + '. Package: ' + packageName + '. Package price: ' + packagePrice + '. Business type: ' + businessLabel + '. Main goal: ' + goalLabel + '. Preferred complexity: ' + complexity.options[complexity.selectedIndex].text + '. Suggested direction: ' + item.summary;
     contact.dataset.project = enquiryValue;
     contact.dataset.details = detailsText;
