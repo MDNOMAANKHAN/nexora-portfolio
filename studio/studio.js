@@ -439,7 +439,7 @@
     bindActions();
   }
   async function renderView() {
-    const titles={home:["Overview","Your Nexora workspace at a glance."],projects:["Websites","Build and manage customer websites."],editor:["Website builder","Edit content, pages and design, then preview your site."],reviews:["Review queue","Nexora approval is required before publishing."],leads:["Lead command","Track and manage incoming business enquiries."],copilot:["AI sales copilot","Turn lead context into clear next steps."],whatsapp:["WhatsApp workflows","Monitor the existing notification connection and next automations."],analytics:["Analytics","Understand leads, delivery and conversion."],team:["Team and access","Manage Nexora Studio account roles."]};
+    const titles={home:["Overview","Your Nexora workspace at a glance."],projects:["Websites","Build and manage customer websites."],editor:["Website builder","Edit content, pages and design, then preview your site."],reviews:["Review queue","Nexora approval is required before publishing."],leads:["Lead command","Track and manage incoming business enquiries."],copilot:["AI sales copilot","Turn lead context into clear next steps."],whatsapp:["WhatsApp workflows","Monitor the existing notification connection and next automations."],analytics:["Analytics","Understand leads, delivery and conversion."],team:["Team and access","Manage Nexora Studio account roles."],newProject:["Start your website","Tell Nexora AI about your business and what you want to build."]};
     $("#page-title").textContent=titles[state.view]?.[0]||"Nexora 2.0";$("#page-subtitle").textContent=titles[state.view]?.[1]||"";
     $("#view-content").innerHTML='<div class="empty">Loading workspace…</div>';
     try {
@@ -487,6 +487,7 @@
     try {
       const data=await studioApi("me");
       state.user=data.user;state.stats=data.stats||{};
+      if (state.user.role === "customer" && Number(state.stats.total || 0) === 0) state.view = "newProject";
       renderShell();
     } catch(error) {
       showGate(error.message+" If Cloudflare Access has not been enabled for the Preview workspace, enable it first, then sign in with your email one-time PIN.");
