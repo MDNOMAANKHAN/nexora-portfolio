@@ -1,0 +1,61 @@
+name: Nexora 2.0 Studio checks
+
+on:
+  push:
+    branches: [feature/nexora-studio-builder]
+  pull_request:
+    branches: [main]
+    paths:
+      - '_headers'
+      - 'index.html'
+      - 'styles.css'
+      - 'studio/**'
+      - 'functions/_lib/studio.js'
+      - 'functions/_lib/published-site.js'
+      - 'functions/api/studio/**'
+      - 'functions/api/nexora/**'
+      - 'functions/media/**'
+      - 'functions/sites/**'
+      - 'cloudflare/migrations/0005_studio_foundation.sql'
+      - 'cloudflare/migrations/0006_studio_review_versions.sql'
+      - 'cloudflare/migrations/0007_website_scope_templates.sql'
+      - 'cloudflare/migrations/0008_studio_payments.sql'
+      - 'docs/nexora-studio-implementation.md'
+      - 'tests/studio-foundation-smoke.mjs'
+      - 'tests/nexora-studio-app-smoke.mjs'
+      - '.github/workflows/nexora-studio.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  nexora-2-studio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          node --check --input-type=module < functions/_lib/studio.js
+          node --check --input-type=module < functions/_lib/published-site.js
+          node --check --input-type=module < 'functions/api/studio/[[path]].js'
+          node --check --input-type=module < 'functions/api/nexora/[[path]].js'
+          node --check --input-type=module < 'functions/api/studio/assets/[id].js'
+          node --check --input-type=module < 'functions/media/[id].js'
+          node --check --input-type=module < 'functions/sites/[slug].js'
+          node --check --input-type=module < 'functions/sites/[slug]/[[page]].js'
+          node --check studio/studio.js
+          node --check tests/studio-foundation-smoke.mjs
+          node --check tests/nexora-studio-app-smoke.mjs
+      - name: Run Studio foundation safety checks
+        run: node tests/studio-foundation-smoke.mjs
+      - name: Run Nexora 2.0 application smoke checks
+        run: node tests/nexora-studio-app-smoke.mjs
+      - name: Preserve public website source checks
+        run: |
+          node tests/site-quality-smoke.mjs
+          node tests/redesign-source-smoke.mjs
+      - name: Check patch whitespace
+        run: git diff --check

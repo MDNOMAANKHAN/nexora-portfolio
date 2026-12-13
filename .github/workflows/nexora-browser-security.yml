@@ -15,8 +15,8 @@ on:
       - 'nexora-redesign.css'
       - 'nexora-motion.js'
       - 'vercel.json'
-      - '.github/workflows/nexora-browser-security.yml'
-      - 'tests/**'
+      - 'tests/security-smoke.mjs'
+      - 'tests/redesign-source-smoke.mjs'
   push:
     branches: [main]
   workflow_dispatch:
