@@ -1,3 +1,4 @@
+import { handleLead } from "../../_lib/nexora-ai.js";
 import {
   authenticate, clean, defaultDocument, isStaff, json, normalizeDocument,
   readJson, recordEvent, requireRole, saveVersion, scanWebsiteScope, slugify
@@ -26,6 +27,19 @@ async function verifyProjectAssets(db, projectId, document) {
   ).bind(projectId, ...assetIds).all();
   const valid = new Set((rows.results || []).map((row) => row.id));
   if (valid.size !== assetIds.length) throw new Error("One or more selected images do not belong to this website. Choose images from this project's media library.");
+}
+
+
+async function createStudioLead(request, env, user, scope, projectId) {
+  if (scope.contactConsent !== true || !scope.contactPhone) return { status: "not_submitted" };
+  const origin = new URL(request.url).origin;
+  const leadRequest = new Request(origin + "/api/leads", { method: "POST", headers: { "Origin": origin, "Content-Type": "application/json", "CF-Connecting-IP": request.headers.get("CF-Connecting-IP") || "unknown" }, body: JSON.stringify({
+    lead: { name: user.display_name || user.email, phone: scope.contactPhone, business: scope.businessName, businessType: scope.industry, requirement: scope.goal || "Website design enquiry", budget: scope.packagePriceInr ? "₹" + scope.packagePriceInr : "", timeline: scope.timeframe || "Not specified", features: [scope.services, scope.description, "Target audience: " + (scope.audience || "Not specified"), "Requested features: " + (scope.features || []).join(", "), "Studio project: " + projectId, "Customer email: " + user.email].filter(Boolean).join("; ").slice(0, 1200) },
+    consent: true, idempotencyKey: projectId
+  }) });
+  const response = await handleLead(leadRequest, env);
+  const result = await response.json().catch(() => ({}));
+  return { status: response.ok ? (result.notificationStatus || "saved") : "failed", leadId: result.leadId || null };
 }
 
 async function createProject(db, user, body) {
@@ -167,7 +181,12 @@ export async function onRequest(context) {
     if (route.length === 1 && route[0] === "projects" && method === "POST") {
       const body = await readJson(request);
       const created = await createProject(env.STUDIO_DB, user, body);
-      return json({ ok: true, ...created }, 201);
+      let leadNotification = { status: "not_submitted" };
+      if (body.scope && body.scope.contactConsent === true && body.scope.contactPhone) {
+        leadNotification = await createStudioLead(request, env, user, { ...body.scope, businessName: body.businessName, industry: body.industry, packagePriceInr: created.packagePriceInr }, created.id).catch(() => ({ status: "failed" }));
+        await recordEvent(env.STUDIO_DB, created.id, user.id, "lead.notification", leadNotification);
+      }
+      return json({ ok: true, ...created, leadNotification }, 201);
     }
 
     if (route[0] === "projects" && route.length === 3 && route[2] === "assets" && method === "GET") {
