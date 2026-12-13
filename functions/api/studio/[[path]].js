@@ -281,9 +281,17 @@ export async function onRequest(context) {
       if (!payment || payment.status !== "pending") return json({ error: "There is no pending payment to review." }, 409);
       const now = new Date().toISOString();
       await env.STUDIO_DB.prepare("UPDATE studio_payments SET status = ?, verified_at = ?, verified_by_user_id = ?, reviewer_note = ? WHERE project_id = ?").bind(decision, decision === "verified" ? now : null, user.id, note, project.id).run();
-      await env.STUDIO_DB.prepare("UPDATE studio_projects SET payment_status = ?, updated_at = ? WHERE id = ?").bind(decision, now, project.id).run();
+      if (decision === "verified") {
+        const versionId = await saveVersion(env.STUDIO_DB, project, user, "Payment verified · submitted for Nexora approval");
+        const reviewId = crypto.randomUUID();
+        await env.STUDIO_DB.prepare("INSERT INTO studio_reviews (id, project_id, submitted_by_user_id, status, feedback, created_at, updated_at, version_id) VALUES (?, ?, ?, 'submitted', '', ?, ?, ?)").bind(reviewId, project.id, project.owner_user_id, now, now, versionId).run();
+        await env.STUDIO_DB.prepare("UPDATE studio_projects SET payment_status = 'verified', status = 'submitted', submitted_at = ?, updated_at = ? WHERE id = ?").bind(now, now, project.id).run();
+        await recordEvent(env.STUDIO_DB, project.id, user.id, "project.submitted", { reviewId, versionId, reason: "payment_verified" });
+      } else {
+        await env.STUDIO_DB.prepare("UPDATE studio_projects SET payment_status = 'rejected', updated_at = ? WHERE id = ?").bind(now, project.id).run();
+      }
       await recordEvent(env.STUDIO_DB, project.id, user.id, "payment." + decision, { amountInr: payment.amount_inr, utr: payment.utr, note });
-      return json({ ok: true, paymentStatus: decision });
+      return json({ ok: true, paymentStatus: decision, projectStatus: decision === "verified" ? "submitted" : project.status });
     }
 
     if (route[0] === "projects" && route.length === 2 && method === "GET") {
