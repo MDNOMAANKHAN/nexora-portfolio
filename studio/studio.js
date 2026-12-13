@@ -225,9 +225,38 @@
       renderTemplateChooser();
     } catch (error) { toast(error.message); }
   }
+  function renderPaymentGate(project) {
+    const amount = Number(project.packagePriceInr || (project.packageType === "dynamic" ? 20000 : 10000));
+    const upi = "upi://pay?pa=7330804540%40ybl&pn=Nexora%20Technologies&am=" + amount + "&cu=INR&tn=" + encodeURIComponent("Nexora " + project.id);
+    const paymentStatus = project.paymentStatus || "unpaid";
+    let html = '<div class="toolbar"><div><span class="eyebrow">STEP 03 / SECURE PAYMENT</span><p class="muted">Your chosen design is saved as a private preview. Complete payment to unlock the website editor.</p></div><button class="btn-secondary" data-action="back-projects">← My websites</button></div>';
+    html += '<section class="panel" style="max-width:760px;margin:24px auto;text-align:center"><span class="eyebrow">YOUR SELECTED WEBSITE</span><h2>' + esc(project.businessName || project.name) + '</h2><p>' + (project.packageType === "dynamic" ? "Dynamic website package" : "Static website package") + '</p><div class="scope-price" style="margin:20px auto"><small>AMOUNT TO PAY</small><strong>₹' + amount.toLocaleString("en-IN") + '</strong><span>UPI ID: 7330804540@ybl</span></div>';
+    if (paymentStatus === "verified") {
+      html += '<div class="notice good">Payment verified. Your website editor is unlocked.</div>';
+    } else if (paymentStatus === "pending") {
+      html += '<div class="notice">Payment reference submitted. Nexora is verifying your payment. Your editor will unlock after confirmation.</div><p class="helper">Submitted UTR: ' + esc(state.selected.payment?.utr || "Awaiting verification") + '</p>';
+    } else {
+      html += '<img alt="UPI payment QR code" width="230" height="230" style="display:block;margin:18px auto;border-radius:14px;background:white;padding:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=230x230&data=' + encodeURIComponent(upi) + '"><p><a class="btn btn-primary" href="' + esc(upi) + '">Open UPI app to pay ₹' + amount.toLocaleString("en-IN") + '</a></p><p class="helper">Scan the QR with any UPI app. Confirm the recipient and amount before paying.</p><form id="payment-utr-form" class="field" style="text-align:left;margin-top:22px"><label for="payment-utr">UPI TRANSACTION REFERENCE / UTR</label><input id="payment-utr" class="input" maxlength="80" required placeholder="Enter the UTR shown in your UPI app"><button class="btn btn-primary" style="width:100%;margin-top:12px" type="submit">I have paid — submit reference</button></form><p class="helper">Submitting a UTR does not automatically confirm payment. Nexora will manually verify the transaction before unlocking your editor.</p>';
+    }
+    html += '</section>';
+    $("#view-content").innerHTML = html;
+    const form = $("#payment-utr-form");
+    if (form) form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const utr = $("#payment-utr").value.trim();
+      const button = form.querySelector("button"); button.disabled = true; button.textContent = "Submitting reference…";
+      try {
+        await studioApi("projects/" + project.id + "/payment", { method: "POST", body: JSON.stringify({ utr }) });
+        state.selected.project.paymentStatus = "pending"; state.selected.payment = { utr };
+        renderPaymentGate(state.selected.project); toast("Payment reference submitted. Awaiting Nexora verification.");
+      } catch (error) { toast(error.message); button.disabled = false; button.textContent = "I have paid — submit reference"; }
+    });
+    bindActions();
+  }
   function renderEditor() {
     const project=state.selected.project, doc=project.siteDocument;
     if (!project.selectedTemplateId) { renderTemplateChooser(); return; }
+    if (!["staff","reviewer","owner"].includes(state.user.role) && project.paymentStatus !== "verified") { renderPaymentGate(project); return; }
     if(!doc.pages?.length) doc.pages=[{id:"home",title:"Home",path:"/",sections:[]}];
     state.activePage=Math.min(state.activePage,doc.pages.length-1);
     const page=doc.pages[state.activePage];
