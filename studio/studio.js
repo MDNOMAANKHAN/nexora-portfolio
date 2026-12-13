@@ -126,6 +126,15 @@
       try {
         const response = await studioApi("assistant", { method:"POST", body:JSON.stringify({ message, history:state.aiChat.slice(0,-1) }) });
         state.aiChat.push({ role:"assistant", content:response.answer });
+        const extracted = response.extracted || {};
+        if (extracted.businessName && $("#new-business-name")) $("#new-business-name").value = extracted.businessName;
+        if (extracted.industry && $("#new-industry")) $("#new-industry").value = extracted.industry;
+        if (extracted.services && $("#new-services")) $("#new-services").value = extracted.services;
+        if (extracted.audience && $("#new-audience")) $("#new-audience").value = extracted.audience;
+        if (extracted.goal && $("#new-goal")) $("#new-goal").value = extracted.goal;
+        if (extracted.description && $("#new-description")) $("#new-description").value = extracted.description;
+        if (Array.isArray(extracted.features)) document.querySelectorAll('input[name="features"]').forEach(input => { input.checked = extracted.features.includes(input.value); });
+        updateScopeEstimate();
         transcript.innerHTML = state.aiChat.map(item => '<p><strong>'+(item.role==="assistant"?"Nexora AI":"You")+':</strong> '+esc(item.content)+'</p>').join("");
       } catch(error) { toast(error.message); }
       finally { button.disabled=false; button.textContent="Ask Nexora AI"; }
