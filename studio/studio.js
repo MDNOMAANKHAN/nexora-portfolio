@@ -1,5 +1,5 @@
 (() => {
-  const state = { user: null, stats: {}, view: "home", projects: [], selected: null, activePage: 0, reviews: [], leads: [], leadFilter: "all", leadQuery: "", users: [] };
+  const state = { user: null, stats: {}, view: "home", projects: [], selected: null, activePage: 0, aiChat: [], reviews: [], leads: [], leadFilter: "all", leadQuery: "", users: [] };
   const $ = (selector, root = document) => root.querySelector(selector);
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[ch]);
   const toast = (message) => { const el=$("#toast"); if(!el)return; el.textContent=message; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),3000); };
@@ -86,7 +86,9 @@
       ["delivery","Delivery / order tracking"],
       ["workflow","Other business workflow automation"]
     ];
-    let html = '<div class="toolbar"><p class="muted">Tell Nexora AI what your business does. The scope scanner recommends a package before AI creates your design options.</p><button class="btn-secondary" data-view="projects">← My websites</button></div>';
+    state.aiChat = [];
+    let html = '<div class="toolbar"><p class="muted">Tell us about your business or chat with Nexora AI for help planning your website. Your customer workspace is separate from Nexora staff administration.</p><button class="btn-secondary" data-view="projects">← My websites</button></div>';
+    html += '<section class="panel" style="margin-bottom:18px"><span class="eyebrow">NEXORA AI · 24/7 WEBSITE SUPPORT</span><h2>Not sure what website you need?</h2><p class="sub">Explain your idea in your own words. AI will help clarify your business, audience, pages and features before generating designs.</p><div id="ai-chat-messages" class="notice" style="min-height:64px;margin:14px 0">Hi! Tell me about your business and what you want your website to help you achieve.</div><form id="ai-chat-form" class="inline-actions"><input id="ai-chat-input" class="input" style="flex:1;min-width:220px" maxlength="1800" placeholder="I run a bakery and want customers to see products…" required><button class="btn btn-primary" type="submit">Ask Nexora AI</button></form><button class="btn-secondary" id="use-ai-brief" type="button" style="margin-top:10px">Use AI conversation as my website brief</button></section>';
     html += '<form id="new-site-form" class="panel scope-form">';
     html += '<div class="scope-form-heading"><span class="eyebrow">STEP 01 / YOUR BUSINESS</span><h2>Tell us what you need.</h2><p class="sub">Nexora AI uses these answers to prepare three website design options made for your business.</p></div>';
     html += '<div class="form-grid" style="margin-top:18px">';
@@ -108,6 +110,28 @@
     $("#new-site-form").addEventListener("input", updateScopeEstimate);
     $("#new-site-form").addEventListener("change", updateScopeEstimate);
     $("#new-site-form").addEventListener("submit", submitNewProject);
+    const chatForm = $("#ai-chat-form");
+    chatForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const input = $("#ai-chat-input");
+      const message = input.value.trim();
+      if (!message) return;
+      state.aiChat.push({ role: "user", content: message });
+      input.value = "";
+      const transcript = $("#ai-chat-messages");
+      transcript.innerHTML = state.aiChat.map(item => '<p><strong>'+(item.role==="assistant"?"Nexora AI":"You")+':</strong> '+esc(item.content)+'</p>').join("");
+      const button = chatForm.querySelector("button"); button.disabled = true; button.textContent = "Thinking…";
+      try {
+        const response = await studioApi("assistant", { method:"POST", body:JSON.stringify({ message, history:state.aiChat.slice(0,-1) }) });
+        state.aiChat.push({ role:"assistant", content:response.answer });
+        transcript.innerHTML = state.aiChat.map(item => '<p><strong>'+(item.role==="assistant"?"Nexora AI":"You")+':</strong> '+esc(item.content)+'</p>').join("");
+      } catch(error) { toast(error.message); }
+      finally { button.disabled=false; button.textContent="Ask Nexora AI"; }
+    });
+    $("#use-ai-brief").addEventListener("click", () => {
+      const summary = state.aiChat.map(item => (item.role==="assistant"?"Nexora AI: ":"Customer: ")+item.content).join("\n");
+      const field = $("#new-description"); if (field) { field.value = summary.slice(0,1800); field.dispatchEvent(new Event("input",{bubbles:true})); toast("AI conversation added to your website brief."); }
+    });
     bindActions();
   }
   async function submitNewProject(event) {
