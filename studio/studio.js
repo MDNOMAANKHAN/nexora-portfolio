@@ -15,8 +15,32 @@
   function showGate(message) { $("#gate").hidden=false; $("#workspace").hidden=true; $("#gate-message").textContent=message; }
   function navItem(view, icon, title) { return '<button class="nav-item '+(state.view===view?"active":"")+'" data-view="'+view+'"><span class="nav-icon">'+icon+'</span>'+title+'</button>'; }
   function renderCustomerShell() {
-    $("#gate").hidden = true; $("#workspace").hidden = false;
-    $("#workspace").innerHTML = '<div class="customer-shell"><header class="customer-header"><a class="customer-brand" href="/"><span class="customer-brand-mark">N<span>.</span></span><span><strong>NEXORA</strong><small>TECHNOLOGIES</small></span></a><nav class="customer-nav"><span class="customer-support"><i></i> 24/7 AI website support</span><button class="btn-secondary" data-view="projects">My requests</button><a class="btn-secondary" href="/">Main website</a><a class="logout" href="/cdn-cgi/access/logout">Sign out ↗</a></nav></header><main class="customer-main"><div class="customer-welcome"><span class="eyebrow">WEBSITE DESIGN · NEXORA TECHNOLOGIES</span><h1>Tell us your idea.<br><span class="gradient-text">We’ll help shape it.</span></h1><p>Chat with Nexora AI any time, or describe your business in the form. Everything stays on this website, and your request is private to your account.</p></div><section id="view-content"></section></main></div>';
+    $("#gate").hidden = true;
+    $("#workspace").hidden = false;
+    const email = esc(state.user.email || "");
+    const displayName = esc(state.user.display_name || (state.user.email || "there").split("@")[0]);
+    $("#workspace").innerHTML =
+      '<div class="customer-shell">' +
+        '<header class="customer-header">' +
+          '<a class="customer-brand" href="/" aria-label="Nexora Technologies home"><span class="customer-brand-mark">N<span>.</span></span><span><strong>NEXORA</strong><small>TECHNOLOGIES</small></span></a>' +
+          '<nav class="customer-nav" aria-label="Customer navigation">' +
+            '<div class="customer-account-pill"><span class="customer-account-check">✓</span><span><small>YOUR VERIFIED ACCOUNT</small><strong>' + email + '</strong></span></div>' +
+            '<button class="btn-secondary" data-view="projects">My websites</button>' +
+            '<button class="btn btn-primary" data-action="new-project">＋ Build a website</button>' +
+            '<a class="customer-main-link" href="/">Main website ↗</a>' +
+            '<a class="logout" href="/cdn-cgi/access/logout">Sign out</a>' +
+          '</nav>' +
+        '</header>' +
+        '<main class="customer-main">' +
+          '<section class="customer-welcome">' +
+            '<div class="customer-welcome-copy"><span class="eyebrow">YOUR PRIVATE NEXORA WORKSPACE</span>' +
+            '<h1 id="customer-page-title">Let’s build your website.</h1>' +
+            '<p id="customer-page-copy">Tell Nexora AI about your business in the language you are comfortable with, or use the form.</p></div>' +
+            '<div class="customer-identity-card"><span class="customer-identity-avatar">' + esc((state.user.display_name || state.user.email || "N").slice(0,1).toUpperCase()) + '</span><span class="customer-identity-text"><small>SIGNED IN AS</small><strong>' + email + '</strong><em>Private account · Your websites only</em></span><span class="customer-verified-label">✓ Verified</span></div>' +
+          '</section>' +
+          '<section id="view-content" aria-live="polite"></section>' +
+        '</main>' +
+      '</div>';
     renderView();
   }
   function renderShell() {
@@ -46,10 +70,11 @@
   }
   async function renderProjects() {
     await loadProjects();
-    $("#view-content").innerHTML='<div class="toolbar"><p class="muted">Drafts, submissions, approved projects and published websites.</p><button class="btn btn-primary" data-action="new-project">＋ Create website</button></div>'+(state.projects.length?'<div class="project-grid">'+state.projects.map(projectCard).join("")+'</div>':'<div class="empty"><strong>No websites yet</strong>Create a project to start building.</div>');
+    $("#view-content").innerHTML='<div class="customer-projects-intro"><div><span class="eyebrow">PRIVATE TO ' + esc(state.user.email || "YOUR ACCOUNT").toUpperCase() + '</span><h2>Your website projects</h2><p>Only projects owned by your signed-in account appear here.</p></div><button class="btn btn-primary" data-action="new-project">＋ Build a website</button></div>'+(state.projects.length?'<div class="project-grid">'+state.projects.map(projectCard).join("")+'</div>':'<div class="empty"><strong>Your workspace is ready</strong>You have no website projects yet. Start with Nexora AI and create your first set of designs.</div>');
     bindActions();
   }
   function createProject() {
+    state.aiChat = [];
     state.view = "newProject";
     renderShell();
   }
@@ -96,7 +121,6 @@
       ["delivery","Delivery / order tracking"],
       ["workflow","Other business workflow automation"]
     ];
-    state.aiChat = [];
     let html = '<div class="toolbar"><p class="muted">Choose how you would like to brief us: chat naturally with Nexora AI or complete the business form yourself.</p></div>';
     html += '<div class="customer-mode-switch"><button class="customer-mode-button active" data-action="start-mode" data-mode="chat">✳ Chat with 24/7 AI</button><button class="customer-mode-button" data-action="start-mode" data-mode="form">▤ Fill in the form</button></div>';
     html += '<section class="panel customer-start-panel" data-start-panel="chat" style="margin-bottom:18px"><span class="eyebrow">NEXORA AI · 24/7 WEBSITE SUPPORT</span><h2>Not sure what website you need?</h2><p class="sub">Explain your idea in your own words. AI will help clarify your business, audience, pages and features before generating designs.</p><div id="ai-chat-messages" class="notice" style="min-height:64px;margin:14px 0">Hi! Tell me about your business and what you want your website to help you achieve.</div><form id="ai-chat-form" class="inline-actions"><input id="ai-chat-input" class="input" style="flex:1;min-width:220px" maxlength="1800" placeholder="I run a bakery and want customers to see products…" required><button class="btn btn-primary" type="submit">Ask Nexora AI</button></form><button class="btn-secondary" id="use-ai-brief" type="button" style="margin-top:10px">Use AI conversation as my website brief</button></section>';
@@ -451,10 +475,40 @@
     $("#view-content").innerHTML='<div class="panel"><h2>Team and access</h2><p class="sub">Manage workspace roles after a user signs in with Cloudflare Access. Customers cannot elevate their own access.</p><div class="divider"></div>'+state.users.map(u=>'<div class="team-row"><span class="team-email"><strong>'+esc(u.display_name||u.email)+'</strong><br><span class="helper">'+esc(u.email)+'</span></span><span><select data-role="'+esc(u.id)+'">'+["customer","staff","reviewer","owner"].map(r=>'<option value="'+r+'" '+(u.role===r?"selected":"")+'>'+r+'</option>').join("")+'</select></span><span><select data-status="'+esc(u.id)+'"><option value="active" '+(u.status==="active"?"selected":"")+'>active</option><option value="suspended" '+(u.status==="suspended"?"selected":"")+'>suspended</option></select></span><button class="btn-secondary" data-action="save-user" data-id="'+esc(u.id)+'">Save</button></div>').join("")+'</div><p class="helper" style="margin-top:12px">Owner, reviewer and staff roles are assigned from server-controlled email allowlists or by an existing owner.</p>';
     bindActions();
   }
+  function setView(view) {
+    const staffViews = ["home","projects","editor","reviews","leads","copilot","whatsapp","analytics","team"];
+    const customerViews = ["newProject","projects","editor"];
+    const staff = ["staff","reviewer","owner"].includes(state.user?.role);
+    const allowed = staff ? staffViews : customerViews;
+    if (!allowed.includes(view)) return;
+    state.view = view;
+    renderShell();
+  }
+
+  function updateCustomerIntro() {
+    if (["staff","reviewer","owner"].includes(state.user?.role)) return;
+    const copy = {
+      newProject: ["Let’s build your website.", "Chat with Nexora AI in your preferred language, or describe your business in the form. We’ll prepare three private design options for you."],
+      projects: ["Your websites.", "See only the websites created by this signed-in account. Open a project to check its design, payment and Nexora review status."],
+      editor: ["Your website workspace.", "Your selected design and project progress are private to this account."]
+    };
+    const selected = copy[state.view] || copy.newProject;
+    const title = $("#customer-page-title");
+    const description = $("#customer-page-copy");
+    if (title) title.textContent = selected[0];
+    if (description) description.textContent = selected[1];
+  }
+
   async function renderView() {
     const titles={home:["Overview","Your Nexora workspace at a glance."],projects:["Websites","Build and manage customer websites."],editor:["Website builder","Edit content, pages and design, then preview your site."],reviews:["Review queue","Nexora approval is required before publishing."],leads:["Lead command","Track and manage incoming business enquiries."],copilot:["AI sales copilot","Turn lead context into clear next steps."],whatsapp:["WhatsApp workflows","Monitor the existing notification connection and next automations."],analytics:["Analytics","Understand leads, delivery and conversion."],team:["Team and access","Manage Nexora Studio account roles."],newProject:["Start your website","Tell Nexora AI about your business and what you want to build."]};
-    $("#page-title").textContent=titles[state.view]?.[0]||"Nexora 2.0";$("#page-subtitle").textContent=titles[state.view]?.[1]||"";
-    $("#view-content").innerHTML='<div class="empty">Loading workspace…</div>';
+    const title = $("#page-title");
+    const subtitle = $("#page-subtitle");
+    if (title) title.textContent = titles[state.view]?.[0] || "Nexora 2.0";
+    if (subtitle) subtitle.textContent = titles[state.view]?.[1] || "";
+    updateCustomerIntro();
+    const content = $("#view-content");
+    if (!content) return;
+    content.innerHTML='<div class="empty">Loading your private workspace…</div>';
     try {
       if(state.view==="home") await renderHome();
       else if(state.view==="projects") await renderProjects();
@@ -467,7 +521,10 @@
       else if(state.view==="analytics") await renderAnalytics();
       else if(state.view==="team") await renderTeam();
       bindActions();
-    } catch(error) { $("#view-content").innerHTML='<div class="notice">'+esc(error.message)+'</div>'; }
+    } catch(error) {
+      const current = $("#view-content");
+      if (current) current.innerHTML='<div class="notice">'+esc(error.message)+'</div>';
+    }
   }
   function bindActions() {
     document.querySelectorAll("[data-view]").forEach(el=>el.onclick=()=>setView(el.dataset.view));
