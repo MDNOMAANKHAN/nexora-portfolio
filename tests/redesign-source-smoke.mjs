@@ -14,6 +14,12 @@ assert.match(html, /href="nexora-glass\.css"/, 'homepage must load the iOS-inspi
 assert.match(glass, /backdrop-filter:blur/, 'glass surfaces must use backdrop blur');
 assert.match(glass, /prefers-reduced-transparency/, 'reduced-transparency preference must be respected');
 assert.match(glass, /prefers-reduced-motion/, 'glass interactions must respect reduced-motion preferences');
+assert.ok(glass.includes('background:rgba(5,16,31,.98)!important'), 'mobile menu must have an opaque high-contrast background');
+assert.ok(!glass.includes('rgba(4,11,24,.018)') && !glass.includes('rgba(4,11,24,.12)'), 'navigation must not use near-transparent backgrounds');
+assert.ok(html.includes('<nav class="nav" id="nav" aria-label="Main navigation">'), 'homepage navigation must have an accessible label');
+assert.ok(html.includes('<a href="#about">About</a>'), 'compact homepage navigation must include About');
+assert.ok(html.includes('class="nav-cta" href="/studio/">Build your website'), 'primary navigation action must lead to Studio');
+assert.ok(!html.includes('class="track-record"'), 'repeated process content must not appear twice on the homepage');
 assert.equal((glass.match(/\{/g) || []).length, (glass.match(/\}/g) || []).length, 'glass stylesheet braces must be balanced');
 
 assert.match(html, /src="nexora-motion\.js"/, 'homepage must load the motion script');
