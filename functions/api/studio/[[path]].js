@@ -155,7 +155,7 @@ export async function onRequest(context) {
       const body = await readJson(request, 16000);
       const message = clean(body.message, 1800);
       const languagePreference = clean(body.languagePreference, 60) || "auto";
-      const safeLanguagePreference = /^[\\p{L} -]{2,60}$/u.test(languagePreference) ? languagePreference : "auto";
+      const safeLanguagePreference = /^[\p{L} -]{2,60}$/u.test(languagePreference) ? languagePreference : "auto";
       const history = Array.isArray(body.history) ? body.history.slice(-8).map(item => ({ role: item?.role === "assistant" ? "assistant" : "user", content: clean(item?.content, 1200) })) : [];
       if (!message) return json({ error: "Tell Nexora AI what you want your website to do." }, 400);
       const languageInstruction = safeLanguagePreference.toLowerCase() === "auto"
