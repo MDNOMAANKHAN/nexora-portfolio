@@ -175,6 +175,59 @@ export function requireRole(user, roles) {
   return Array.isArray(roles) && roles.includes(user?.role);
 }
 
+const DYNAMIC_FEATURE_LABELS = {
+  "online-orders": "Online ordering or shopping cart",
+  "booking-system": "Online booking or appointments",
+  "customer-accounts": "Customer sign-in and accounts",
+  "online-payments": "Online payment or checkout",
+  "admin-dashboard": "Staff or admin dashboard",
+  inventory: "Inventory or stock management",
+  delivery: "Delivery or order tracking",
+  workflow: "Custom business workflow"
+};
+
+export function scanWebsiteScope(input = {}) {
+  const source = input && typeof input === "object" ? input : {};
+  const features = Array.isArray(source.features)
+    ? [...new Set(source.features.map((value) => clean(value, 50)).filter(Boolean))].slice(0, 12)
+    : [];
+  const description = clean(source.description, 1800);
+  const services = clean(source.services, 1000);
+  const goal = clean(source.goal, 60).toLowerCase();
+  const combined = [description, services, goal, ...features].join(" ").toLowerCase();
+  const reasons = features
+    .filter((feature) => DYNAMIC_FEATURE_LABELS[feature])
+    .map((feature) => DYNAMIC_FEATURE_LABELS[feature]);
+  const keywordRules = [
+    [/\b(order|ordering|orders|checkout|shopping cart|add to cart|e-?commerce)\b/i, "Online ordering or shopping cart"],
+    [/\b(book|booking|appointment|appointments|reservation|reservations|schedule|scheduling)\b/i, "Online booking or appointments"],
+    [/\b(customer login|customer account|user account|sign.?in|portal)\b/i, "Customer sign-in or portal"],
+    [/\b(online payment|payment gateway|pay online|checkout payment)\b/i, "Online payments"],
+    [/\b(admin dashboard|management dashboard|manage orders|staff dashboard|inventory|stock management)\b/i, "Business management dashboard"]
+  ];
+  for (const [pattern, label] of keywordRules) {
+    if (pattern.test(combined) && !reasons.includes(label)) reasons.push(label);
+  }
+  const dynamicGoals = new Set(["orders", "booking", "management", "application"]);
+  const isDynamic = reasons.length > 0 || dynamicGoals.has(goal);
+  const packageType = isDynamic ? "dynamic" : "static";
+  return {
+    businessName: clean(source.businessName, 140),
+    industry: clean(source.industry, 100),
+    services,
+    audience: clean(source.audience, 400),
+    goal,
+    description,
+    features,
+    packageType,
+    packagePriceInr: isDynamic ? 20000 : 10000,
+    scannerReasons: isDynamic ? reasons : [
+      "Information-led pages and service or product presentation",
+      "Responsive design with contact and WhatsApp enquiry actions"
+    ]
+  };
+}
+
 export function normalizeDocument(input) {
   const allowedTypes = new Set(["hero", "features", "about", "services", "gallery", "testimonials", "faq", "cta", "contact", "text"]);
   const source = input && typeof input === "object" ? input : {};
@@ -278,7 +331,11 @@ export async function saveVersion(db, project, user, label) {
     industry: project.industry,
     requestedSlug: project.requested_slug || "",
     siteDocument: JSON.parse(project.site_document_json || "{}"),
-    theme: JSON.parse(project.theme_json || "{}")
+    theme: JSON.parse(project.theme_json || "{}"),
+    selectedTemplateId: project.selected_template_id || "",
+    websiteScope: JSON.parse(project.website_scope_json || "{}"),
+    packageType: project.package_type || "static",
+    packagePriceInr: Number(project.package_price_inr || 10000)
   };
   await db.prepare(
     "INSERT INTO studio_versions (id, project_id, created_by_user_id, label, snapshot_json, created_at) VALUES (?, ?, ?, ?, ?, ?)"
