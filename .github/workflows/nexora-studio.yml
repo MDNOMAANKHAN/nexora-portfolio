@@ -19,6 +19,7 @@ on:
       - 'cloudflare/migrations/0005_studio_foundation.sql'
       - 'cloudflare/migrations/0006_studio_review_versions.sql'
       - 'cloudflare/migrations/0007_website_scope_templates.sql'
+      - 'cloudflare/migrations/0008_studio_payments.sql'
       - 'docs/nexora-studio-implementation.md'
       - 'tests/studio-foundation-smoke.mjs'
       - 'tests/nexora-studio-app-smoke.mjs'
