@@ -52,8 +52,26 @@
   }
   async function loadProjects() { const data=await studioApi("projects"); state.projects=data.projects||[]; }
   function metric(title,value,description) { return '<article class="metric"><small>'+title+'</small><strong>'+Number(value||0).toLocaleString()+'</strong><span>'+description+'</span></article>'; }
+  function customerProjectStage(project) {
+    const selected = Boolean(project.selected_template_id);
+    const hasTemplates = Array.isArray(project.template_options_json)
+      ? project.template_options_json.length > 0
+      : (() => { try { return JSON.parse(project.template_options_json || "[]").length > 0; } catch { return false; } })();
+    if (project.status === "published") return { step: 5, label: "Website published", detail: "Your website is live." };
+    if (project.status === "approved") return { step: 5, label: "Approved by Nexora", detail: "Final publishing is next." };
+    if (["submitted", "in_review"].includes(project.status)) return { step: 4, label: "Nexora approval", detail: "Your paid website is with our review team." };
+    if (project.payment_status === "pending") return { step: 3, label: "Payment verification", detail: "Nexora is checking your UPI reference." };
+    if (project.payment_status === "rejected") return { step: 3, label: "Payment needs attention", detail: "Review the payment note and submit a correct UTR." };
+    if (project.payment_status === "verified") return { step: 4, label: "Payment verified", detail: "Your project is moving to Nexora review." };
+    if (selected) return { step: 3, label: "Design selected", detail: "Your private preview is ready for package payment." };
+    if (hasTemplates) return { step: 2, label: "Choose your design", detail: "Three Nexora AI designs are ready to compare." };
+    return { step: 2, label: "Website brief", detail: "Your request is saved. Generate your three design options." };
+  }
   function projectCard(project) {
-    return '<article class="project-card" data-action="open-project" data-id="'+esc(project.id)+'"><div class="card-row">'+labelStatus(project.status)+'<span class="helper">'+new Date(project.updated_at).toLocaleDateString()+'</span></div><h3 style="margin-top:13px">'+esc(project.name)+'</h3><p>'+esc(project.business_name||project.industry||"Website project")+'</p><div class="card-row"><span class="helper">'+(project.package_type==="dynamic"?"Dynamic website · ₹20,000":"Static website · ₹10,000")+'</span><span class="helper">'+esc(project.requested_slug?"/sites/"+project.requested_slug:"Draft website")+'</span></div></article>';
+    const staff = ["staff","reviewer","owner"].includes(state.user?.role);
+    const progress = customerProjectStage(project);
+    const markers = [1,2,3,4,5].map(step => '<span class="project-progress-segment '+(step<progress.step?"complete":step===progress.step?"current":"")+'"></span>').join("");
+    return '<article class="project-card" data-action="open-project" data-id="'+esc(project.id)+'"><div class="card-row">'+labelStatus(project.status)+'<span class="helper">'+new Date(project.updated_at).toLocaleDateString()+'</span></div><h3 style="margin-top:13px">'+esc(project.name)+'</h3><p>'+esc(project.business_name||project.industry||"Website project")+'</p><div class="card-row"><span class="helper">'+(project.package_type==="dynamic"?"Dynamic website · ₹20,000":"Static website · ₹10,000")+'</span><span class="helper">'+esc(project.requested_slug?"/sites/"+project.requested_slug:"Private preview")+'</span></div>'+(staff?"":'<div class="project-progress"><div class="project-progress-track">'+markers+'</div><div class="project-progress-copy"><strong>'+esc(progress.label)+'</strong><span>'+esc(progress.detail)+'</span></div></div>')+'</article>';
   }
   async function renderHome() {
     await loadProjects();
