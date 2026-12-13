@@ -382,6 +382,7 @@ export async function onRequest(context) {
     if (route[0] === "projects" && route[1] && route[2] === "submit" && method === "POST") {
       const project = await loadProject(env.STUDIO_DB, route[1]);
       if (!project || project.owner_user_id !== user.id) return notFound();
+      if (project.payment_status !== "verified") return json({ error: "Nexora must verify your payment before you can submit this website for approval." }, 402);
       if (!project.selected_template_id) return json({ error: "Choose a website template before submitting the project." }, 409);
       if (!["draft", "editing", "changes_requested", "rejected"].includes(project.status)) return json({ error: "This project cannot be submitted in its current state." }, 409);
       await verifyProjectAssets(env.STUDIO_DB, project.id, normalizeDocument(JSON.parse(project.site_document_json || "{}")));
