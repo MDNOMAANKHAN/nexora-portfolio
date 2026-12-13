@@ -64,6 +64,26 @@ assert.match(api, /review\.version_id/);
 assert.match(api, /scanWebsiteScope/);
 assert.match(api, /generateWebsiteTemplates/);
 assert.match(api, /route\[0\] === "assistant"/);
+
+assert.match(auth, /id: "cloudflare-access:" \+ subject/, "Cloudflare Access subject must identify the user's Studio account");
+assert.match(auth, /user\.email\.toLowerCase\(\) !== identity\.email/, "a Studio account cannot silently switch to a different verified email");
+assert.match(api, /WHERE owner_user_id = \? ORDER BY updated_at DESC LIMIT 100/, "customer project listing must be restricted to the signed-in account");
+assert.match(api, /project\.owner_user_id === user\.id/, "customer project routes must enforce project ownership");
+const customerPaymentSubmit = api.slice(api.indexOf('if (route[0] === "projects" && route[1] && route[2] === "payment" && method === "POST")'), api.indexOf('if (route[0] === "projects" && route[1] && route[2] === "payment" && route[3] === "decision"'));
+assert.doesNotMatch(customerPaymentSubmit, /payment_status !== "verified"/, "customers must be able to submit a UTR before verification");
+assert.match(customerPaymentSubmit, /payment_status === "verified"/, "already verified payments must not be resubmitted");
+assert.match(api, /languagePreference/);
+assert.match(api, /patient 24\/7 multilingual website-planning agent/);
+assert.match(ui, /function setView\(view\)/, "customer navigation must have a working view switcher");
+assert.match(ui, /if \(title\) title\.textContent/, "customer rendering must not assume staff-only title elements exist");
+assert.match(ui, /YOUR VERIFIED ACCOUNT/, "customer portal must show the verified email account");
+assert.match(ui, /customer-account-pill/, "customer header must keep the signed-in email visible");
+assert.match(ui, /ai-chat-language/, "customer must be able to choose a chat language");
+assert.match(ui, /languagePreference:/, "chat language preference must be sent to the AI endpoint");
+assert.match(ui, /rebuild-feedback/, "customers must be able to explain how they want their templates rebuilt");
+assert.doesNotMatch(ui, /prompt\("What should Nexora AI change/, "template rebuild must use the inline feedback form instead of a browser prompt");
+assert.match(ui, /Only projects owned by your signed-in account appear here/, "customer dashboard must explain its account boundary");
+
 assert.match(api, /createStudioLead/);
 assert.match(api, /route\[0\] === "payments"/);
 assert.match(api, /route\[2\] === "payment"/);
