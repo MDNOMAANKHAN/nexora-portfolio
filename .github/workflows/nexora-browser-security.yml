@@ -15,7 +15,6 @@ on:
       - 'nexora-redesign.css'
       - 'nexora-motion.js'
       - 'vercel.json'
-      - '.github/workflows/nexora-browser-security.yml'
       - 'tests/security-smoke.mjs'
       - 'tests/redesign-source-smoke.mjs'
   push:
