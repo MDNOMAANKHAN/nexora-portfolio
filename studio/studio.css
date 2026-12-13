@@ -6,3 +6,32 @@
 
 /* Studio media previews */
 .ps-image{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin:0 0 14px;background:#e6edf5}
+
+
+/* Nexora AI template chooser and website scope scanner */
+.scope-form{max-width:980px;margin:0 auto;padding:clamp(18px,3vw,30px)}
+.scope-form-heading h2{font:600 clamp(23px,3vw,32px) var(--display);margin:12px 0 5px}
+.scope-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:4px}
+.scope-feature{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b1a2d;color:#d6e3f2;font-size:11px;cursor:pointer}
+.scope-feature input{width:16px;height:16px;accent-color:var(--blue)}
+.scope-scan-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px;margin-top:18px;border:1px solid #28608b;border-radius:15px;background:linear-gradient(115deg,#102b48,#0b1b30)}
+.scope-scan-card>div:first-child{min-width:0}
+.scope-scan-card>div:first-child strong{display:block;font:600 20px var(--display);margin:7px 0 4px}
+.scope-scan-card p{margin:0;color:var(--muted);font-size:11px}
+.scope-price{min-width:160px;text-align:right}
+.scope-price small,.scope-price span{display:block;color:#8da4bf;font-size:9px;letter-spacing:.1em}
+.scope-price strong{display:block;font:700 27px var(--display);color:#fff;margin:4px 0}
+.template-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.template-choice-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(15,32,53,.96),rgba(9,22,38,.94))}
+.template-choice-card h3{font:600 17px var(--display);margin:13px 0 5px}
+.template-choice-card>p{min-height:45px;color:var(--muted);font-size:11px;margin:0 0 12px}
+.template-choice-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.template-preview{height:275px;overflow:hidden;border:1px solid #294562;border-radius:10px;background:#f7f9fc}
+.template-preview .preview-site{transform:scale(.68);transform-origin:top left;width:147%;min-height:410px}
+.template-preview .preview-site .ps-section{padding:22px 7%}
+.template-preview .preview-site .ps-hero{padding:32px 7%}
+.template-preview .preview-site .ps-section h2{font-size:21px}
+.template-preview .preview-site .ps-section p{font-size:10px}
+.package-summary{margin-top:14px}
+@media(max-width:1100px){.template-choice-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.template-choice-grid{grid-template-columns:1fr}.template-choice-card>p{min-height:0}.scope-feature-grid{grid-template-columns:1fr}.scope-scan-card{align-items:flex-start;flex-direction:column}.scope-price{text-align:left}.template-preview{height:300px}}
