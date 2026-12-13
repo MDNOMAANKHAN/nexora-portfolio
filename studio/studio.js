@@ -51,7 +51,7 @@
   function estimateWebsitePackage(goal, features, description) {
     const text = String(description || "").toLowerCase();
     const dynamicFeatureIds = ["online-orders","booking-system","customer-accounts","online-payments","admin-dashboard","inventory","delivery","workflow"];
-    const dynamicWords = /\b(order|ordering|orders|checkout|shopping cart|add to cart|e-?commerce|book|booking|appointment|appointments|reservation|reservations|schedule|scheduling|customer login|customer account|user account|sign.?in|portal|online payment|payment gateway|pay online|admin dashboard|management dashboard|manage orders|staff dashboard|inventory|stock management)\b/i;
+    const dynamicWords = /\b(order|ordering|orders|checkout|shopping cart|add to cart|e-?commerce|book|booking|appointment|appointments|reservation|reservations|schedule|scheduling|customer login|customer account|user account|sign.?in|portal|payment|payments|payment gateway|pay online|admin dashboard|management dashboard|manage orders|staff dashboard|inventory|stock management)\b/i;
     const dynamic = ["orders","booking","management","application"].includes(goal) ||
       features.some((feature) => dynamicFeatureIds.includes(feature)) || dynamicWords.test(text);
     return {
