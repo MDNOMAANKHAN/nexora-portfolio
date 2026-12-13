@@ -3,12 +3,13 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(path, "utf8");
 const [
-  foundation, migration, reviewMigration, auth, api, nexora, assetsApi, mediaRoute, published,
+  foundation, migration, reviewMigration, scopeMigration, auth, api, nexora, assetsApi, mediaRoute, published,
   rootRoute, pageRoute, ui, homepage, workflow, headers
 ] = await Promise.all([
   read("cloudflare/migrations/0005_studio_foundation.sql"),
   read("cloudflare/migrations/0006_studio_review_versions.sql"),
   read("cloudflare/migrations/0006_studio_review_versions.sql"),
+  read("cloudflare/migrations/0007_website_scope_templates.sql"),
   read("functions/_lib/studio.js"),
   read("functions/api/studio/[[path]].js"),
   read("functions/api/nexora/[[path]].js"),
@@ -31,6 +32,11 @@ assert.match(foundation, /approval_review_id TEXT NOT NULL REFERENCES studio_rev
 assert.match(foundation, /json_valid\(site_document_json\)/);
 assert.match(reviewMigration, /ALTER TABLE studio_reviews ADD COLUMN version_id TEXT/);
 assert.match(reviewMigration, /idx_studio_reviews_version/);
+assert.match(scopeMigration, /package_type/);
+assert.match(scopeMigration, /package_price_inr/);
+assert.match(scopeMigration, /website_scope_json/);
+assert.match(scopeMigration, /template_options_json/);
+assert.match(scopeMigration, /selected_template_id/);
 assert.match(auth, /Cf-Access-Jwt-Assertion/);
 assert.match(auth, /crypto\.subtle\.verify/);
 assert.match(auth, /STUDIO_ACCESS_TEAM_DOMAIN/);
@@ -46,6 +52,10 @@ assert.match(api, /declaredBytes > 5 \* 1024 \* 1024 \+ 65536/);
 assert.match(api, /review\.version_id !== latest\.id/);
 assert.match(api, /requireRole\(user, \["owner"\]\)/);
 assert.match(api, /review\.version_id/);
+assert.match(api, /scanWebsiteScope/);
+assert.match(api, /generateWebsiteTemplates/);
+assert.match(api, /select-template/);
+assert.match(api, /Choose a website template before submitting/);
 assert.match(api, /status = 'published'/);
 assert.match(nexora, /requireRole\(user, STAFF_ROLES\)/);
 assert.match(nexora, /LEADS_DB/);
@@ -66,7 +76,11 @@ assert.match(published, /document\.pages\.find/);
 assert.doesNotMatch(published, /eval\s*\(|new Function\s*\(/);
 assert.match(rootRoute, /renderPublishedSite/);
 assert.match(pageRoute, /params\.page/);
-assert.match(ui, /Generate with Nexora AI/);
+assert.match(ui, /Scan requirements & generate 3 templates/);
+assert.match(ui, /Generate templates/);
+assert.match(ui, /template-choice-grid/);
+assert.match(ui, /₹20,000/);
+assert.match(ui, /₹10,000/);
 assert.match(ui, /review-decision/);
 assert.match(ui, /Lead command|lead-results/);
 assert.match(ui, /AI Sales Copilot/);
@@ -77,6 +91,9 @@ assert.match(ui, /async function publishProject/);
 assert.match(ui, /imageAssetId/);
 assert.match(homepage, /NEXORA 2\.0 \/ ONE CONNECTED WORKSPACE/);
 assert.match(homepage, /href="\/studio\//);
+assert.match(homepage, /₹10,000/);
+assert.match(homepage, /₹20,000/);
+assert.match(homepage, /advisor-result-price/);
 assert.match(homepage, /id="project-inquiry"/, "existing contact form remains present");
 assert.match(homepage, /nexora-chatbot\.js/, "existing public chatbot script remains present");
 assert.match(workflow, /tests\/nexora-studio-app-smoke\.mjs/);
