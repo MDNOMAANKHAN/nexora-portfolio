@@ -124,6 +124,8 @@ if (inquiryForm) {
   const includes = document.getElementById('advisor-result-includes');
   const enquiryType = document.getElementById('inquiry-type');
   const enquiryDetails = document.getElementById('inquiry-details');
+  const resultPrice = document.getElementById('advisor-result-price');
+  const resultPackage = document.getElementById('advisor-result-package');
 
   const recommendations = {
     website: {
@@ -170,17 +172,24 @@ if (inquiryForm) {
     [business, goal, complexity].forEach(field => field.setAttribute('aria-invalid', 'false'));
 
     let key = 'website';
-    if (goal.value === 'redesign') key = 'redesign';
-    else if (goal.value === 'booking') key = 'booking';
-    else if (goal.value === 'operations' || complexity.value === 'workflow' || complexity.value === 'interactive') key = 'application';
-    else if (goal.value === 'leads' || goal.value === 'commerce' || (goal.value === 'presence' && business.value !== 'other')) key = 'growth';
-    if (complexity.value === 'simple' && ['presence', 'leads', 'commerce'].includes(goal.value) && goal.value !== 'leads') key = 'website';
+    if (goal.value === 'booking') key = 'booking';
+    else if (goal.value === 'operations' || complexity.value === 'workflow') key = 'application';
+    else if (goal.value === 'commerce' && complexity.value !== 'simple') key = 'application';
+    else if (complexity.value === 'interactive' && ['leads', 'commerce'].includes(goal.value)) key = 'application';
+    else if (goal.value === 'redesign') key = 'redesign';
+    else if (goal.value === 'leads' || (goal.value === 'commerce' && complexity.value === 'simple') || (goal.value === 'presence' && business.value !== 'other')) key = 'growth';
+    if (complexity.value === 'simple' && ['presence', 'leads', 'commerce', 'redesign'].includes(goal.value) && goal.value !== 'leads') key = goal.value === 'redesign' ? 'redesign' : 'website';
 
     const item = recommendations[key];
+    const dynamicPackage = key === 'application' || key === 'booking';
+    const packagePrice = dynamicPackage ? '₹20,000' : '₹10,000';
+    const packageName = dynamicPackage ? 'Dynamic Website' : 'Static Website';
     const businessLabel = business.options[business.selectedIndex].text;
     const goalLabel = goal.options[goal.selectedIndex].text;
     title.textContent = item.title;
     summary.textContent = item.summary;
+    if (resultPrice) resultPrice.textContent = packagePrice;
+    if (resultPackage) resultPackage.textContent = packageName + ' · one-time website build';
     reasons.replaceChildren(...item.reasons.map(text => {
       const li = document.createElement('li'); li.textContent = text; return li;
     }));
@@ -188,7 +197,7 @@ if (inquiryForm) {
       const li = document.createElement('li'); li.textContent = text; return li;
     }));
     const enquiryValue = key === 'booking' ? 'Booking or management system' : key === 'application' ? 'Custom web application' : key === 'redesign' ? 'Website redesign' : 'Business website';
-    const detailsText = 'Smart project advisor starting point: ' + item.title + '. Business type: ' + businessLabel + '. Main goal: ' + goalLabel + '. Preferred complexity: ' + complexity.options[complexity.selectedIndex].text + '. Suggested direction: ' + item.summary;
+    const detailsText = 'Nexora website scope scanner recommendation: ' + item.title + '. Package: ' + packageName + '. Package price: ' + packagePrice + '. Business type: ' + businessLabel + '. Main goal: ' + goalLabel + '. Preferred complexity: ' + complexity.options[complexity.selectedIndex].text + '. Suggested direction: ' + item.summary;
     contact.dataset.project = enquiryValue;
     contact.dataset.details = detailsText;
     result.hidden = false;
