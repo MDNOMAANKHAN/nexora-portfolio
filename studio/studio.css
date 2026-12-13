@@ -35,3 +35,38 @@
 .package-summary{margin-top:14px}
 @media(max-width:1100px){.template-choice-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.template-choice-grid{grid-template-columns:1fr}.template-choice-card>p{min-height:0}.scope-feature-grid{grid-template-columns:1fr}.scope-scan-card{align-items:flex-start;flex-direction:column}.scope-price{text-align:left}.template-preview{height:300px}}
+
+/* Customer-facing Nexora flow stays on the main Nexora website and uses its brand system. */
+.customer-shell{min-height:100vh;background:radial-gradient(ellipse at 50% -25%,#12345a 0,transparent 48%),#060b14;color:#f4f7fc}
+.customer-header{height:78px;padding:0 clamp(18px,5.5vw,80px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid rgba(160,185,220,.16);background:rgba(6,11,20,.92);backdrop-filter:blur(16px)}
+.customer-brand{display:flex;align-items:center;gap:11px;color:#f4f7fc;text-decoration:none}
+.customer-brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(140deg,#12c8f4,#0755dc);font:700 23px var(--display);letter-spacing:-.1em;color:#061326}
+.customer-brand-mark span{color:#061326}
+.customer-brand strong,.customer-brand small{display:block;line-height:1}
+.customer-brand strong{font:700 16px var(--display);letter-spacing:.08em}
+.customer-brand small{font-size:8px;letter-spacing:.24em;margin-top:6px;color:#a8bad2}
+.customer-nav{display:flex;align-items:center;gap:13px}
+.customer-support{display:inline-flex;align-items:center;gap:8px;color:#9db1cc;font-size:11px;margin-right:7px}
+.customer-support i{width:7px;height:7px;border-radius:50%;background:#16c9f5;box-shadow:0 0 12px #16c9f5}
+.customer-nav .btn-secondary{font-size:11px}
+.customer-nav .logout{padding:9px 3px;color:#a8bad2}
+.customer-main{max-width:1120px;margin:0 auto;padding:48px clamp(18px,4vw,48px) 80px}
+.customer-welcome{max-width:780px;margin:0 auto 30px;text-align:center}
+.customer-welcome h1{font:600 clamp(34px,5vw,54px)/1.06 var(--display);letter-spacing:-.05em;margin:15px 0}
+.customer-welcome p{max-width:650px;margin:0 auto;color:#9cabc0;font-size:14px;line-height:1.8}
+.customer-mode-switch{display:flex;gap:10px;justify-content:center;margin:0 auto 16px}
+.customer-mode-button{border:1px solid rgba(160,185,220,.2);border-radius:9px;padding:11px 18px;background:rgba(11,20,35,.86);color:#aebed3;font-size:12px;font-weight:700}
+.customer-mode-button.active{border-color:#1677ff;background:linear-gradient(100deg,#0c3b74,#0c2b54);color:#fff;box-shadow:0 8px 26px rgba(0,92,255,.16)}
+.customer-start-panel,.customer-main .scope-form{max-width:900px;margin-left:auto;margin-right:auto}
+.customer-main [data-start-panel][hidden]{display:none!important}
+.customer-main .scope-form{margin-top:0}
+.customer-main .toolbar{justify-content:center;text-align:center}
+@media(max-width:720px){
+ .customer-header{height:auto;min-height:70px;padding:12px 16px;align-items:flex-start}
+ .customer-nav{gap:8px;flex-wrap:wrap;justify-content:flex-end}
+ .customer-support{display:none}
+ .customer-nav .btn-secondary{padding:8px 10px}
+ .customer-main{padding-top:32px}
+ .customer-mode-switch{display:grid;grid-template-columns:1fr 1fr}
+ .customer-mode-button{padding:12px 8px}
+}
