@@ -104,6 +104,7 @@ async function generateWebsiteTemplates(env, body) {
     "Main goal: " + goal,
     "Requested features: " + features.join(", "),
     "Package type: " + packageType + " (₹" + packagePriceInr + ")",
+    "Customer feedback on the previous designs: " + clean(body.feedback, 900),
     "Business brief: " + description
   ].join("\n");
   const result = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
@@ -352,7 +353,8 @@ export async function onRequest(context) {
       const templateOptions = await generateWebsiteTemplates(env, {
         businessName: project.business_name,
         industry: project.industry,
-        scope
+        scope,
+        feedback: body.feedback
       });
       const now = new Date().toISOString();
       await env.STUDIO_DB.prepare(
