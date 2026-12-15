@@ -170,3 +170,12 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 .is-scrolling .scroll-progress:after{opacity:1;animation:nexora-scroll-shimmer .8s linear infinite}
 @keyframes nexora-scroll-shimmer{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){.scroll-progress:after{animation:none!important}.is-scrolling .scroll-progress{height:2px}}
+
+
+/* Intro resource links: separate, aligned cards instead of one crowded inline sentence. */
+.intro-research-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;margin:22px 0 0}
+.intro-research-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:58px;padding:13px 15px;border:1px solid rgba(121,181,244,.2);border-radius:12px;background:linear-gradient(135deg,rgba(12,31,56,.72),rgba(5,15,29,.62));color:#b8cce4;font-size:10px;font-weight:600;line-height:1.55;text-decoration:none;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.intro-research-links a span{flex:0 0 auto;color:var(--cyan,#16c9f5);font-size:14px}
+.intro-research-links a:hover{border-color:rgba(68,185,255,.58);background:linear-gradient(135deg,rgba(15,53,91,.86),rgba(6,22,42,.78));color:#fff;transform:translateY(-2px)}
+@media(max-width:760px){.intro-research-links{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:18px}.intro-research-links a{min-height:50px;padding:12px 14px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.intro-research-links a{transition:none}}
