@@ -1,0 +1,101 @@
+/*
+ * Nexora premium scroll motion.
+ * Adapted from the CSS Scroll Reveal effect in:
+ * https://github.com/jaydickinson/free-gsap-effects
+ * MIT license: see THIRD_PARTY_LICENSES.md
+ *
+ * Progressive enhancement: unsupported browsers and reduced-motion users
+ * receive the fully visible, settled page. No external runtime is required.
+ */
+:root {
+  --nx-reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Native scroll-driven reveals: no JavaScript, observers or CDN dependency. */
+.intro-content,
+.track-record,
+.recommendation-shell,
+.section-heading,
+.project-grid,
+.case-grid,
+.service-list,
+.process-grid,
+.success-stories-shell,
+.trust-grid,
+.faq-list,
+.enquiry-shell {
+  animation: nx-premium-reveal auto var(--nx-reveal-ease) both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+  will-change: opacity, transform;
+}
+
+/* Avoid leaving the last sections partly faded when the page runs out of scroll. */
+.faq-list { animation-range: entry 0% cover 24%; }
+.enquiry-shell { animation-range: entry 0% entry 90%; }
+
+/* Soft, non-distracting stagger for grouped content. */
+.project-grid,
+.case-grid,
+.process-grid,
+.trust-grid {
+  animation-range: entry 0% cover 26%;
+}
+
+@keyframes nx-premium-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Browsers without scroll-driven animation keep all content visible. */
+@supports not (animation-timeline: view()) {
+  .intro-content,
+  .track-record,
+  .recommendation-shell,
+  .section-heading,
+  .project-grid,
+  .case-grid,
+  .service-list,
+  .process-grid,
+  .success-stories-shell,
+  .trust-grid,
+  .faq-list,
+  .enquiry-shell {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+/* Accessibility: no scroll-linked motion when reduced motion is requested. */
+@media (prefers-reduced-motion: reduce) {
+  .intro-content,
+  .track-record,
+  .recommendation-shell,
+  .section-heading,
+  .project-grid,
+  .case-grid,
+  .service-list,
+  .process-grid,
+  .success-stories-shell,
+  .trust-grid,
+  .faq-list,
+  .enquiry-shell {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
