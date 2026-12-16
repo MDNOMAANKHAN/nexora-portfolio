@@ -92,3 +92,26 @@ Record each contact, date, page pitched, response, editorial decision, published
 - No exact-match anchor-text demands. Let editors choose natural wording.
 - Do not submit the same article to multiple sites as duplicate content.
 - Do not describe a guest post as accepted or published until the editor confirms it.
+
+
+## Copy-ready profile text
+
+### LinkedIn — founder headline
+Founder, Nexora Technologies | Business Websites & Custom Web Applications | Hyderabad, India
+
+### LinkedIn — About
+I’m MD Nomaan Khan, founder of Nexora Technologies, a founder-led digital solutions business based in Hyderabad, Telangana, India. I work on business websites and custom web applications for small and local businesses. My focus is on understanding the workflow first, agreeing a clear scope, and building practical digital tools such as business websites, admin dashboards, customer portals and booking workflows.
+
+Website: https://nexoratechnologies.website/
+
+### GitHub — profile bio
+Founder at Nexora Technologies · Building business websites and custom web applications · Hyderabad, India
+
+### DEV Community — author bio
+MD Nomaan Khan is the founder of Nexora Technologies in Hyderabad, India. He writes practical notes about web development, secure enquiry workflows, business dashboards and application planning.
+
+### Hashnode — publication description
+Practical technology guides for small businesses and builders: website planning, secure web forms, custom dashboards, booking workflows and responsible application development. Published by Nexora Technologies, Hyderabad, India.
+
+### Hyderabad Tech Community — member introduction
+Hi, I’m MD Nomaan Khan, founder of Nexora Technologies in Hyderabad. I’m interested in web development, application security, cloud and practical software for small businesses. I’m here to learn from the community, share useful implementation notes and collaborate on technical discussions.
