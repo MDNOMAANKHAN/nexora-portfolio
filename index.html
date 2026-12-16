@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="nexora-glass.css">
   <link rel="stylesheet" href="nexora-premium-motion.css">
   <link rel="stylesheet" href="nexora-brand-experience.css">
+  <link rel="stylesheet" href="nexora-project-planner.css">
 </head>
 <body>
   <div class="announcement"><span class="pulse"></span> WEBSITES & WEB APPLICATIONS FOR LOCAL BUSINESSES <span class="announcement-right">HYDERABAD · INDIA</span></div>
@@ -141,6 +142,54 @@
             <div class="recommendation-includes"><strong>A practical starting scope</strong><ul id="advisor-result-includes"></ul></div>
             <a class="recommendation-next" id="advisor-contact" href="#contact">Discuss this recommendation <span>↗</span></a>
             <button class="recommendation-reset" id="advisor-reset" type="button">Change my answers</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nx-planner section-wrap" id="project-planner" aria-labelledby="nx-planner-heading">
+      <div class="nx-planner-shell">
+        <div class="nx-planner-intro">
+          <span class="nx-overline">NEXORA / PROJECT BRIEF BUILDER</span>
+          <h2 id="nx-planner-heading">Turn your idea into<br><span>a clear starting brief.</span></h2>
+          <p>Choose what you are planning and what you want to improve. Nexora will shape your answers into a short project brief you can review before contacting us.</p>
+          <div class="nx-planner-note"><span aria-hidden="true">✳</span><span><strong>No automated quote. No pressure.</strong>Your choices stay in this browser and are only added to the enquiry form when you choose to use the brief.</span></div>
+        </div>
+        <div class="nx-planner-controls">
+          <fieldset class="nx-planner-field">
+            <legend>01 / What are you planning?</legend>
+            <div class="nx-planner-choices" role="group" aria-label="Choose a project type">
+              <button class="nx-planner-choice" type="button" data-planner-choice="website" aria-pressed="false"><span class="nx-choice-mark" aria-hidden="true">01</span>Business website</button>
+              <button class="nx-planner-choice" type="button" data-planner-choice="application" aria-pressed="false"><span class="nx-choice-mark" aria-hidden="true">02</span>Custom web application</button>
+              <button class="nx-planner-choice" type="button" data-planner-choice="automation" aria-pressed="false"><span class="nx-choice-mark" aria-hidden="true">03</span>Workflow automation</button>
+              <button class="nx-planner-choice" type="button" data-planner-choice="redesign" aria-pressed="false"><span class="nx-choice-mark" aria-hidden="true">04</span>Website redesign</button>
+            </div>
+          </fieldset>
+          <fieldset class="nx-planner-field">
+            <legend>02 / What should improve?</legend>
+            <div class="nx-planner-outcomes">
+              <label class="nx-planner-outcome"><input type="checkbox" data-planner-outcome value="More customer enquiries">More customer enquiries</label>
+              <label class="nx-planner-outcome"><input type="checkbox" data-planner-outcome value="Online bookings">Online bookings</label>
+              <label class="nx-planner-outcome"><input type="checkbox" data-planner-outcome value="Less repetitive admin">Less repetitive admin</label>
+              <label class="nx-planner-outcome"><input type="checkbox" data-planner-outcome value="Customer or staff portal">Customer or staff portal</label>
+            </div>
+          </fieldset>
+          <div class="nx-planner-field">
+            <label class="nx-planner-field-label" for="nx-planner-stage">03 / Where is your business today?</label>
+            <select class="nx-planner-stage" id="nx-planner-stage">
+              <option value="">Not decided yet</option>
+              <option value="starting">Starting a new business or idea</option>
+              <option value="growing">Growing an existing business</option>
+              <option value="established">Established business improving its systems</option>
+            </select>
+          </div>
+          <div class="nx-planner-preview" aria-live="polite" aria-atomic="true">
+            <span class="nx-planner-preview-label">YOUR PROJECT STARTING POINT</span>
+            <h3 id="nx-planner-title">Choose a project type</h3>
+            <p id="nx-planner-summary">Select the closest starting point. Your brief will update here as you make choices.</p>
+            <div class="nx-planner-tags" id="nx-planner-tags"></div>
+            <button class="nx-planner-use" id="nx-planner-use" type="button" disabled>Use this in my enquiry ↗</button>
+            <small>Your answers are not sent automatically. You can review and edit the enquiry before opening WhatsApp.</small>
           </div>
         </div>
       </div>
@@ -360,6 +409,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="nexora-gsap-motion.js" defer></script>
   <script src="nexora-brand-interactions.js" defer></script>
+  <script src="nexora-project-planner.js" defer></script>
   <script src="nexora-chatbot.js" defer></script>
 
   <a class="nexora-whatsapp-float" href="https://wa.me/917330804540?text=Hi%20Nexora%20Technologies%2C%20I%27m%20interested%20in%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Nexora Technologies on WhatsApp">
