@@ -38,7 +38,7 @@ The homepage now uses these assets in the service map, solution cards, service l
 ### 4. 21st.dev Magic MCP — component discovery and generation workflow
 Source: https://github.com/21st-dev/magic-mcp (ISC)
 
-The repository is now a compatibility proxy for the hosted 21st MCP. It is a development-time MCP service, not a website UI dependency. It can search component references and, when the connected account has AI generation access, generate and iterate UI. It requires OAuth or a user-provided 21st.dev API key. No key or secret is committed to this repository or browser code.
+The repository is now a compatibility proxy for the hosted 21st MCP. It is a development-time MCP service, not a website UI dependency. It can search component references and, when the connected account has AI generation access, generate and iterate UI. It requires OAuth or a user-provided 21st.dev API key. A project-level `.mcp.json` now points to the hosted endpoint so a compatible coding client can initiate OAuth; no key or secret is committed to this repository or browser code.
 
 Use the current setup guide at https://21st.dev/mcp. The 21st MCP connection should be used by the coding environment when building future Nexora components, then review and adapt the generated code to this site's static architecture.
 
