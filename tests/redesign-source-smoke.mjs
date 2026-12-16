@@ -10,7 +10,9 @@ const appScript = read('../script.js');
 const security = read('../vercel.json');
 const plannerCss = read('../nexora-project-planner.css');
 const plannerJs = read('../nexora-project-planner.js');
+const designSystem = read('../nexora-design-system.css');
 assert.match(html, /href="nexora-project-planner\.css"/, 'homepage must load the project planner styles');
+assert.match(html, /href="nexora-design-system\.css"/, 'homepage must load the Nexora design-system refinement');
 assert.match(html, /src="nexora-project-planner\.js" defer/, 'homepage must load the project planner script');
 assert.match(html, /id="project-planner"/, 'homepage must include the interactive project brief builder');
 assert.match(html, /data-planner-choice="website"/, 'planner must offer a business website project type');
@@ -32,10 +34,24 @@ assert.match(glass, /prefers-reduced-motion/, 'glass interactions must respect r
 assert.equal((glass.match(/\{/g) || []).length, (glass.match(/\}/g) || []).length, 'glass stylesheet braces must be balanced');
 
 assert.match(html, /src="nexora-motion\.js"/, 'homepage must load the motion script');
-assert.match(html, /<div class="hero-console" aria-hidden="true">/, 'decorative systems ribbon must be hidden from assistive technology');
+assert.match(html, /class="hero-art nx-hero-system"/, 'hero must present the Nexora service map');
+assert.match(html, /class="nx-system-map"/, 'hero service map must be rendered as structured content');
+assert.match(html, /Business website/, 'service map must describe the business website offer');
+assert.match(html, /Custom application/, 'service map must describe custom applications');
+assert.match(html, /Workflow automation/, 'service map must describe workflow automation');
+assert.doesNotMatch(html, /class="orbit orbit-one"|class="float-card card-web"/, 'generic orbit and floating-card hero decoration must be removed');
+assert.match(designSystem, /\.nx-system-map/, 'design system must style the new service map');
+assert.match(designSystem, /overflow-x:\s*clip/, 'design system must prevent horizontal overflow without hiding content');
+assert.match(designSystem, /:focus-visible/, 'design system must preserve keyboard focus visibility');
+assert.match(designSystem, /prefers-reduced-motion:\s*reduce/, 'design system must respect reduced motion');
+for (const icon of ['monitor.svg', 'code.svg', 'workflow.svg', 'bot.svg', 'arrow-up-right.svg', 'shield-check.svg']) {
+  assert.ok(existsSync(new URL('../assets/icons/hairline/' + icon, import.meta.url)), 'Hairline icon ' + icon + ' must exist');
+}
+assert.match(html, /assets\/icons\/hairline\/monitor\.svg/, 'homepage must use actual Hairline SVG assets');
+assert.match(html, /assets\/icons\/hairline\/workflow\.svg/, 'homepage must use actual Hairline workflow icon');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'animations must respect reduced-motion preferences');
-assert.match(css, /@keyframes orbit-spin/, 'orbital motion must be present');
-assert.match(css, /\.hero-console/, 'hero systems ribbon must be styled');
+assert.match(css, /@media\(max-width:900px\)/, 'site must retain responsive tablet layout');
+assert.match(css, /\.nx-system-map/, 'new hero service map must be styled');
 assert.match(motion, /prefers-reduced-motion/, 'motion script must respect reduced-motion preferences');
 assert.match(motion, /requestAnimationFrame/, 'scroll progress must be frame-throttled');
 assert.match(motion, /pointermove/, 'pointer interactions must be implemented');
@@ -73,4 +89,4 @@ for (const path of [
 assert.match(security, /Content-Security-Policy/, 'existing CSP response header must remain');
 assert.match(security, /script-src 'self'/, 'script policy must remain same-origin');
 
-console.log('Nexora redesign source smoke passed: motion, reduced-motion, enquiry requirements, business details, SEO, legal pages and security config.');
+console.log('Nexora source smoke passed: source-informed service map, Hairline SVG assets, responsive design, motion, enquiry requirements, SEO, legal pages and security config.');
