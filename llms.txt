@@ -48,3 +48,7 @@
 - [Terms and conditions](https://nexoratechnologies.website/terms-and-conditions)
 - [XML sitemap](https://nexoratechnologies.website/sitemap.xml)
 - [Robots.txt](https://nexoratechnologies.website/robots.txt)
+
+## Digital visibility and editorial resources
+- [Small business digital visibility guide](https://nexoratechnologies.website/resources/digital-visibility-guide/): practical guidance on helpful content, local trust, reviews, natural links and ethical digital PR.
+- [Media and editorial contributions](https://nexoratechnologies.website/media/): verified company facts, suggested contribution topics and editorial standards for publishers and collaborators.
