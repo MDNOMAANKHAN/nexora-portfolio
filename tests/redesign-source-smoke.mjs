@@ -8,6 +8,21 @@ const glass = read('../nexora-glass.css');
 const motion = read('../nexora-motion.js');
 const appScript = read('../script.js');
 const security = read('../vercel.json');
+const plannerCss = read('../nexora-project-planner.css');
+const plannerJs = read('../nexora-project-planner.js');
+assert.match(html, /href="nexora-project-planner\.css"/, 'homepage must load the project planner styles');
+assert.match(html, /src="nexora-project-planner\.js" defer/, 'homepage must load the project planner script');
+assert.match(html, /id="project-planner"/, 'homepage must include the interactive project brief builder');
+assert.match(html, /data-planner-choice="website"/, 'planner must offer a business website project type');
+assert.match(html, /data-planner-choice="application"/, 'planner must offer a custom application project type');
+assert.match(html, /data-planner-outcome/, 'planner must allow visitors to choose business outcomes');
+assert.match(plannerJs, /#inquiry-type/, 'planner must reuse the existing project enquiry field');
+assert.match(plannerJs, /#inquiry-details/, 'planner must reuse the existing enquiry details field');
+assert.match(plannerJs, /Project brief from the Nexora planner:/, 'planner must label the generated brief clearly');
+assert.match(plannerJs, /prefers-reduced-motion/, 'planner navigation must respect reduced-motion preferences');
+assert.match(plannerCss, /@media\(max-width:560px\)/, 'planner must have a mobile layout');
+assert.match(plannerCss, /focus-visible/, 'planner controls must have visible keyboard focus styles');
+
 
 assert.match(html, /href="nexora-redesign\.css"/, 'homepage must load the redesign stylesheet');
 assert.match(html, /href="nexora-glass\.css"/, 'homepage must load the iOS-inspired glass layer');
