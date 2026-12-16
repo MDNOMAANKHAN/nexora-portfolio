@@ -1,0 +1,26 @@
+{
+  "name": "Nexora Technologies",
+  "baseUrl": "https://nexoratechnologies.website/",
+  "sitemapUrl": "https://nexoratechnologies.website/sitemap.xml",
+  "market": "Hyderabad, Telangana, India",
+  "language": "English",
+  "primaryTopics": [
+    "website development Hyderabad",
+    "custom web application development",
+    "business websites",
+    "small business software solutions"
+  ],
+  "intendedAudience": "Hyderabad and Indian small businesses evaluating website and custom software services",
+  "expectedNoindexPaths": [],
+  "canonicalPolicy": "Use one canonical URL per intended indexable page. Verify sitemap submission directly in Search Console; a missing connector row is not proof that the sitemap is absent.",
+  "contentRules": [
+    "Never invent clients, testimonials, case-study outcomes, awards, certifications, prices, guarantees, legal status or delivery commitments.",
+    "Clearly distinguish published services from concepts, demos and planned capabilities.",
+    "Use accurate Hyderabad/local-service claims only where the business can substantiate them.",
+    "Avoid near-duplicate city/service landing pages and generic AI-generated blog posts."
+  ],
+  "backlinkPolicy": [
+    "Prioritize relevant Hyderabad business communities, credible local publications, partners and genuinely useful resources.",
+    "No paid links, link exchanges, automated submissions or mass outreach."
+  ]
+}\n
