@@ -51,7 +51,7 @@ assert.match(html, /assets\/icons\/hairline\/monitor\.svg/, 'homepage must use a
 assert.match(html, /assets\/icons\/hairline\/workflow\.svg/, 'homepage must use actual Hairline workflow icon');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'animations must respect reduced-motion preferences');
 assert.match(css, /@media\(max-width:900px\)/, 'site must retain responsive tablet layout');
-assert.match(css, /\.nx-system-map/, 'new hero service map must be styled');
+assert.match(designSystem, /\.nx-system-map/, 'new hero service map must be styled');
 assert.match(motion, /prefers-reduced-motion/, 'motion script must respect reduced-motion preferences');
 assert.match(motion, /requestAnimationFrame/, 'scroll progress must be frame-throttled');
 assert.match(motion, /pointermove/, 'pointer interactions must be implemented');
