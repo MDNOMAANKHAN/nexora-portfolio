@@ -1,6 +1,8 @@
 name: Weekly SEO Agent Audit
 
 on:
+  push:
+    branches: ["seo-agent/**"]
   workflow_dispatch:
     inputs:
       max_pages:
