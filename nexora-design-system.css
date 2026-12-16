@@ -1,0 +1,225 @@
+/*
+ * Nexora design system refinement.
+ * Original styling informed by the design principles in Hallmark and Unslop.
+ * Icons are not bulk-imported: the current site is static HTML/CSS/JS, so existing
+ * accessible inline SVGs remain the lightest compatible choice.
+ */
+:root {
+  --nx-ink-950: #050c17;
+  --nx-ink-900: #081426;
+  --nx-ink-850: #0b1a2d;
+  --nx-ink-800: #10233a;
+  --nx-line-soft: rgba(160, 190, 222, .14);
+  --nx-line-strong: rgba(117, 191, 226, .30);
+  --nx-text-primary: #f2f7fc;
+  --nx-text-secondary: #a7b7ca;
+  --nx-text-tertiary: #7f94ad;
+  --nx-accent: #68d9ed;
+  --nx-accent-strong: #36b9d8;
+  --nx-content-width: 1320px;
+  --nx-radius-card: 14px;
+  --nx-shadow-card: 0 18px 48px rgba(0, 0, 0, .20);
+}
+
+html { scroll-padding-top: 100px; }
+body {
+  color: var(--nx-text-primary);
+  background-color: var(--nx-ink-950);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { color: #03101c; background: #83e7f4; }
+a { text-underline-offset: .22em; }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 2px solid #83e7f4; outline-offset: 3px; }
+
+.announcement {
+  min-height: 34px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: #07111f;
+  color: #b7c7d9;
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+.site-header {
+  height: 78px;
+  background: rgba(5, 13, 25, .96);
+  border-bottom: 1px solid var(--nx-line-soft);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(12px);
+}
+.brand-mark { border-radius: 9px; }
+.brand-copy strong { letter-spacing: .045em; }
+.nav { color: #b7c6d8; }
+.nav a:not(.nav-cta):hover { color: #fff; }
+.nav-cta {
+  border-radius: 7px;
+  border-color: rgba(104, 217, 237, .42);
+  background: rgba(34, 141, 170, .12);
+  box-shadow: none;
+}
+.nav-cta:hover { box-shadow: 0 8px 22px rgba(17, 158, 192, .12); }
+
+.section-wrap {
+  width: 100%;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero {
+  min-height: 700px;
+  padding-top: clamp(62px, 7vw, 96px);
+  padding-bottom: clamp(48px, 6vw, 76px);
+}
+.hero-content { max-width: 690px; }
+.hero h1 {
+  max-width: 760px;
+  font-size: clamp(42px, 5.2vw, 70px);
+  line-height: 1.045;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.hero-copy {
+  max-width: 570px;
+  color: #afbed0;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.82;
+}
+.hero .eyebrow, .section-kicker {
+  color: #8edce9;
+  letter-spacing: .15em;
+  font-size: 9px;
+}
+.hero-proof {
+  border-left: 1px solid rgba(104, 217, 237, .42);
+  padding-left: 14px;
+}
+.hero-proof strong { color: #e7f3fb; }
+.hero-proof small { color: var(--nx-text-tertiary); }
+.hero-art { filter: saturate(.88); }
+.hero-console, .float-card {
+  box-shadow: 0 22px 64px rgba(0, 0, 0, .34);
+}
+.hero-bottom { border-top-color: var(--nx-line-soft); }
+
+.section-heading {
+  max-width: 790px;
+  margin-bottom: 34px;
+}
+.section-heading h2,
+.intro h2,
+.trust-heading h2,
+.faq-intro h2,
+.contact h2 {
+  letter-spacing: -.052em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.section-heading p,
+.intro p,
+.faq-intro p {
+  color: var(--nx-text-secondary);
+  line-height: 1.8;
+}
+.package-card,
+.solution-card,
+.project-card,
+.case-card,
+.service-row,
+.process-grid > *,
+.trust-grid > *,
+.enquiry-contact-card,
+.enquiry-form-card {
+  border-color: var(--nx-line-soft);
+  box-shadow: none;
+}
+.package-card,
+.solution-card,
+.project-card,
+.case-card {
+  border-radius: var(--nx-radius-card);
+  background: linear-gradient(155deg, rgba(15, 34, 56, .92), rgba(8, 20, 35, .96));
+  transition: border-color .22s ease, background .22s ease, transform .22s ease;
+}
+.package-card:hover,
+.solution-card:hover,
+.project-card:hover,
+.case-card:hover {
+  border-color: var(--nx-line-strong);
+  background: linear-gradient(155deg, rgba(18, 43, 68, .96), rgba(9, 24, 41, .98));
+  transform: translateY(-3px);
+}
+.package-card h3,
+.solution-card h3,
+.project-card h3,
+.case-card h3 { letter-spacing: -.025em; }
+.solution-label, .case-tag { letter-spacing: .1em; }
+.service-row {
+  border-bottom-color: var(--nx-line-soft);
+  background: transparent;
+}
+.service-row:hover { background: rgba(13, 37, 59, .45); }
+.process-grid > * {
+  border-radius: 12px;
+  background: rgba(11, 27, 46, .62);
+}
+.trust-grid > * {
+  border-radius: 12px;
+  background: rgba(11, 27, 46, .62);
+}
+.faq-list details, .faq-list > * {
+  border-color: var(--nx-line-soft);
+}
+.contact { isolation: isolate; }
+.enquiry-contact-card, .enquiry-form-card {
+  border-radius: 14px;
+  background: linear-gradient(150deg, rgba(13, 31, 51, .94), rgba(7, 18, 32, .98));
+}
+.enquiry-form-card input,
+.enquiry-form-card select,
+.enquiry-form-card textarea {
+  border-color: rgba(153, 183, 215, .24);
+  background: #081626;
+  color: #f1f7fc;
+}
+.enquiry-form-card input:focus,
+.enquiry-form-card select:focus,
+.enquiry-form-card textarea:focus {
+  border-color: rgba(104, 217, 237, .72);
+  box-shadow: 0 0 0 3px rgba(104, 217, 237, .10);
+}
+.button, .button-primary {
+  border-radius: 7px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.button-primary {
+  background: linear-gradient(105deg, #187fa9, #1769a8);
+  box-shadow: 0 8px 24px rgba(15, 121, 166, .16);
+}
+.button-primary:hover { box-shadow: 0 12px 28px rgba(15, 121, 166, .24); }
+footer { border-top-color: var(--nx-line-soft); }
+
+@media (max-width: 900px) {
+  .site-header { height: 72px; }
+  .hero { min-height: 0; }
+  .hero h1 { max-width: 650px; }
+}
+@media (max-width: 600px) {
+  .announcement { font-size: 8px; letter-spacing: .08em; }
+  .site-header { height: 66px; }
+  .hero { padding-top: 52px; padding-bottom: 42px; }
+  .hero h1 { font-size: clamp(37px, 10vw, 48px); letter-spacing: -.06em; }
+  .hero-copy { font-size: 14px; }
+  .section-heading { margin-bottom: 24px; }
+  .package-card, .solution-card, .project-card, .case-card { border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
