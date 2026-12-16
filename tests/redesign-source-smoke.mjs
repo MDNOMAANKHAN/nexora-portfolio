@@ -8,6 +8,8 @@ const glass = read('../nexora-glass.css');
 const motion = read('../nexora-motion.js');
 const appScript = read('../script.js');
 const security = read('../vercel.json');
+const plannerCss = read('../nexora-project-planner.css');
+const plannerJs = read('../nexora-project-planner.js');
 
 assert.match(html, /href="nexora-redesign\.css"/, 'homepage must load the redesign stylesheet');
 assert.match(html, /href="nexora-glass\.css"/, 'homepage must load the iOS-inspired glass layer');
