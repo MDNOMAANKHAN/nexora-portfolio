@@ -37,7 +37,7 @@ function cleanText(html) {
   return html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/&#\d+;/g, " ").replace(/\s+/g, " ").trim();
 }
 function attr(tag, name) {
-  const match = tag.match(new RegExp(name + '\\s*=\\s*["\\']([^"\\']*)["\\']', "i"));
+  const match = tag.match(new RegExp("\\b" + name + "\\s*=\\s*[\"']([^\"']*)[\"']", "i"));
   return match ? match[1].trim() : "";
 }
 function inspect(html, finalUrl, status, headers) {
