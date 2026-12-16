@@ -30,3 +30,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+GSAP and ScrollTrigger
+Source: https://github.com/greensock/GSAP
+Loaded from the pinned jsDelivr distribution: gsap@3.13.0.
+The GSAP Standard License and current usage terms are published by GreenSock:
+https://gsap.com/licensing/
