@@ -11,11 +11,6 @@
   --nx-reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-html,
-body {
-  overflow-x: clip;
-}
-
 /* Native scroll-driven reveals: no JavaScript, observers or CDN dependency. */
 .intro-content,
 .track-record,
@@ -37,7 +32,7 @@ body {
 
 /* Avoid leaving the last sections partly faded when the page runs out of scroll. */
 .faq-list { animation-range: entry 0% cover 24%; }
-.enquiry-shell { animation-range: entry 0% entry 90%; }
+.enquiry-shell { animation-range: entry 0% cover 20%; }
 
 /* Soft, non-distracting stagger for grouped content. */
 .project-grid,
