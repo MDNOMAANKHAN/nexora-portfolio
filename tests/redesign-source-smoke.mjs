@@ -50,6 +50,12 @@ assert.match(motionSuiteCss, /nx-shooting-star/, 'shooting-star animation must b
 assert.match(motionSuiteCss, /prefers-reduced-motion:\s*reduce/, 'motion suite must respect reduced motion');
 assert.match(motionSuiteJs, /nx-chat-launcher/, 'project prompt must hand off to the existing AI assistant');
 assert.match(motionSuiteJs, /IntersectionObserver/, 'motion suite must progressively reveal content');
+assert.match(motionSuiteCss, /nx-hero-left-in/, 'hero content must slide in from the left');
+assert.match(motionSuiteCss, /nx-hero-right-in/, 'hero visual must slide in from the right');
+assert.match(motionSuiteCss, /nx-icon-orbit/, 'orbiting icon accent must be present');
+assert.match(motionSuiteCss, /nx-scroll-column-a/, 'scrolling card columns must be present');
+assert.match(motionSuiteCss, /nx-layered-wave/, 'layered wave transition must be present');
+
 
 
 for (const [id, name] of [
