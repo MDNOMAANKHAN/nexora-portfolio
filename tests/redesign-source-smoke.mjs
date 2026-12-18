@@ -39,6 +39,18 @@ assert.match(css, /\.hero-console/, 'hero systems ribbon must be styled');
 assert.match(motion, /prefers-reduced-motion/, 'motion script must respect reduced-motion preferences');
 assert.match(motion, /requestAnimationFrame/, 'scroll progress must be frame-throttled');
 assert.match(motion, /pointermove/, 'pointer interactions must be implemented');
+const motionSuiteCss = read('../nexora-motion-suite.css');
+const motionSuiteJs = read('../nexora-motion-suite.js');
+assert.match(html, /href="nexora-motion-suite\\.css"/, 'homepage must load the motion suite stylesheet');
+assert.match(html, /src="nexora-motion-suite\\.js"/, 'homepage must load the motion suite script');
+assert.match(html, /id="nx-motion-heading"/, 'homepage must include the motion experience section');
+assert.match(html, /nx-prompt-form/, 'AI project prompt must be available');
+assert.match(motionSuiteCss, /nx-dashboard-rise/, 'dashboard rise animation must be present');
+assert.match(motionSuiteCss, /nx-shooting-star/, 'shooting-star animation must be present');
+assert.match(motionSuiteCss, /prefers-reduced-motion:\s*reduce/, 'motion suite must respect reduced motion');
+assert.match(motionSuiteJs, /nx-chat-launcher/, 'project prompt must hand off to the existing AI assistant');
+assert.match(motionSuiteJs, /IntersectionObserver/, 'motion suite must progressively reveal content');
+
 
 for (const [id, name] of [
   ['inquiry-name', 'name'],
