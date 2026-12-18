@@ -54,6 +54,16 @@ assert.match(motionSuiteCss, /nx-hero-left-in/, 'hero content must slide in from
 assert.match(motionSuiteCss, /nx-hero-right-in/, 'hero visual must slide in from the right');
 assert.match(motionSuiteCss, /nx-icon-orbit/, 'orbiting icon accent must be present');
 assert.match(motionSuiteCss, /nx-scroll-column-a/, 'scrolling card columns must be present');
+const faqSection = html.slice(html.indexOf('id="faq"'), html.indexOf('id="contact"'));
+assert.match(faqSection, /How is the project price decided/, 'FAQ must explain project pricing');
+assert.match(faqSection, /How long will the project take/, 'FAQ must explain timelines');
+assert.match(faqSection, /hosting and ongoing maintenance/i, 'FAQ must explain hosting and maintenance');
+assert.match(faqSection, /support is available after my project launches/i, 'FAQ must explain post-launch support');
+assert.match(faqSection, /build something specific to my business/i, 'FAQ must explain custom requirements');
+assert.match(html, /id="nx-final-cta-title"/, 'homepage must include the final business-growth CTA');
+assert.match(html, /Ready to grow your business\?/, 'final CTA must use the approved headline');
+assert.match(html, /href="#contact">Discuss your project/, 'final CTA must link to the enquiry form');
+
 assert.match(motionSuiteCss, /@media\\(max-width:760px\\)/, 'tablet navigation must collapse before desktop links become cramped');
 assert.match(motionSuiteCss, /background:linear-gradient\\(180deg,#081321 0%,#09182b 48%,#07111f 100%\\)/, 'motion section must match the existing Nexora navy palette');
 
