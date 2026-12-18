@@ -54,6 +54,9 @@ assert.match(motionSuiteCss, /nx-hero-left-in/, 'hero content must slide in from
 assert.match(motionSuiteCss, /nx-hero-right-in/, 'hero visual must slide in from the right');
 assert.match(motionSuiteCss, /nx-icon-orbit/, 'orbiting icon accent must be present');
 assert.match(motionSuiteCss, /nx-scroll-column-a/, 'scrolling card columns must be present');
+assert.match(motionSuiteCss, /@media\\(max-width:760px\\)/, 'tablet navigation must collapse before desktop links become cramped');
+assert.match(motionSuiteCss, /background:linear-gradient\\(180deg,#081321 0%,#09182b 48%,#07111f 100%\\)/, 'motion section must match the existing Nexora navy palette');
+
 assert.match(motionSuiteCss, /nx-layered-wave/, 'layered wave transition must be present');
 
 
