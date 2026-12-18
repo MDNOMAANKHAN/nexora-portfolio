@@ -107,3 +107,58 @@
 @keyframes nx-scroll-column-b{from{transform:translateY(10px)}to{transform:translateY(-30px)}}
 @supports not (animation-timeline:view()){.nx-motion-bottom .nx-motion-card{animation:none}}
 @media(prefers-reduced-motion:reduce){.nx-globe-card:after,.nx-motion-bottom .nx-motion-card{animation:none!important;transform:none!important}}
+
+/* Brand alignment pass: match the existing Nexora navy/royal-blue system. */
+.nx-motion-world{
+  background:linear-gradient(180deg,#081321 0%,#09182b 48%,#07111f 100%);
+  border-block-color:rgba(112,157,211,.16);
+}
+.nx-motion-world:before{
+  background-image:linear-gradient(rgba(80,126,185,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(80,126,185,.065) 1px,transparent 1px);
+}
+.nx-motion-world:after{
+  opacity:.2;
+  background:repeating-linear-gradient(115deg,transparent 0 110px,rgba(54,119,205,.12) 111px,transparent 113px 220px);
+}
+.nx-motion-orb{
+  background:radial-gradient(circle at 35% 35%,rgba(35,119,255,.24),rgba(17,71,143,.12) 44%,transparent 72%);
+}
+.nx-motion-card{
+  border-color:rgba(112,157,211,.2);
+  background:linear-gradient(145deg,rgba(13,31,54,.97),rgba(7,17,31,.99));
+  box-shadow:0 22px 70px rgba(0,0,0,.22);
+}
+.nx-dash-metric,.nx-dash-chart{
+  border-color:rgba(112,157,211,.16);
+  background:rgba(5,15,29,.62);
+}
+.nx-chart-bars{
+  background:repeating-linear-gradient(to bottom,transparent 0 26px,rgba(112,157,211,.09) 27px);
+}
+.nx-chart-bars i{background:linear-gradient(180deg,#73d8ff,#1767d1)}
+.nx-notice{border-color:rgba(75,151,235,.24);background:rgba(8,25,47,.97)}
+.nx-code-window{border-color:rgba(112,157,211,.17);background:#050d19;color:#9bd5f5}
+.nx-prompt-form input{border-color:rgba(88,151,225,.3);background:#071426}
+.nx-prompt-form input:focus{border-color:#58baff;box-shadow:0 0 0 3px rgba(39,132,255,.13)}
+.nx-prompt-form button{border-color:rgba(48,132,230,.48);background:linear-gradient(110deg,#0b4b9e,#1265bb);color:#eff8ff}
+.nx-globe{border-color:rgba(93,178,255,.48);background:radial-gradient(circle at 35% 30%,rgba(42,136,255,.23),transparent 60%);box-shadow:inset -9px -4px 20px rgba(0,0,0,.4),0 0 30px rgba(39,132,255,.12)}
+.nx-globe:before,.nx-globe:after{border-color:rgba(104,190,255,.58)}
+.nx-globe-label,.nx-countdown span{color:#9bdfff}
+.nx-countdown span{border-color:rgba(88,169,255,.3)}
+.nx-globe-card:after{border-color:rgba(88,169,255,.45);background:#102a49;color:#b7e9ff;box-shadow:0 0 18px rgba(39,132,255,.2)}
+.nx-layered-wave i{border-color:rgba(105,177,255,.2)}
+.nx-layered-wave i:nth-child(2){border-color:rgba(39,113,205,.22)}
+.nx-layered-wave i:nth-child(3){border-color:rgba(105,177,255,.14)}
+/* The desktop links were compressed at tablet widths. Use the existing hamburger menu earlier. */
+@media(max-width:760px){
+  .site-header{height:72px;gap:12px}
+  .brand{flex:0 0 auto;min-width:0}
+  .brand-copy strong{font-size:18px}
+  .brand-copy small{font-size:8px;letter-spacing:.2em}
+  .menu-toggle{display:block;flex:0 0 42px;width:42px;height:42px;margin-left:auto;border:1px solid rgba(112,157,211,.24);border-radius:10px;background:rgba(12,31,54,.72);font-size:0}
+  .menu-toggle:before{content:"☰";font-size:22px;line-height:1}
+  .nav{display:none;position:absolute;top:71px;left:0;right:0;padding:12px 6% 22px;background:rgba(6,15,29,.98);border-bottom:1px solid rgba(112,157,211,.22);backdrop-filter:blur(18px);flex-direction:column;align-items:stretch;gap:0;font-size:14px}
+  .nav.open{display:flex}
+  .nav a{padding:13px 0;border-bottom:1px solid rgba(112,157,211,.14)}
+  .nav .nav-cta{margin-top:12px;padding:13px 16px;border:1px solid rgba(39,132,255,.58);border-radius:999px;text-align:center;background:linear-gradient(110deg,rgba(11,75,158,.5),rgba(18,101,187,.34))}
+}
