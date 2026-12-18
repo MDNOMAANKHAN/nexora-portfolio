@@ -67,10 +67,10 @@
 .nx-kinetic-row{display:block;overflow:hidden}
 .nx-kinetic-row span{display:inline-block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.75,.2,1)}
 .nx-kinetic-row.is-in span{transform:translateY(0)}
-.hero-content{animation:nx-hero-load .85s both cubic-bezier(.2,.75,.2,1)}
-.hero-art{animation:nx-hero-load 1s .15s both cubic-bezier(.2,.75,.2,1)}
+.hero-content{animation:nx-hero-left-in .85s both cubic-bezier(.2,.75,.2,1)}
+.hero-art{animation:nx-hero-right-in 1s .15s both cubic-bezier(.2,.75,.2,1)}
 .hero-grid{background-image:linear-gradient(rgba(80,126,185,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(80,126,185,.075) 1px,transparent 1px);animation:nx-grid-breathe 8s ease-in-out infinite}
-.hero-art .orbit{animation:spin 34s linear infinite,nx-orbit-pulse 6s ease-in-out infinite alternate}
+.hero-art .orbit{animation:orbit-spin 34s linear infinite,nx-orbit-pulse 6s ease-in-out infinite alternate}
 .hero-art .float-card{animation:nx-card-float 6s ease-in-out infinite}
 .hero-art .card-growth{animation-delay:-3s}
 .nexora-whatsapp-float{animation:nx-phone-float 5s ease-in-out infinite}
@@ -94,3 +94,16 @@
 @media(max-width:800px){.nx-motion-world{padding:64px 5%}.nx-motion-bento{grid-template-columns:1fr}.nx-motion-dashboard{grid-row:auto;min-height:370px}.nx-motion-bottom{grid-template-columns:1fr}.nx-layered-wave{margin-inline:-5%}.nx-dash-grid{grid-template-columns:1fr 1fr 1fr}.nx-notifications{width:44%;right:14px;bottom:16px}}
 @media(max-width:480px){.nx-motion-card{padding:18px}.nx-motion-dashboard{min-height:390px}.nx-dash-metric{padding:9px}.nx-dash-metric strong{font-size:11px}.nx-notifications{width:48%}.nx-motion-heading p{font-size:13px}.nx-logo-track{gap:24px}}
 @media(prefers-reduced-motion:reduce){.nx-motion-world *,.nx-motion-world *:before,.nx-motion-world *:after,.hero-content,.hero-art,.hero-grid,.hero-art .orbit,.hero-art .float-card,.nexora-whatsapp-float{animation:none!important;transition:none!important;scroll-behavior:auto!important}.nx-motion-reveal,.nx-motion-dashboard{opacity:1!important;transform:none!important}.nx-code-line{max-width:100%;border:0}.nx-chart-bars i{transform:scaleY(1)}.nx-notice{opacity:1;transform:none}}
+
+/* Orbiting icon accents and scroll-linked card columns. */
+.nx-globe-card{position:relative}
+.nx-globe-card:after{content:"✦";position:absolute;left:65px;top:30px;display:grid;place-items:center;width:20px;height:20px;border:1px solid rgba(110,231,245,.45);border-radius:50%;background:#0d2b3d;color:#a8f4fa;font-size:10px;box-shadow:0 0 18px rgba(110,231,245,.2);transform-origin:18px 42px;animation:nx-icon-orbit 8s linear infinite}
+.nx-motion-bottom .nx-motion-card:first-child{animation:nx-scroll-column-a auto linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.nx-motion-bottom .nx-motion-card:last-child{animation:nx-scroll-column-b auto linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+@keyframes nx-hero-left-in{from{opacity:0;transform:translate3d(-32px,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes nx-hero-right-in{from{opacity:0;transform:translate3d(32px,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes nx-icon-orbit{to{transform:rotate(360deg)}}
+@keyframes nx-scroll-column-a{from{transform:translateY(34px)}to{transform:translateY(-8px)}}
+@keyframes nx-scroll-column-b{from{transform:translateY(10px)}to{transform:translateY(-30px)}}
+@supports not (animation-timeline:view()){.nx-motion-bottom .nx-motion-card{animation:none}}
+@media(prefers-reduced-motion:reduce){.nx-globe-card:after,.nx-motion-bottom .nx-motion-card{animation:none!important;transform:none!important}}
