@@ -41,8 +41,8 @@ assert.match(motion, /requestAnimationFrame/, 'scroll progress must be frame-thr
 assert.match(motion, /pointermove/, 'pointer interactions must be implemented');
 const motionSuiteCss = read('../nexora-motion-suite.css');
 const motionSuiteJs = read('../nexora-motion-suite.js');
-assert.match(html, /href="nexora-motion-suite\\.css"/, 'homepage must load the motion suite stylesheet');
-assert.match(html, /src="nexora-motion-suite\\.js"/, 'homepage must load the motion suite script');
+assert.match(html, /href="nexora-motion-suite\.css"/, 'homepage must load the motion suite stylesheet');
+assert.match(html, /src="nexora-motion-suite\.js"/, 'homepage must load the motion suite script');
 assert.match(html, /id="nx-motion-heading"/, 'homepage must include the motion experience section');
 assert.match(html, /nx-prompt-form/, 'AI project prompt must be available');
 assert.match(motionSuiteCss, /nx-dashboard-rise/, 'dashboard rise animation must be present');
@@ -64,13 +64,13 @@ assert.match(html, /id="nx-final-cta-title"/, 'homepage must include the final b
 assert.match(html, /Ready to grow your business\?/, 'final CTA must use the approved headline');
 assert.match(html, /href="#contact">Discuss your project/, 'final CTA must link to the enquiry form');
 
-assert.match(motionSuiteCss, /@media\\(max-width:760px\\)/, 'tablet navigation must collapse before desktop links become cramped');
+assert.match(motionSuiteCss, /@media\(max-width:760px\)/, 'tablet navigation must collapse before desktop links become cramped');
 assert.match(motionSuiteCss, /\.site-header \.menu-toggle\{display:none\}/, 'desktop navigation must not show the hamburger beside desktop links');
 assert.match(motionSuiteCss, /@media\(max-width:1040px\)/, 'navigation must switch to the compact menu before links become cramped');
 assert.match(motionSuiteCss, /\.site-header \.nav\.open\{display:flex\}/, 'compact navigation must open as a vertical menu');
 assert.match(motionSuiteCss, /white-space:nowrap/, 'desktop navigation labels must not wrap onto multiple lines');
 
-assert.match(motionSuiteCss, /background:linear-gradient\\(180deg,#081321 0%,#09182b 48%,#07111f 100%\\)/, 'motion section must match the existing Nexora navy palette');
+assert.match(motionSuiteCss, /background:linear-gradient\(180deg,#081321 0%,#09182b 48%,#07111f 100%\)/, 'motion section must match the existing Nexora navy palette');
 
 assert.match(motionSuiteCss, /nx-layered-wave/, 'layered wave transition must be present');
 
