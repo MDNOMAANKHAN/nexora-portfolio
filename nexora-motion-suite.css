@@ -162,3 +162,72 @@
   .nav a{padding:13px 0;border-bottom:1px solid rgba(112,157,211,.14)}
   .nav .nav-cta{margin-top:12px;padding:13px 16px;border:1px solid rgba(39,132,255,.58);border-radius:999px;text-align:center;background:linear-gradient(110deg,rgba(11,75,158,.5),rgba(18,101,187,.34))}
 }
+
+
+/* Responsive navigation alignment: desktop links and mobile menu are mutually exclusive. */
+.site-header .menu-toggle{display:none}
+.site-header .nav{
+  flex:1 1 auto;
+  min-width:0;
+  justify-content:flex-end;
+  gap:clamp(10px,1.35vw,22px);
+}
+.site-header .nav>a{flex:0 0 auto;white-space:nowrap}
+.site-header .nav>.nav-cta{margin-left:clamp(2px,.7vw,10px);padding:11px clamp(12px,1.5vw,18px)}
+@media(max-width:1040px){
+  .site-header{gap:12px}
+  .site-header .brand{flex:0 0 auto;min-width:0;margin-right:auto}
+  .site-header .menu-toggle{
+    display:grid;
+    flex:0 0 44px;
+    width:44px;
+    height:44px;
+    margin-left:auto;
+    place-items:center;
+  }
+  .site-header .nav{
+    display:none;
+    position:absolute;
+    top:calc(100% + 8px);
+    left:0;
+    right:0;
+    z-index:30;
+    flex:0 0 auto;
+    min-width:0;
+    margin:0;
+    padding:14px 20px 20px;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:0;
+    white-space:normal;
+    border:1px solid rgba(171,216,255,.2);
+    border-radius:16px;
+    background:rgba(6,18,35,.97);
+    box-shadow:0 20px 44px rgba(0,0,0,.28);
+    -webkit-backdrop-filter:blur(24px) saturate(170%);
+    backdrop-filter:blur(24px) saturate(170%);
+  }
+  .site-header .nav.open{display:flex}
+  .site-header .nav>a{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    min-height:44px;
+    padding:12px 2px;
+    white-space:normal;
+    border-bottom:1px solid rgba(171,216,255,.12);
+  }
+  .site-header .nav>.nav-cta{
+    justify-content:center;
+    margin:12px 0 0;
+    padding:13px 16px;
+    border:1px solid rgba(39,132,255,.58);
+    border-radius:999px;
+    text-align:center;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header .nav,.site-header .menu-toggle{transition:none!important}
+}
