@@ -899,3 +899,62 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .nx-final-cta-button span{font-size:17px;line-height:1}
 .nx-final-cta-button:focus-visible{outline:2px solid #83eaff;outline-offset:4px}
 @media(max-width:680px){.nx-final-cta{padding-top:8px;padding-bottom:22px}.nx-final-cta-inner{padding:27px 21px;border-radius:18px;gap:12px}.nx-final-cta-inner:after{right:-190px;top:-110px;width:290px}.nx-final-cta-button{width:100%;justify-content:center}}
+
+
+/* Nexora button micro-interactions — consistent, restrained and accessible. */
+:where(
+  .button,
+  .nav-cta,
+  .recommendation-submit,
+  .recommendation-reset,
+  .nx-planner-choice,
+  .nx-planner-use,
+  .inquiry-submit,
+  .nx-prompt-form button,
+  .success-review-cta,
+  .open-demo
+){
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transform-origin:center;
+  transition:
+    transform .24s cubic-bezier(.2,.75,.25,1),
+    box-shadow .28s ease,
+    border-color .25s ease,
+    background-color .25s ease,
+    color .25s ease,
+    filter .25s ease;
+}
+:where(.button,.nav-cta,.recommendation-submit,.recommendation-reset,.nx-planner-use,.inquiry-submit,.nx-prompt-form button,.success-review-cta,.open-demo):hover{
+  transform:translateY(-2px);
+}
+:where(.button,.nav-cta,.recommendation-submit,.recommendation-reset,.nx-planner-use,.inquiry-submit,.nx-prompt-form button,.success-review-cta,.open-demo):active{
+  transform:translateY(0) scale(.975);
+  filter:brightness(1.12);
+}
+:where(.button,.nav-cta,.recommendation-submit,.nx-planner-use,.inquiry-submit,.nx-prompt-form button,.success-review-cta) > span:last-child{
+  display:inline-block;
+  transition:transform .24s cubic-bezier(.2,.75,.25,1);
+}
+:where(.button,.nav-cta,.recommendation-submit,.nx-planner-use,.inquiry-submit,.nx-prompt-form button,.success-review-cta):hover > span:last-child{
+  transform:translate(3px,-1px);
+}
+:where(.button,.nav-cta,.recommendation-submit,.recommendation-reset,.nx-planner-choice,.nx-planner-use,.inquiry-submit,.nx-prompt-form button,.success-review-cta,.open-demo):focus-visible{
+  outline:2px solid #83eaff;
+  outline-offset:4px;
+  box-shadow:0 0 0 5px rgba(83,190,255,.12);
+}
+@media(hover:none){
+  :where(.button,.nav-cta,.recommendation-submit,.recommendation-reset,.nx-planner-use,.inquiry-submit,.nx-prompt-form button,.success-review-cta,.open-demo):hover{
+    transform:none;
+  }
+  :where(.button,.nav-cta,.recommendation-submit,.recommendation-reset,.nx-planner-use,.inquiry-submit,.nx-prompt-form button,.success-review-cta,.open-demo):active{
+    transform:scale(.975);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :where(.button,.nav-cta,.recommendation-submit,.recommendation-reset,.nx-planner-choice,.nx-planner-use,.inquiry-submit,.nx-prompt-form button,.success-review-cta,.open-demo),
+  :where(.button,.nav-cta,.recommendation-submit,.nx-planner-use,.inquiry-submit,.nx-prompt-form button,.success-review-cta) > span:last-child{
+    transition:none!important;
+  }
+}
