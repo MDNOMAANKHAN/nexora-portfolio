@@ -1,0 +1,289 @@
+/* Nexora UI experience — accessible, responsive motion and interaction layer.
+   CSS/SVG only: no React migration, no additional runtime, no paid assets. */
+:root {
+  --nx-ui-cyan: #69e5f3;
+  --nx-ui-blue: #4c91ff;
+  --nx-ui-line: rgba(112, 190, 255, .22);
+  --nx-ui-ease: cubic-bezier(.2, .78, .2, 1);
+}
+
+/* Accessible interaction states inspired by shadcn/ui foundations. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--nx-ui-cyan, #69e5f3);
+  outline-offset: 4px;
+}
+:where(button, .button, .nav-cta, .package-cta, .solution-card a, .project-card a) {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform .28s var(--nx-ui-ease),
+    box-shadow .28s ease,
+    border-color .28s ease,
+    background-color .28s ease,
+    color .2s ease;
+}
+:where(button, .button, .nav-cta, .package-cta):active {
+  transform: translateY(1px) scale(.975);
+}
+:where(button, input, select, textarea):disabled {
+  cursor: wait;
+  opacity: .68;
+}
+.nx-ui-loading {
+  position: relative;
+  pointer-events: none;
+  opacity: .82;
+}
+.nx-ui-loading::after {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: 9px;
+  vertical-align: -2px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: nx-ui-spin .7s linear infinite;
+}
+@keyframes nx-ui-spin { to { transform: rotate(360deg); } }
+
+/* Premium button contour and luminous hover. */
+.button-primary, .nav-cta, .recommendation-submit, .nx-planner-use,
+.nx-prompt-form button, .inquiry-submit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.button-primary::before, .nav-cta::before, .recommendation-submit::before,
+.nx-planner-use::before, .nx-prompt-form button::before, .inquiry-submit::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 18%, rgba(255,255,255,.24) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform .85s var(--nx-ui-ease);
+}
+.button-primary:hover::before, .nav-cta:hover::before, .recommendation-submit:hover::before,
+.nx-planner-use:hover::before, .nx-prompt-form button:hover::before, .inquiry-submit:hover::before {
+  transform: translateX(130%);
+}
+.button-primary:hover, .nav-cta:hover, .recommendation-submit:hover, .nx-planner-use:hover,
+.nx-prompt-form button:hover, .inquiry-submit:hover {
+  box-shadow: 0 12px 34px rgba(24, 130, 255, .28), 0 0 0 1px rgba(105,229,243,.28);
+  filter: saturate(1.12);
+}
+
+/* Visible page choreography: JS only adds the reveal class when available. */
+.nx-ui-ready .nx-ui-reveal {
+  opacity: 0;
+  translate: 0 34px;
+  filter: blur(4px);
+  transition:
+    opacity .78s var(--nx-ui-ease),
+    translate .78s var(--nx-ui-ease),
+    filter .78s var(--nx-ui-ease);
+  transition-delay: var(--nx-ui-delay, 0ms);
+  will-change: opacity, translate, filter;
+}
+.nx-ui-ready .nx-ui-reveal.nx-ui-visible {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+}
+.nx-ui-ready .nx-ui-reveal.nx-ui-reveal-left { translate: -34px 0; }
+.nx-ui-ready .nx-ui-reveal.nx-ui-reveal-left.nx-ui-visible { translate: 0 0; }
+.nx-ui-ready .nx-ui-reveal.nx-ui-reveal-scale { scale: .965; }
+.nx-ui-ready .nx-ui-reveal.nx-ui-reveal-scale.nx-ui-visible { scale: 1; }
+
+/* Scroll progress is stronger but remains unobtrusive. */
+.scroll-progress {
+  height: 3px !important;
+  background: linear-gradient(90deg, #286cff, #52e2ef 55%, #9b8cff) !important;
+  box-shadow: 0 0 16px rgba(82, 210, 255, .65) !important;
+}
+
+/* Bento cards: visible pointer spotlight, lift and luminous edge. */
+.nx-ui-card {
+  --nx-ui-pointer-x: 50%;
+  --nx-ui-pointer-y: 50%;
+  position: relative;
+  isolation: isolate;
+  transition:
+    translate .38s var(--nx-ui-ease),
+    border-color .32s ease,
+    box-shadow .38s ease,
+    rotate .38s var(--nx-ui-ease);
+}
+.nx-ui-card::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--nx-ui-pointer-x) var(--nx-ui-pointer-y),
+    rgba(91, 207, 255, .19), transparent 72%);
+  transition: opacity .32s ease;
+}
+.nx-ui-card:hover {
+  translate: 0 -9px;
+  border-color: rgba(105, 229, 243, .58) !important;
+  box-shadow: 0 28px 72px rgba(0,0,0,.32), 0 0 34px rgba(38,145,255,.16) !important;
+}
+.nx-ui-card:hover::after, .nx-ui-card:focus-within::after { opacity: 1; }
+.nx-ui-card > * { position: relative; z-index: 1; }
+.nx-ui-card::after { z-index: 0; }
+
+/* Hero: animated aurora, grid beam and clearer floating UI cards. */
+.hero { isolation: isolate; }
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(66vw, 760px);
+  aspect-ratio: 1;
+  top: -25%;
+  right: -12%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, transparent, rgba(38,126,255,.13), transparent 28%, rgba(71,224,244,.1), transparent 62%);
+  filter: blur(38px);
+  animation: nx-ui-aurora 18s linear infinite;
+}
+.hero-grid { position: absolute; inset: 0; pointer-events: none; }
+.hero-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 35%, rgba(87,191,255,.12) 49%, transparent 63%);
+  transform: translateX(-100%);
+  animation: nx-ui-beam 8s ease-in-out infinite;
+}
+.hero .gradient-text {
+  background-size: 220% auto;
+  animation: nx-ui-gradient 7s linear infinite;
+}
+.hero-art .float-card {
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: 0 22px 64px rgba(0,0,0,.42), 0 0 0 1px rgba(111,202,255,.12), 0 0 32px rgba(35,133,255,.14);
+  backdrop-filter: blur(20px);
+}
+.hero-art .card-web { animation: nx-ui-float-a 5.2s ease-in-out infinite !important; }
+.hero-art .card-growth { animation: nx-ui-float-b 6s ease-in-out infinite !important; }
+.hero-art .float-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(130deg, rgba(91,225,244,.62), transparent 38%, rgba(68,127,255,.58));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+@keyframes nx-ui-aurora { to { transform: rotate(360deg); } }
+@keyframes nx-ui-beam {
+  0%, 20% { transform: translateX(-100%); opacity: 0; }
+  45% { opacity: 1; }
+  72%, 100% { transform: translateX(100%); opacity: 0; }
+}
+@keyframes nx-ui-gradient { to { background-position: 220% center; } }
+@keyframes nx-ui-float-a { 0%,100% { translate: 0 0; rotate: -1deg; } 50% { translate: 0 -16px; rotate: 1deg; } }
+@keyframes nx-ui-float-b { 0%,100% { translate: 0 0; rotate: 1deg; } 50% { translate: 0 14px; rotate: -1deg; } }
+
+/* Mascot: the existing Nexora robot becomes a responsive animated companion. */
+.nx-chat-launcher {
+  isolation: isolate;
+  box-shadow: 0 14px 36px rgba(17, 119, 255, .32), 0 0 0 1px rgba(119,219,255,.35) !important;
+  animation: nx-ui-mascot-hover 4.2s ease-in-out infinite;
+}
+.nx-chat-launcher::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -9px;
+  border: 1px solid rgba(96,218,255,.34);
+  border-radius: 50%;
+  animation: nx-ui-mascot-ring 3.2s ease-out infinite;
+}
+.nx-chat-launcher svg { filter: drop-shadow(0 0 8px rgba(116,236,255,.5)); }
+.nx-chat-launcher svg path:first-child { transform-origin: 24px 8px; animation: nx-ui-antenna 2.8s ease-in-out infinite; }
+.nx-chat-dot { box-shadow: 0 0 0 4px rgba(99,232,255,.12), 0 0 14px rgba(99,232,255,.7); }
+@keyframes nx-ui-mascot-hover { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes nx-ui-mascot-ring { 0% { transform: scale(.86); opacity: .7; } 100% { transform: scale(1.34); opacity: 0; } }
+@keyframes nx-ui-antenna { 0%,100% { rotate: 0deg; } 50% { rotate: 12deg; } }
+
+/* Chat panel is the site's existing modal-like surface; improve entrance and controls. */
+.nx-chat-panel {
+  transform-origin: bottom right;
+  transition: opacity .28s ease, transform .38s var(--nx-ui-ease), visibility .28s ease !important;
+}
+.nx-chat-panel.is-open { animation: nx-ui-panel-in .42s var(--nx-ui-ease) both; }
+@keyframes nx-ui-panel-in {
+  from { opacity: 0; transform: translateY(18px) scale(.94); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.nx-chat-send:disabled { position: relative; }
+.nx-chat-send:disabled::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: nx-ui-spin .65s linear infinite;
+}
+
+/* Mobile navigation: cascading entrance and clear open/close state. */
+@media (max-width: 900px) {
+  .nav.open { padding-bottom: 18px; }
+  .nav.open a {
+    animation: nx-ui-menu-in .42s var(--nx-ui-ease) both;
+  }
+  .nav.open a:nth-child(1) { animation-delay: .02s; }
+  .nav.open a:nth-child(2) { animation-delay: .06s; }
+  .nav.open a:nth-child(3) { animation-delay: .10s; }
+  .nav.open a:nth-child(4) { animation-delay: .14s; }
+  .nav.open a:nth-child(5) { animation-delay: .18s; }
+  .nav.open a:nth-child(6) { animation-delay: .22s; }
+  .nav.open a:nth-child(7) { animation-delay: .26s; }
+}
+@keyframes nx-ui-menu-in {
+  from { opacity: 0; transform: translateY(-9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive illustration layout: preserve the composition instead of clipping cards. */
+@media (max-width: 760px) {
+  .hero::before { width: 110vw; top: 5%; right: -35%; opacity: .72; }
+  .hero-art .float-card { min-width: 0; max-width: 48%; }
+  .nx-chat-panel { max-height: min(76dvh, 650px); }
+}
+@media (max-width: 480px) {
+  .hero-art .card-web { left: 0 !important; }
+  .hero-art .card-growth { right: 0 !important; }
+  .nx-ui-card:hover { translate: 0 -3px; }
+  .nx-chat-launcher { animation-duration: 5.5s; }
+}
+
+/* Reduced-motion users get the same complete content and interaction, without motion. */
+@media (prefers-reduced-motion: reduce) {
+  .nx-ui-ready .nx-ui-reveal,
+  .nx-ui-ready .nx-ui-reveal.nx-ui-reveal-left,
+  .nx-ui-ready .nx-ui-reveal.nx-ui-reveal-scale {
+    opacity: 1 !important; translate: none !important; scale: 1 !important; filter: none !important;
+    transition: none !important;
+  }
+  .hero::before, .hero-grid::after, .hero .gradient-text, .hero-art .float-card,
+  .nx-chat-launcher, .nx-chat-launcher::before, .nx-chat-launcher svg path:first-child,
+  .nx-chat-panel.is-open, .nav.open a, .nx-ui-loading::after {
+    animation: none !important;
+  }
+  .nx-ui-card { transition: none !important; }
+}
