@@ -211,14 +211,12 @@ export async function sendWhatsAppTemplate(env, lead, id) {
   // {{4}} Project type, {{5}} Requirements, {{6}} Timeframe, {{7}} Lead Reference.
   // Keep the Requirements parameter plain and concise. The brand name is included
   // there when supplied; budget remains stored in D1 but is not in this template.
-  const requirements = [
-    lead.business ? "Business/brand name: " + lead.business : "",
-    lead.features
-  ].filter(Boolean).join("; ").slice(0, 700) || lead.requirement;
+  const businessLabel = [lead.business, lead.businessType].filter(Boolean).join(" — ").slice(0, 200) || "Not provided";
+  const requirements = (lead.features || lead.requirement).slice(0, 700);
   const payload = { messaging_product: "whatsapp", recipient_type: "individual", to: String(recipient).replace(/\D/g, ""), type: "template", template: { name: templateName, language: { code: language }, components: [{ type: "body", parameters: [
     { type: "text", text: lead.name },
     { type: "text", text: lead.phone },
-    { type: "text", text: lead.businessType },
+    { type: "text", text: businessLabel },
     { type: "text", text: lead.requirement },
     { type: "text", text: requirements },
     { type: "text", text: lead.timeline },
