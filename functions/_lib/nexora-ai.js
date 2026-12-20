@@ -133,7 +133,7 @@ export async function handleChat(request, env) {
         lead.requirement = answerText;
       } else if (/what kind of business|what type of business|what does your business|what industry|what products or services|what services do you provide|what do you sell|what does your company do/i.test(previousAssistant)) {
         lead.businessType = answerText;
-      } else if (/what is your business called|what(?:'s| is) the name of your business|what should we call your business|what is the name of your (?:brand|company)|what(?:'s| is) your brand called/i.test(previousAssistant)) {
+      } else if (/what is your business called|what(?:'s| is) your business or brand called|what(?:'s| is) the name of your business|what should we call your business|what is the name of your (?:brand|company)|what(?:'s| is) your brand called/i.test(previousAssistant)) {
         lead.business = answerText;
       } else if (/what features|what should (?:the website|the app|it) (?:be able to do|include)|what would you like (?:customers|visitors|users) to be able to do|what should customers be able to do|what key (?:features|functions|workflow)|should customers mainly browse|would you like them to|what would be most useful|what are the most important things|who will use the application/i.test(previousAssistant)) {
         lead.features = answerText;
