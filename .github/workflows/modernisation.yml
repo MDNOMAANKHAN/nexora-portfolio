@@ -1,0 +1,44 @@
+name: Modernisation checks
+
+on:
+  pull_request:
+    paths:
+      - "apps/web/**"
+      - "apps/api/**"
+      - "package.json"
+      - ".github/workflows/modernisation.yml"
+  push:
+    branches: ["modernization/typescript-rust-foundation"]
+    paths:
+      - "apps/web/**"
+      - "apps/api/**"
+      - "package.json"
+      - ".github/workflows/modernisation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: TypeScript frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm run build
+
+  api:
+    name: Rust API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --manifest-path apps/api/Cargo.toml --all -- --check
+      - run: cargo clippy --manifest-path apps/api/Cargo.toml --all-targets -- -D warnings
+      - run: cargo test --manifest-path apps/api/Cargo.toml
