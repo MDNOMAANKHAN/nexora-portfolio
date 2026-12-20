@@ -52,4 +52,5 @@
 
 ## Digital visibility and editorial resources
 - [Small business digital visibility guide](https://nexoratechnologies.website/resources/digital-visibility-guide/): practical guidance on helpful content, local trust, reviews, natural links and ethical digital PR.
+- [10-tactic SEO campaign playbook](https://nexoratechnologies.website/resources/seo-campaign-playbook/): evidence-led guidance on topical mapping, content clusters, relevant links, visual semantics, passage clarity, entity consistency, pruning, redirects, semantic facts and publishing cadence.
 - [Media and editorial contributions](https://nexoratechnologies.website/media/): verified company facts, suggested contribution topics and editorial standards for publishers and collaborators.
