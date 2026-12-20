@@ -958,3 +958,163 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
     transition:none!important;
   }
 }
+
+
+/* Nexora interaction pass 2 — cover every native button and visible action link.
+   Higher-specificity selectors intentionally win over earlier component hover rules. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transform-origin: center;
+  transition:
+    transform .22s cubic-bezier(.2,.75,.25,1),
+    box-shadow .24s ease,
+    border-color .22s ease,
+    background-color .22s ease,
+    color .22s ease,
+    filter .22s ease;
+}
+button:not(:disabled):hover,
+[role="button"]:not([aria-disabled="true"]):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active {
+  transform: translateY(0) scale(.965);
+  filter: brightness(1.14);
+}
+button:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #83eaff;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 5px rgba(83,190,255,.13);
+}
+
+/* Links styled as controls receive the same tactile response. */
+a.button:hover,
+a.nav-cta:hover,
+a.package-cta:hover,
+a.nx-text-cta:hover,
+a.underlined-link:hover,
+a.success-review-cta:hover,
+a.open-demo:hover,
+a.text-link:hover,
+.contact-details a:hover,
+.footer a:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+a.button:active,
+a.nav-cta:active,
+a.package-cta:active,
+a.nx-text-cta:active,
+a.underlined-link:active,
+a.success-review-cta:active,
+a.open-demo:active,
+a.text-link:active,
+.contact-details a:active,
+.footer a:active {
+  transform: translateY(0) scale(.975);
+}
+a.button,
+a.nav-cta,
+a.package-cta,
+a.nx-text-cta,
+a.underlined-link,
+a.success-review-cta,
+a.open-demo,
+a.text-link,
+.contact-details a,
+.footer a {
+  transform-origin: center;
+  transition: transform .22s cubic-bezier(.2,.75,.25,1), color .22s ease,
+    background-color .22s ease, border-color .22s ease, box-shadow .22s ease,
+    filter .22s ease;
+}
+a.button:focus-visible,
+a.nav-cta:focus-visible,
+a.package-cta:focus-visible,
+a.nx-text-cta:focus-visible,
+a.underlined-link:focus-visible,
+a.success-review-cta:focus-visible,
+a.open-demo:focus-visible,
+a.text-link:focus-visible,
+.contact-details a:focus-visible,
+.footer a:focus-visible {
+  outline: 2px solid #83eaff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Small directional cue for icon/arrow labels; plain-text controls stay calm. */
+button > span:last-child,
+a.button > span:last-child,
+a.nav-cta > span:last-child,
+a.package-cta > span:last-child,
+a.nx-text-cta > span:last-child,
+a.underlined-link > span:last-child,
+a.success-review-cta > span:last-child {
+  display: inline-block;
+  transition: transform .22s cubic-bezier(.2,.75,.25,1);
+}
+button:not(:disabled):hover > span:last-child,
+a.button:hover > span:last-child,
+a.nav-cta:hover > span:last-child,
+a.package-cta:hover > span:last-child,
+a.nx-text-cta:hover > span:last-child,
+a.underlined-link:hover > span:last-child,
+a.success-review-cta:hover > span:last-child {
+  transform: translate(3px,-1px);
+}
+
+/* Touch screens use a press response rather than sticky hover states. */
+@media (hover: none) {
+  button:not(:disabled):hover,
+  [role="button"]:not([aria-disabled="true"]):hover,
+  a.button:hover,
+  a.nav-cta:hover,
+  a.package-cta:hover,
+  a.nx-text-cta:hover,
+  a.underlined-link:hover,
+  a.success-review-cta:hover,
+  a.open-demo:hover,
+  a.text-link:hover,
+  .contact-details a:hover,
+  .footer a:hover {
+    transform: none;
+    filter: none;
+  }
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):active {
+    transform: scale(.965);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button,
+  [role="button"],
+  a.button,
+  a.nav-cta,
+  a.package-cta,
+  a.nx-text-cta,
+  a.underlined-link,
+  a.success-review-cta,
+  a.open-demo,
+  a.text-link,
+  .contact-details a,
+  .footer a,
+  button > span:last-child,
+  a.button > span:last-child,
+  a.nav-cta > span:last-child,
+  a.package-cta > span:last-child,
+  a.nx-text-cta > span:last-child,
+  a.underlined-link > span:last-child,
+  a.success-review-cta > span:last-child {
+    transition: none !important;
+  }
+}
