@@ -9,6 +9,7 @@
     if (!gsap || !ScrollTrigger) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hero = document.querySelector('.hero');
     document.documentElement.classList.add('nx-gsap-ready');
     gsap.registerPlugin(ScrollTrigger);
 
@@ -20,7 +21,6 @@
     const mm = gsap.matchMedia();
 
     // A more deliberate first impression: staged hero content and a restrained visual entrance.
-    const hero = document.querySelector('.hero');
     if (hero) {
       const heroItems = hero.querySelectorAll('.hero-content > .eyebrow, .hero-content > h1, .hero-content > .hero-copy, .hero-content > .hero-actions, .hero-content > .hero-proof, .hero-content > .nx-brand-signal');
       gsap.fromTo(heroItems,
@@ -43,15 +43,15 @@
       gsap.utils.toArray('.orbit-one, .orbit-two, .orbit-three').forEach((orbit, index) => {
         gsap.to(orbit, {
           rotation: index === 1 ? -360 : 360,
-          duration: [54, 68, 82][index],
+          duration: [28, 36, 44][index],
           ease: 'none',
           repeat: -1,
           transformOrigin: '50% 50%'
         });
       });
       gsap.to('.core', {
-        scale: 1.045,
-        duration: 3.8,
+        scale: 1.075,
+        duration: 2.8,
         ease: 'sine.inOut',
         yoyo: true,
         repeat: -1,
@@ -59,19 +59,40 @@
       });
       gsap.utils.toArray('.float-card').forEach((card, index) => {
         gsap.to(card, {
-          y: index === 0 ? -13 : 12,
-          rotation: index === 0 ? -1.2 : 1.1,
-          duration: 3.4 + index * .7,
+          y: index === 0 ? -19 : 17,
+          rotation: index === 0 ? -1.8 : 1.6,
+          duration: 2.8 + index * .55,
           delay: index * .35,
           ease: 'sine.inOut',
           yoyo: true,
           repeat: -1
         });
       });
+    if (hero) {
       const consoleBar = hero.querySelector('.hero-console');
       if (consoleBar) gsap.fromTo(consoleBar, { autoAlpha: 0, y: 14 }, {
         autoAlpha: 1, y: 0, duration: .8, delay: .55, ease: 'power2.out'
       });
+    }
+
+    // Clearly visible, staggered section/card entrances on both touch and desktop.
+    const revealGroups = [
+      '.value-strip > div', '.project-card', '.service-row',
+      '.process-grid > div', '.product-tile', '.trust-grid article'
+    ];
+    revealGroups.forEach(selector => {
+      gsap.utils.toArray(selector).forEach((item, index) => {
+        gsap.fromTo(item,
+          { autoAlpha: 0, y: 34, scale: .975 },
+          {
+            autoAlpha: 1, y: 0, scale: 1,
+            duration: .78, delay: (index % 4) * .09,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: item, start: 'top 91%', once: true }
+          }
+        );
+      });
+    });
 
     // Section titles get a clipped, editorial reveal rather than another generic fade.
     const headingSelectors = [
