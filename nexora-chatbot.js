@@ -22,8 +22,8 @@
   const messagesEl=root.querySelector(".nx-chat-messages"),input=root.querySelector("textarea"),send=root.querySelector(".nx-chat-send"),typing=root.querySelector(".nx-chat-typing");
   const confirmBox=root.querySelector(".nx-chat-confirm"),submit=root.querySelector(".nx-chat-submit"),status=root.querySelector(".nx-chat-status");
   let messages=[],lead={},ready=false,busy=false,submitted=false,submissionKey=crypto.randomUUID();
-  // Only the six approved template fields are required. Business/brand name and budget are optional.
-  const fields=["name","businessType","requirement","features","timeline","phone"];
+  // Keep the client completion gate aligned with server validation and the WhatsApp template.
+  const fields=["name","business","businessType","requirement","features","timeline","phone"];
   function addBubble(text,role){const el=document.createElement("div");el.className="nx-chat-bubble "+role;el.textContent=text;messagesEl.append(el);messagesEl.scrollTop=messagesEl.scrollHeight;}
   function showSubmissionStatus(){confirmBox.classList.remove("nx-chat-hidden");}
   function hideSubmissionStatus(){confirmBox.classList.add("nx-chat-hidden");submit.hidden=true;submit.disabled=false;status.textContent="";}
@@ -47,6 +47,13 @@
     try{
       const response=await fetch(api("/leads"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lead,consent:true,idempotencyKey:submissionKey})});
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit your enquiry.");
+      if(data.notificationStatus!=="sent"){
+        status.textContent=data.notificationStatus==="not_configured"
+          ?"Your enquiry was saved, but WhatsApp is not configured for this preview environment. The Meta WhatsApp settings must be added before the notification can be sent."
+          :"Your enquiry was saved, but WhatsApp delivery was not confirmed. Please try again.";
+        confirmBox.classList.remove("nx-chat-hidden");submit.hidden=false;submit.textContent="Retry WhatsApp notification";submit.disabled=false;
+        return;
+      }
       submitted=true;ready=false;
       addBubble("Thanks, "+(lead.name||"there")+"! We’ve received your details. The Nexora Technologies team will review your requirements and follow up using the contact details you provided. We look forward to helping you bring your idea to life! 😊","bot");
       hideSubmissionStatus();
