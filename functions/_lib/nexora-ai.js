@@ -135,7 +135,7 @@ export async function handleChat(request, env) {
         lead.businessType = answerText;
       } else if (/what is your business called|what(?:'s| is) the name of your business|what should we call your business|what is the name of your (?:brand|company)|what(?:'s| is) your brand called/i.test(previousAssistant)) {
         lead.business = answerText;
-      } else if (/what features|what should (?:the website|the app|it) (?:be able to do|include)|what would you like (?:customers|visitors|users) to be able to do|what should customers be able to do|what key (?:features|functions|workflow)/i.test(previousAssistant)) {
+      } else if (/what features|what should (?:the website|the app|it) (?:be able to do|include)|what would you like (?:customers|visitors|users) to be able to do|what should customers be able to do|what key (?:features|functions|workflow)|should customers mainly browse|would you like them to|what would be most useful|what are the most important things|who will use the application/i.test(previousAssistant)) {
         lead.features = answerText;
       } else if (/when (?:would you like|are you hoping|do you want)|when.*launch|what(?:'s| is) your timeline|by when/i.test(previousAssistant)) {
         lead.timeline = answerText;
@@ -147,7 +147,7 @@ export async function handleChat(request, env) {
     }
 
     // Pick up obvious details volunteered in the customer's opening or later messages.
-    const explicitName = allUserText.match(/\b(?:my name is|i am|i'm|this is|call me)\s+([a-z][a-z .'-]{1,55})/i);
+    const explicitName = allUserText.match(/\b(?:my name is|i am|i'm|this is|call me)\s+([a-z][a-z .'-]{1,35}?)(?:\s+(?:and|from|with)\b|[,!.?]|$)/i);
     if (!lead.name && explicitName) lead.name = explicitName[1].trim().replace(/[.!?]+$/, "");
     if (!lead.requirement && /\b(?:business|company|personal|portfolio)\s+website\b|\bwebsite\s+(?:for|for my|for our)\s+(?:business|company)\b|\bneed (?:a |an )?website\b|\bwant (?:a |an )?website\b/i.test(allUserText)) {
       lead.requirement = "Business website";
