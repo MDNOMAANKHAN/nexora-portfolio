@@ -21,7 +21,7 @@
   border-radius: inherit;
   opacity: 0;
   background: radial-gradient(260px circle at var(--nx-spot-x) var(--nx-spot-y), rgba(82,190,255,.14), transparent 72%);
-.  transition: opacity .28s ease;
+  transition: opacity .28s ease;
   mix-blend-mode: screen;
 }
 .nx-gsap-spotlight:hover::after,
