@@ -56,6 +56,13 @@
       root.querySelector(".nx-chat-consent")?.remove();
       typing.classList.add("nx-chat-hidden");
       addBubble("This conversation has ended. Thank you for contacting Nexora Technologies. 😊","bot");
+      // Give the visitor time to read the confirmation, then close the chat panel.
+      window.setTimeout(()=>{
+        if(panel.classList.contains("is-open")){
+          panel.classList.remove("is-open");
+          launcher.setAttribute("aria-expanded","false");
+        }
+      },4500);
       submissionKey=crypto.randomUUID();
     }catch(error){
       status.textContent="We couldn’t send your enquiry just now. Please try again.";
