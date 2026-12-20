@@ -60,7 +60,13 @@
 /* Signature hero motion: GSAP owns orbit transforms when enhancement is available. */
 .nx-gsap-ready .hero-art .orbit { animation: none !important; transform-origin: 50% 50%; will-change: transform; }
 .nx-gsap-ready .hero-art .core { will-change: transform; }
-.nx-gsap-ready .hero-art .float-card { will-change: transform; }
+.nx-gsap-ready .hero-art .float-card {
+  animation: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 3;
+  will-change: transform, opacity;
+}
 .nx-gsap-ready .hero-art .hero-console { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .nx-gsap-ready .hero-art .orbit,
