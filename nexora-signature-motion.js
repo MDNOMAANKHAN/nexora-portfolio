@@ -57,12 +57,19 @@
         repeat: -1,
         transformOrigin: '50% 50%'
       });
-      gsap.utils.toArray('.float-card').forEach((card, index) => {
+      gsap.utils.toArray('.hero-art .float-card').forEach((card, index) => {
+        // Explicitly restore visibility; the legacy CSS float animation previously
+        // competed with GSAP for the same transform and made these cards inconsistent.
+        gsap.set(card, { autoAlpha: 1, x: 0, y: 0, rotation: 0, zIndex: 3 });
+        gsap.fromTo(card, { autoAlpha: 0, y: index === 0 ? 18 : -18 }, {
+          autoAlpha: 1, y: 0, duration: .75, delay: .65 + index * .18,
+          ease: 'power3.out', clearProps: 'visibility'
+        });
         gsap.to(card, {
-          y: index === 0 ? -19 : 17,
-          rotation: index === 0 ? -1.8 : 1.6,
-          duration: 2.8 + index * .55,
-          delay: index * .35,
+          y: index === 0 ? -17 : 17,
+          rotation: index === 0 ? -1.6 : 1.4,
+          duration: 3.4 + index * .45,
+          delay: 1.45 + index * .2,
           ease: 'sine.inOut',
           yoyo: true,
           repeat: -1
@@ -77,18 +84,27 @@
 
     // Clearly visible, staggered section/card entrances on both touch and desktop.
     const revealGroups = [
+      // Existing business-site sections
       '.value-strip > div', '.project-card', '.service-row',
-      '.process-grid > div', '.product-tile', '.trust-grid article'
+      '.process-grid > div', '.product-tile', '.trust-grid article',
+      '.track-record-stat', '.intro-content',
+      // Actual Nexora motion-suite components used in the current homepage
+      '.nx-motion-reveal', '.nx-motion-world .nx-motion-card:not(.nx-motion-reveal)',
+      '.nx-build-lab', '.nx-trust-commitment'
     ];
+    const revealed = new Set();
     revealGroups.forEach(selector => {
       gsap.utils.toArray(selector).forEach((item, index) => {
+        if (revealed.has(item)) return;
+        revealed.add(item);
         gsap.fromTo(item,
-          { autoAlpha: 0, y: 34, scale: .975 },
+          { autoAlpha: 0, y: 32, scale: .985 },
           {
             autoAlpha: 1, y: 0, scale: 1,
-            duration: .78, delay: (index % 4) * .09,
+            duration: .82, delay: (index % 3) * .08,
             ease: 'power3.out',
-            scrollTrigger: { trigger: item, start: 'top 91%', once: true }
+            clearProps: 'transform',
+            scrollTrigger: { trigger: item, start: 'top 90%', once: true }
           }
         );
       });
