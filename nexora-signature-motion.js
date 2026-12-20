@@ -38,6 +38,40 @@
         });
       }
     }
+      // Signature motion: make the hero artwork feel alive without adding a 3D runtime.
+      // The orbit CSS drift is disabled in the GSAP-enhanced state to avoid transform conflicts.
+      gsap.utils.toArray('.orbit-one, .orbit-two, .orbit-three').forEach((orbit, index) => {
+        gsap.to(orbit, {
+          rotation: index === 1 ? -360 : 360,
+          duration: [54, 68, 82][index],
+          ease: 'none',
+          repeat: -1,
+          transformOrigin: '50% 50%'
+        });
+      });
+      gsap.to('.core', {
+        scale: 1.045,
+        duration: 3.8,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        transformOrigin: '50% 50%'
+      });
+      gsap.utils.toArray('.float-card').forEach((card, index) => {
+        gsap.to(card, {
+          y: index === 0 ? -13 : 12,
+          rotation: index === 0 ? -1.2 : 1.1,
+          duration: 3.4 + index * .7,
+          delay: index * .35,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1
+        });
+      });
+      const consoleBar = hero.querySelector('.hero-console');
+      if (consoleBar) gsap.fromTo(consoleBar, { autoAlpha: 0, y: 14 }, {
+        autoAlpha: 1, y: 0, duration: .8, delay: .55, ease: 'power2.out'
+      });
 
     // Section titles get a clipped, editorial reveal rather than another generic fade.
     const headingSelectors = [
