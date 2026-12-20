@@ -16,16 +16,16 @@
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 2;
   pointer-events: none;
   border-radius: inherit;
   opacity: 0;
   background: radial-gradient(260px circle at var(--nx-spot-x) var(--nx-spot-y), rgba(82,190,255,.14), transparent 72%);
-  transition: opacity .28s ease;
+.  transition: opacity .28s ease;
+  mix-blend-mode: screen;
 }
 .nx-gsap-spotlight:hover::after,
 .nx-gsap-spotlight:focus-within::after { opacity: 1; }
-.nx-gsap-spotlight > * { position: relative; z-index: 1; }
 .nx-gsap-card { transform-origin: center; transition: box-shadow .35s ease, border-color .35s ease; }
 .nx-gsap-card:hover {
   border-color: rgba(104,204,255,.42) !important;
