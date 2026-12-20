@@ -1,18 +1,45 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
+const siteHeader = document.querySelector('.site-header');
 if (menuToggle && nav) {
-  menuToggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
+  const setMenuOpen = (open) => {
+    nav.classList.toggle('open', open);
+    menuToggle.classList.toggle('is-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    menuToggle.textContent = open ? '×' : '☰';
+  };
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation');
-    menuToggle.textContent = '☰';
-  }));
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+}
+
+/* Hide the sticky header while scrolling down; reveal it on upward movement. */
+if (siteHeader) {
+  let previousScrollY = window.scrollY;
+  let scrollTicking = false;
+  const updateHeaderOnScroll = () => {
+    const currentScrollY = window.scrollY;
+    const menuIsOpen = menuToggle?.getAttribute('aria-expanded') === 'true';
+    if (currentScrollY < 80 || currentScrollY < previousScrollY - 6 || menuIsOpen) {
+      siteHeader.classList.remove('header-hidden');
+    } else if (currentScrollY > previousScrollY + 8 && currentScrollY > 160) {
+      siteHeader.classList.add('header-hidden');
+    }
+    previousScrollY = currentScrollY;
+    scrollTicking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(updateHeaderOnScroll);
+  }, { passive: true });
 }
 const yearElement = document.getElementById('year');
 if (yearElement) yearElement.textContent = new Date().getFullYear();
