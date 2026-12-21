@@ -11,7 +11,7 @@
     </button>
     <section class="nx-chat-panel" id="nx-chat-panel" aria-label="Nexora AI assistant">
       <header class="nx-chat-head"><div class="nx-chat-avatar">N.</div><div class="nx-chat-headcopy"><strong>Nexora AI Assistant</strong><small>Business websites · Custom web applications</small></div><button class="nx-chat-close" type="button" aria-label="Close chat">×</button></header>
-      <div class="nx-chat-messages" aria-live="polite"><div class="nx-chat-bubble bot">Hi! Welcome to Nexora Technologies. 👋\n\nI’d be happy to help with your project. First, what name should I call you?</div></div>
+      <div class="nx-chat-messages" aria-live="polite"><div class="nx-chat-bubble bot">Hi! Welcome to Nexora Technologies. 👋\n\nWhat are you looking to build or improve for your business? Tell me a little about your idea, and I’ll help you figure out what you need.</div></div>
       <div class="nx-chat-typing nx-chat-hidden">Nexora AI is typing…</div>
       <div class="nx-chat-compose"><textarea rows="1" maxlength="1200" aria-label="Your message" placeholder="Describe what you need…"></textarea><button class="nx-chat-send" type="button" aria-label="Send message">➤</button></div>
       <p class="nx-chat-consent">By sharing your contact number and completing this chat, you agree that Nexora Technologies may save your enquiry details and share them with its team to respond. <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. Please don't share passwords or payment details.</p>
