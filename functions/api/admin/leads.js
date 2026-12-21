@@ -8,7 +8,7 @@ export async function onRequestGet({request,env}) {
   if(status!=="all"&&!isValidStage(status)) return crmJson({error:"Invalid lead status."},400);
   const where=[],values=[];
   if(status!=="all"){where.push("crm_status=?");values.push(status);}
-  if(search){where.push("(name LIKE ? OR phone LIKE ? OR business LIKE ? OR business_name LIKE ?)");const q="%"+search.replace(/[%_]/g,"\\\\$&")+"%";values.push(q,q,q,q);}
+  if(search){where.push("(name LIKE ? OR phone LIKE ? OR business LIKE ? OR business_name LIKE ?)");const q="%"+search+"%";values.push(q,q,q,q);}
   const clause=where.length?" WHERE "+where.join(" AND "):"";
   try{
     const count=await db.prepare("SELECT COUNT(*) AS total FROM leads"+clause).bind(...values).first();
@@ -28,7 +28,7 @@ export async function onRequestPatch({request,env}) {
   const fields=[],values=[];
   if(body.status!==undefined){if(!isValidStage(body.status))return crmJson({error:"Invalid lead status."},400);fields.push("crm_status=?");values.push(body.status);}
   if(body.notes!==undefined){if(typeof body.notes!=="string"||body.notes.length>5000)return crmJson({error:"Notes must be 5,000 characters or fewer."},400);fields.push("crm_notes=?");values.push(body.notes.trim());}
-  if(body.followUpAt!==undefined){if(body.followUpAt!==null&&(typeof body.followUpAt!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(body.followUpAt)))return crmJson({error:"Invalid follow-up date."},400);fields.push("follow_up_at=?");values.push(body.followUpAt||null);}
+  if(body.followUpAt!==undefined){if(body.followUpAt!==null&&(typeof body.followUpAt!=="string"||! /^\d{4}-\d{2}-\d{2}$/.test(body.followUpAt)))return crmJson({error:"Invalid follow-up date."},400);fields.push("follow_up_at=?");values.push(body.followUpAt||null);}
   if(!fields.length)return crmJson({error:"No changes supplied."},400);
   const now=new Date().toISOString();fields.push("crm_updated_at=?");values.push(now,id);
   try{const result=await db.prepare("UPDATE leads SET "+fields.join(",")+" WHERE id=?").bind(...values).run();if(!result.meta?.changes)return crmJson({error:"Lead not found."},404);return crmJson({ok:true,id,updatedAt:now});}
