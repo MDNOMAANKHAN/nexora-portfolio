@@ -1,0 +1,40 @@
+name: Nexora lead CRM checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'functions/_lib/crm-auth.js'
+      - 'functions/_middleware.js'
+      - 'functions/api/admin/**'
+      - 'admin/**'
+      - 'cloudflare/manual/**'
+      - 'tests/nexora-lead-crm-smoke.mjs'
+      - '.github/workflows/nexora-lead-crm.yml'
+  push:
+    branches: [feature/nexora-lead-pipeline-design-mode]
+
+permissions:
+  contents: read
+
+jobs:
+  crm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check server and browser JavaScript
+        run: |
+          node --check functions/_lib/crm-auth.js
+          node --check functions/_middleware.js
+          node --check functions/api/admin/login.js
+          node --check functions/api/admin/session.js
+          node --check functions/api/admin/logout.js
+          node --check functions/api/admin/password.js
+          node --check functions/api/admin/leads.js
+          node --check admin/login.js
+          node --check admin/leads.js
+      - name: Run CRM source smoke tests
+        run: node tests/nexora-lead-crm-smoke.mjs
