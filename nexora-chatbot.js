@@ -47,15 +47,28 @@
     try{
       const response=await fetch(api("/leads"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lead,consent:true,idempotencyKey:submissionKey})});
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit your enquiry.");
+      if(data.notificationStatus!=="sent"){
+        status.textContent=data.notificationStatus==="not_configured"
+          ?"Your enquiry was saved, but WhatsApp is not configured for this environment. The Nexora team must configure the Meta WhatsApp settings before notification can be sent."
+          :data.notificationStatus==="sending"
+            ?"Your enquiry is saved and the WhatsApp notification is still processing. Please wait a few minutes before retrying."
+            :"Your enquiry was saved, but WhatsApp delivery was not confirmed. You can retry the notification.";
+        confirmBox.classList.remove("nx-chat-hidden");submit.hidden=false;submit.textContent="Retry WhatsApp notification";submit.disabled=false;
+        return;
+      }
       submitted=true;ready=false;
       addBubble("Thanks, "+(lead.name||"there")+"! We’ve received your details. The Nexora Technologies team will review your requirements and follow up using the contact details you provided. We look forward to helping you bring your idea to life! 😊","bot");
       hideSubmissionStatus();
-      // A successful lead submission is the end of this conversation. Remove the composer
-      // so visitors cannot type or send messages into a completed chat.
       root.querySelector(".nx-chat-compose")?.remove();
       root.querySelector(".nx-chat-consent")?.remove();
       typing.classList.add("nx-chat-hidden");
       addBubble("This conversation has ended. Thank you for contacting Nexora Technologies. 😊","bot");
+      window.setTimeout(()=>{
+        if(panel.classList.contains("is-open")){
+          panel.classList.remove("is-open");
+          launcher.setAttribute("aria-expanded","false");
+        }
+      },4500);
       submissionKey=crypto.randomUUID();
     }catch(error){
       status.textContent="We couldn’t send your enquiry just now. Please try again.";
