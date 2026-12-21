@@ -28,3 +28,10 @@ CREATE TABLE IF NOT EXISTS crm_login_attempts (
   window_started_at INTEGER NOT NULL,
   attempts INTEGER NOT NULL DEFAULT 0
 );
+
+-- Required by the existing Pages AI rate limiter.
+CREATE TABLE IF NOT EXISTS api_rate_limits (
+  bucket TEXT PRIMARY KEY,
+  window_start INTEGER NOT NULL,
+  request_count INTEGER NOT NULL
+);
