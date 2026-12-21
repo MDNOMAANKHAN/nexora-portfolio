@@ -141,14 +141,14 @@ export async function handleChat(request, env) {
       } else if (/when (?:would you like|are you hoping|do you want)|when.*launch|what(?:'s| is) your timeline|by when/i.test(previousAssistant)) {
         lead.timeline = clean(answerText, FIELD_LIMITS.timeline);
       } else if (/what name should i use|what should i call you|what name should i call you|what(?:'s| is) your name/i.test(previousAssistant)) {
-        lead.name = answerText.replace(/^(?:my name is|this is|call me)\s+/i, "").replace(/[.!?]+$/, "").trim();
+        lead.name = clean(answerText.replace(/^(?:my name is|i am|i'm|this is|call me)\s+/i, "").replace(/[.!?]+$/, "").trim(), FIELD_LIMITS.name);
       } else if (/best (?:phone|contact) number|phone number|number.*reach you|contact number/i.test(previousAssistant)) {
         lead.phone = clean(answerText, FIELD_LIMITS.phone);
       }
     }
 
     // Pick up obvious details volunteered in the customer's opening or later messages.
-    const explicitName = allUserText.match(/\b(?:my name is|i am|i'm|this is|call me)\s+([a-z][a-z .'-]{1,35}?)(?:\s+(?:and|from|with)\b|[,!.?]|$)/i);
+    const explicitName = allUserText.match(/\b(?:my name is|this is|call me)\s+([a-z][a-z .'-]{1,35}?)(?:\s+(?:and|from|with)\b|[,!.?]|$)/i);
     if (!lead.name && explicitName) lead.name = clean(explicitName[1].trim().replace(/[.!?]+$/, ""), FIELD_LIMITS.name);
     if (!lead.requirement && /\b(?:business|company|personal|portfolio)\s+website\b|\bwebsite\s+(?:for|for my|for our)\s+(?:business|company)\b|\bneed (?:a |an )?website\b|\bwant (?:a |an )?website\b/i.test(allUserText)) {
       lead.requirement = "Business website";
@@ -203,13 +203,8 @@ export async function sendWhatsAppTemplate(env, lead, id) {
   // Match the approved Meta template placeholders exactly:
   // {{1}} Name, {{2}} Phone, {{3}} Business, {{4}} Project type,
   // {{5}} Requirements, {{6}} Timeframe, {{7}} Lead Reference.
-  // Business type, budget and requested features are included under Requirements,
-  // so the notification retains useful context without adding template variables.
-  // Approved template mapping:
-  // {{1}} Name, {{2}} Phone, {{3}} Business (industry/type),
-  // {{4}} Project type, {{5}} Requirements, {{6}} Timeframe, {{7}} Lead Reference.
-  // Keep the Requirements parameter plain and concise. The brand name is included
-  // there when supplied; budget remains stored in D1 but is not in this template.
+  // The Business value combines the optional brand name with the required business type.
+  // Project type and requested features stay in their corresponding template fields.
   const businessLabel = [lead.business, lead.businessType].filter(Boolean).join(" — ").slice(0, 200) || lead.businessType;
   const requirements = (lead.features || lead.requirement).slice(0, 700);
   const payload = { messaging_product: "whatsapp", recipient_type: "individual", to: String(recipient).replace(/\D/g, ""), type: "template", template: { name: templateName, language: { code: language }, components: [{ type: "body", parameters: [
