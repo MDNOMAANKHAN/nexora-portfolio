@@ -27,6 +27,23 @@ The returned query rows were predominantly branded:
 
 **Interpretation:** branded discovery is already visible, but the small returned sample does not yet demonstrate meaningful non-branded demand capture. The custom web application page has a particularly weak average position in this sample. The next growth work should therefore focus on non-branded service discovery, proof and conversion—not publishing more generic blog posts.
 
+
+
+### Google Business Profile launch status (owner update, 22 Dec 2026)
+
+The owner has created the Google Business Profile, but it is not published yet. Treat it as **created / unpublished**, not as a live listing. Do not add a profile link to the website, request public reviews against it, or report profile views/calls until Google has completed the applicable verification and the listing is publicly visible.
+
+Before submitting or completing verification, review the profile against the real business details:
+- Use the real-world business name customers know; do not add extra keywords or location terms to the name.
+- Choose the most accurate primary category and only relevant secondary categories.
+- Set the phone number and website to Nexora's actual customer contact routes.
+- If customers do not visit the business address, configure it as a service-area business and keep the residential/private address hidden. Do not publish a virtual office or an address where the business is not staffed and eligible to receive customers.
+- Add only service areas Nexora genuinely serves; do not add many places just to target rankings.
+- Add accurate business hours, service descriptions and original photos. Avoid stock images presented as Nexora's premises, team or completed work.
+- Complete Google's requested verification steps using the real business and retain owner access. Do not create a duplicate listing while verification is pending.
+
+After publication, check the public listing from a signed-out browser, confirm name/category/phone/website/service area, then add the exact public profile URL to the website only if it is the correct listing. Begin genuine review requests after real customer work; never buy, incentivise or fabricate reviews. Record the publication date as the baseline for future GBP performance.
+
 ### Sitemap health
 
 Search Console reports `/sitemap.xml` as submitted on 20 December 2026, with zero errors and zero warnings, but `last_downloaded` is null and the sitemap is pending. This is a monitoring item, not proof that Google cannot crawl the site. Recheck the sitemap status and URL inspection results before changing sitemap configuration.
