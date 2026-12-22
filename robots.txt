@@ -20,3 +20,4 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://nexoratechnologies.website/sitemap.xml
+Sitemap: https://nexoratechnologies.website/services-sitemap.xml
