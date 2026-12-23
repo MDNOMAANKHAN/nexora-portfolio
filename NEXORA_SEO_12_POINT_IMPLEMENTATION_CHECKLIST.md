@@ -170,6 +170,106 @@ Do not use a high-level checklist tick as a substitute for URL-level evidence. A
 
 **Completion evidence:** monthly report with data sources, date range, KPI definitions, annotations, qualified enquiry data (if verified) and action owners.
 
+
+---
+
+## 13. Five-layer search visibility: Crawled to Converted
+
+Nexora should treat search visibility as a connected journey, not only a Google ranking exercise. This five-layer model extends the 12-point checklist; it does not replace its technical, content, measurement or conversion checks.
+
+**Terminology note:** SEO, AEO, GEO, AIO and SXO are useful industry labels, but definitions are not universally standardized. In this document, AIO means *AI-oriented content and entity clarity*. These labels describe practical workstreams, not five separate ranking algorithms or guaranteed placement factors.
+
+### Layer 1 — SEO: Search Engine Optimization
+
+**Goal:** Make useful Nexora pages discoverable, crawlable, indexable and competitive in conventional search.
+
+- [ ] Maintain clean crawl paths, valid canonical URLs, robots directives and XML sitemaps.
+- [ ] Publish helpful, original service content aligned to real search intent and Nexora's actual capabilities.
+- [ ] Demonstrate experience and trust with verifiable team expertise, project examples, process details, policies and contact information.
+- [ ] Improve page experience, mobile usability and Core Web Vitals using field data where available.
+- [ ] Use accurate structured data and earn relevant editorial links; do not treat schema or backlink metrics as guaranteed ranking levers.
+
+**Measure:** indexed priority URLs, organic impressions/clicks, query groups, landing-page traffic, Core Web Vitals and relevant referring domains. Use Search Console and analytics with documented date ranges.
+
+### Layer 2 — AEO: Answer Engine Optimization
+
+**Goal:** Make Nexora's content easy to extract as a clear answer when search products show featured snippets, AI-generated summaries or voice responses.
+
+- [ ] Identify genuine questions buyers ask about each service, such as scope, process, integrations, timelines, maintenance and selection criteria.
+- [ ] Answer each important question directly near the relevant heading, then provide the context, caveats and supporting detail.
+- [ ] Use descriptive headings, concise paragraphs, ordered steps and comparison tables when they genuinely improve comprehension.
+- [ ] Keep answers consistent with the rest of the page and support factual claims with evidence.
+- [ ] Use FAQ-style content only when it helps users; do not add FAQ markup expecting a rich result. Google limits FAQ rich results and does not guarantee their display.
+- [ ] Review eligible search features and AI Overview appearances manually where available; record query, country, device, date and evidence.
+
+**Measure:** observed featured-snippet/AI Overview presence, query-level impressions and clicks, and qualified visits. Zero-click visibility is difficult to measure comprehensively; label manual observations separately from Search Console metrics. Do not promise inclusion.
+
+### Layer 3 — GEO: Generative Engine Optimization
+
+**Goal:** Improve the likelihood that independent AI answer products can discover, understand and choose to reference reliable Nexora information.
+
+- [ ] Publish genuinely useful original material: documented project learnings, technical explainers, comparison criteria, case studies with permission and attributable first-hand insights.
+- [ ] Support numerical claims with transparent methodology, dates, sample sizes and source links; omit claims that cannot be substantiated.
+- [ ] Make authorship, organization identity, service scope, location coverage and contact information consistent across the website and trusted profiles.
+- [ ] Earn legitimate third-party mentions through useful contributions, partnerships, editorial coverage and community participation.
+- [ ] Keep important pages current; show meaningful update dates only when content has actually been reviewed or changed.
+- [ ] Make key facts available in accessible HTML; use PDFs, images and video as supporting formats rather than the only place where essential facts appear.
+- [ ] Test a repeatable set of relevant prompts across supported AI products at intervals. Record exact prompt, product, date, locale, whether Nexora was mentioned/cited and the cited source URL.
+- [ ] Distinguish a brand mention from a clickable citation and from a qualified referral; do not equate them.
+
+**Measure:** verified AI citations, brand mentions, cited URLs, referral sessions where analytics can identify them, and qualified enquiries attributable to those visits. Results vary by product, prompt, user and time; no placement is guaranteed.
+
+### Layer 4 — AIO: AI-oriented content and entity clarity
+
+**Goal:** Make Nexora's identity, services and supporting facts unambiguous and machine-readable across its public information.
+
+- [ ] Maintain one authoritative organization identity: exact brand name, canonical domain, verified contact channels and consistent descriptions.
+- [ ] Use clear semantic page structure and descriptive names for services, people, projects and locations where those facts are true.
+- [ ] Implement accurate JSON-LD and other structured data only where it matches visible page content; validate it and remove stale/conflicting markup.
+- [ ] Use stable canonical URLs and consistent internal references between organization, service, author and project pages.
+- [ ] Give images meaningful filenames and alt text when informative; provide captions/transcripts for video and accessible text equivalents for important visual information.
+- [ ] Ensure essential facts in PDFs and downloadable resources are also represented on relevant HTML pages.
+- [ ] Keep public profiles and business listings consistent, correcting duplicates or outdated information where possible.
+- [ ] Do not create fake entity pages, fabricated profiles, keyword-stuffed metadata or unsupported claims of knowledge-graph inclusion.
+
+**Measure:** structured-data validation, consistency audit results, crawlable HTML coverage, accurate profile information and observed entity disambiguation in search/AI responses. There is no public universal metric for “AI understanding”; report concrete checks rather than claiming an opaque score.
+
+### Layer 5 — SXO: Search Experience Optimization
+
+**Goal:** Turn relevant search and AI-assisted visits into a useful experience and qualified business outcomes.
+
+- [ ] Match the landing-page headline and opening content to the promise made in the search result or referring answer.
+- [ ] Make navigation, service comparisons, contact routes and next steps clear on mobile and desktop.
+- [ ] Explain who the service is for, what is included, how delivery works, what happens next and how to request an estimate.
+- [ ] Add real trust evidence such as approved case studies, named client testimonials with permission, team expertise, transparent policies and working contact details.
+- [ ] Improve page speed, readability, accessibility, form usability and error handling.
+- [ ] Keep calls to action specific and proportionate; avoid intrusive pop-ups, misleading urgency and unsupported guarantees.
+- [ ] Test important conversion paths end to end, including form submission, confirmation, CRM delivery and analytics events.
+- [ ] Review friction using privacy-respecting analytics and real user feedback; do not collect more personal data than needed.
+
+**Measure:** engaged landing-page sessions, CTA interactions, completed forms/calls, qualified leads by service, lead-to-opportunity rate and revenue where reliable CRM/analytics attribution exists. Define each event and validate it before reporting.
+
+### Unified operating scorecard
+
+| Layer | Primary evidence | Useful measures |
+|---|---|---|
+| SEO | Search Console, crawl and field data | Indexed priority URLs, impressions, clicks, organic landing pages, Core Web Vitals |
+| AEO | Dated search-feature observations | Featured snippets/AI Overview observations, query coverage, clicks |
+| GEO | Repeatable AI prompt log and cited URLs | Verified citations, mentions, AI referrals, qualified enquiries |
+| AIO | Schema validation and entity consistency audit | Valid markup, consistent identity/service facts, accessible HTML coverage |
+| SXO | Tested conversion paths and analytics/CRM | CTA rate, completed enquiries, qualified leads, opportunities, revenue |
+
+### Reporting and governance rules
+
+- [ ] Keep SEO metrics from Search Console separate from analytics/CRM conversion metrics; they measure different stages and use different attribution.
+- [ ] Maintain a dated prompt log for AI visibility. Use the same prompts, locale and products for trend comparisons, while noting that outputs are variable and not a stable ranking report.
+- [ ] Record screenshots or source URLs for manually observed AI answers; do not infer citation from a brand mention alone.
+- [ ] Report measured facts, manual observations and hypotheses in separate fields.
+- [ ] Never promise a featured snippet, AI Overview, ChatGPT citation, knowledge-graph entry or ranking position.
+- [ ] Prioritize work that improves user value, factual reliability, accessibility and qualified conversions across multiple layers rather than chasing speculative AI hacks.
+- [ ] Review this five-layer scorecard alongside the 12-point checklist and the seven-branch SEO operating map to prevent duplicate work.
+
+
 ## Nexora canonical service-page coverage
 
 Use the canonical service targets below as the starting point. Confirm each URL exists, returns the expected status and is the intended page before treating coverage as complete.
