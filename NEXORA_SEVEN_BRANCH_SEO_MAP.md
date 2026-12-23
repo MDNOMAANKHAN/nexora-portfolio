@@ -174,3 +174,22 @@ Decision question: Can an assistant retrieve accurate Nexora facts, understand s
 - Google Search Central: JavaScript SEO basics — https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
 - Google Search Central: helpful, reliable, people-first content — https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 - Shopify Q2 2026 AI/organic search context — https://www.shopify.com/enterprise/blog/ai-search-category-behavior
+
+
+## First-party baseline snapshot — 23 December 2026
+
+Source: Windsor.ai read of Nexora's Google Search Console URL-prefix property `https://nexoratechnologies.website/`, Search type = web, last 28 days.
+
+- Total: **9 clicks, 102 impressions, 8.82% CTR, average position 12.23**.
+- Visible query rows are still dominated by Nexora brand/name variants. `nexora technologies hyderabad` showed 21 impressions at average position 3.14; `nexora technologies` showed 9 impressions at average position 2.11.
+- A visible `thenexoraproject.xyz` query produced 8 impressions at average position 59.75 and is not a Nexora commercial service query.
+- The visible query table is not a complete representation of all impressions; Google may omit low-volume/anonymized queries. Do not sum the visible query rows as the site total.
+- No meaningful non-branded commercial service query is established by this small visible sample. This is the clearest current strategic gap: move from branded discovery toward qualified service-intent visibility.
+
+Interpretation and action:
+1. Keep the homepage as the brand/entity hub; do not force every service keyword onto it.
+2. Use the service-to-URL map above to improve and measure the relevant canonical service page for each commercial intent.
+3. Recheck query + page pairs after 28–90 days to identify pages earning impressions, cannibalization and new opportunities.
+4. Treat the baseline as a small-sample snapshot, not a forecast or proof that a particular change caused a result.
+
+The 3-month request was unavailable because the connected Windsor.ai trial only exposes the last 30 days of history. The figures above therefore use the available 28-day window.
