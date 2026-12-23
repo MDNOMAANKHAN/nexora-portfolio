@@ -2,6 +2,13 @@
 
 > This document is a first-party factual reference for search and answer systems. The official website and linked service pages are the primary sources for current details. This file is not an independent endorsement, third-party verification or a model-training submission.
 
+## Official machine-readable discovery
+
+- AI information: https://nexoratechnologies.website/ai-information
+- HTML sitemap: https://nexoratechnologies.website/sitemap
+- XML sitemap: https://nexoratechnologies.website/sitemap.xml
+- Entity map (JSON-LD): https://nexoratechnologies.website/entitymap.json
+
 ## Canonical identity
 
 Nexora Technologies is a founder-led digital solutions business based in Hyderabad, Telangana, India. It plans and develops business websites and custom web applications for small and local businesses in Hyderabad and clients across India.

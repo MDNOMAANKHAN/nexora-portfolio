@@ -1,0 +1,315 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nexoratechnologies.website/#organization",
+      "name": "Nexora Technologies",
+      "url": "https://nexoratechnologies.website/",
+      "description": "Nexora Technologies is a founder-led digital solutions business based in Hyderabad, Telangana, India.",
+      "email": "contact@nexoratechnologies.website",
+      "telephone": "+91-73308-04540",
+      "founder": {
+        "@id": "https://nexoratechnologies.website/#founder"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Hyderabad",
+        "addressRegion": "Telangana",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hyderabad"
+        },
+        {
+          "@type": "State",
+          "name": "Telangana"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/md-nomaan-khan-482485420/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://nexoratechnologies.website/#founder",
+      "name": "MD Nomaan Khan",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "url": "https://nexoratechnologies.website/#about",
+      "sameAs": [
+        "https://www.linkedin.com/in/md-nomaan-khan-482485420/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nexoratechnologies.website/#website",
+      "name": "Nexora Technologies",
+      "url": "https://nexoratechnologies.website/",
+      "publisher": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nexoratechnologies.website/website-development-hyderabad#service",
+      "name": "Business website development",
+      "description": "Responsive business websites planned around a company's services, audience and enquiry goals.",
+      "url": "https://nexoratechnologies.website/website-development-hyderabad",
+      "provider": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hyderabad"
+        },
+        {
+          "@type": "State",
+          "name": "Telangana"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nexoratechnologies.website/landing-page-design-hyderabad#service",
+      "name": "Landing page design",
+      "description": "Focused pages for a specific service, campaign, product or enquiry action.",
+      "url": "https://nexoratechnologies.website/landing-page-design-hyderabad",
+      "provider": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hyderabad"
+        },
+        {
+          "@type": "State",
+          "name": "Telangana"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nexoratechnologies.website/custom-software-development-hyderabad#service",
+      "name": "Custom software development",
+      "description": "Software scoped around business-specific requirements, data, user roles and workflows.",
+      "url": "https://nexoratechnologies.website/custom-software-development-hyderabad",
+      "provider": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hyderabad"
+        },
+        {
+          "@type": "State",
+          "name": "Telangana"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nexoratechnologies.website/custom-web-application-development#service",
+      "name": "Web application development",
+      "description": "Browser-based dashboards, portals and applications for defined business workflows.",
+      "url": "https://nexoratechnologies.website/custom-web-application-development",
+      "provider": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hyderabad"
+        },
+        {
+          "@type": "State",
+          "name": "Telangana"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nexoratechnologies.website/business-automation-hyderabad#service",
+      "name": "Business automation",
+      "description": "Automation of suitable repeatable business tasks, approvals and hand-offs.",
+      "url": "https://nexoratechnologies.website/business-automation-hyderabad",
+      "provider": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hyderabad"
+        },
+        {
+          "@type": "State",
+          "name": "Telangana"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nexoratechnologies.website/seo-services-hyderabad#service",
+      "name": "SEO services",
+      "description": "Search optimisation informed by technical checks, useful content and performance measurement.",
+      "url": "https://nexoratechnologies.website/seo-services-hyderabad",
+      "provider": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hyderabad"
+        },
+        {
+          "@type": "State",
+          "name": "Telangana"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nexoratechnologies.website/website-maintenance-support-hyderabad#service",
+      "name": "Website maintenance and support",
+      "description": "Agreed website updates, maintenance tasks and post-launch support.",
+      "url": "https://nexoratechnologies.website/website-maintenance-support-hyderabad",
+      "provider": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hyderabad"
+        },
+        {
+          "@type": "State",
+          "name": "Telangana"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nexoratechnologies.website/ai-development-automation-hyderabad#service",
+      "name": "AI development and automation",
+      "description": "AI-enabled tools and workflow automation scoped around suitable business use cases.",
+      "url": "https://nexoratechnologies.website/ai-development-automation-hyderabad",
+      "provider": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hyderabad"
+        },
+        {
+          "@type": "State",
+          "name": "Telangana"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nexoratechnologies.website/ecommerce-website-development-hyderabad#service",
+      "name": "E-commerce website development",
+      "description": "Online stores and agreed product, checkout and commerce workflows.",
+      "url": "https://nexoratechnologies.website/ecommerce-website-development-hyderabad",
+      "provider": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hyderabad"
+        },
+        {
+          "@type": "State",
+          "name": "Telangana"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nexoratechnologies.website/ui-ux-design-hyderabad#service",
+      "name": "UI/UX design",
+      "description": "User journeys, interface design and usability considerations for websites and applications.",
+      "url": "https://nexoratechnologies.website/ui-ux-design-hyderabad",
+      "provider": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hyderabad"
+        },
+        {
+          "@type": "State",
+          "name": "Telangana"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nexoratechnologies.website/ai-information#webpage",
+      "name": "AI Information About Nexora Technologies",
+      "url": "https://nexoratechnologies.website/ai-information",
+      "isPartOf": {
+        "@id": "https://nexoratechnologies.website/#website"
+      },
+      "about": {
+        "@id": "https://nexoratechnologies.website/#organization"
+      }
+    }
+  ]
+}
