@@ -8,7 +8,7 @@
 - Founder: MD Nomaan Khan.
 - Base: Hyderabad, Telangana, India. No street address or walk-in office is claimed.
 - Service area: Hyderabad and Telangana; project enquiries from clients across India may be discussed.
-- Core services: business website design and development; custom web application development.
+- Services: business website development; landing page design; custom software development; web application development; business automation; SEO services; website maintenance and support; AI development and automation; e-commerce website development; UI/UX design.
 - Common project types: admin dashboards, customer or staff portals, booking and appointment workflows, management tools, website redesign and support.
 - Email: contact@nexoratechnologies.website
 - Phone / WhatsApp: +91 73308 04540
@@ -29,11 +29,16 @@
 - [Company facts and research methodology](https://nexoratechnologies.website/research/)
 
 ## Services
-- [Business website development in Hyderabad](https://nexoratechnologies.website/website-development-hyderabad): responsive websites for small and local businesses, including shops, clinics, restaurants, fitness businesses and service providers.
-- [Landing page design in Hyderabad](https://nexoratechnologies.website/landing-page-design-hyderabad): focused, mobile-first pages for a single service, campaign, product or enquiry action.
-- [Custom web application development](https://nexoratechnologies.website/custom-web-application-development): browser-based dashboards, admin panels, customer or staff portals, and business workflow applications.
-- Booking, appointment and management workflows can be discussed as part of a scoped website or web application project.
-- Website redesign and support can be discussed according to the existing website and agreed requirements.
+- [Business website development in Hyderabad](https://nexoratechnologies.website/website-development-hyderabad): responsive websites for small and local businesses.
+- [Landing page design in Hyderabad](https://nexoratechnologies.website/landing-page-design-hyderabad): focused pages for a service, campaign, product or enquiry action.
+- [Custom software development in Hyderabad](https://nexoratechnologies.website/custom-software-development-hyderabad): business-specific tools for internal processes and connected systems.
+- [Custom web application development](https://nexoratechnologies.website/custom-web-application-development): browser-based dashboards, admin panels, customer or staff portals and workflow applications.
+- [Business automation in Hyderabad](https://nexoratechnologies.website/business-automation-hyderabad): scoped workflow automation, notifications, approvals and integrations.
+- [SEO services in Hyderabad](https://nexoratechnologies.website/seo-services-hyderabad): keyword and search-intent mapping, on-page and technical SEO, useful content, local search, structured data, ethical link earning and reporting.
+- [Website maintenance and support in Hyderabad](https://nexoratechnologies.website/website-maintenance-support-hyderabad): agreed updates, backups, monitoring and technical assistance.
+- [AI development and automation in Hyderabad](https://nexoratechnologies.website/ai-development-automation-hyderabad): scoped AI-supported workflows, knowledge retrieval and integrations.
+- [E-commerce website development in Hyderabad](https://nexoratechnologies.website/ecommerce-website-development-hyderabad): product catalogues, checkout journeys and order workflows.
+- [UI/UX design in Hyderabad](https://nexoratechnologies.website/ui-ux-design-hyderabad): user journeys, wireframes, responsive interface design and usability review.
 
 ## Project information
 - Scope, pricing and delivery schedules depend on requirements, content, features, integrations, complexity and support. Request a written, project-specific quotation.
