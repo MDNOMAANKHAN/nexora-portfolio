@@ -97,12 +97,14 @@ for (const [, file] of servicePages) {
   check(extended.includes(url), `llms-full.txt references ${path}`);
 }
 
-const sitemap = read('sitemap.xml') + read('services-sitemap.xml');
+const serviceSitemap = read('services-sitemap.xml');
+const sitemap = read('sitemap.xml') + serviceSitemap;
 const robots = read('robots.txt');
 check(robots.includes('Sitemap: https://nexoratechnologies.website/sitemap.xml'), 'robots.txt declares the primary sitemap');
 for (const [, file] of servicePages) {
   const url = `https://nexoratechnologies.website/${file.replace(/\.html$/, '')}`;
   check(sitemap.includes(`<loc>${url}</loc>`), `XML sitemap includes ${file}`);
+  check(serviceSitemap.includes(`<loc>${url}</loc>`), `services sitemap includes ${file}`);
 }
 
 if (failures.length) {
