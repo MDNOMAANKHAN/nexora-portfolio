@@ -1,0 +1,5 @@
+Contact: mailto:contact@nexoratechnologies.website
+Expires: 2027-12-23T00:00:00.000Z
+Preferred-Languages: en, hi, te
+Canonical: https://nexoratechnologies.website/.well-known/security.txt
+Policy: https://github.com/MDNOMAANKHAN/nexora-portfolio/blob/main/SECURITY.md

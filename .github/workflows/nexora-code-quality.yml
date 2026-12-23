@@ -55,6 +55,7 @@ jobs:
           node tests/redesign-source-smoke.mjs
           node tests/ai-hardening-smoke.mjs
           node tests/site-quality-smoke.mjs
+          node tests/whatsapp-lead-security-smoke.mjs
 
   sonar:
     name: SonarQube static analysis and quality gate

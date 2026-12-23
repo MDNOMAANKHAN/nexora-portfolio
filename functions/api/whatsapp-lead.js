@@ -1,3 +1,5 @@
+import { enforceRateLimit, getDB } from "../_lib/nexora-ai.js";
+
 const PAGES_PROJECT_HOST = "nexora-technologies-3ht.pages.dev";
 
 const getAllowedOrigin = (request, env) => {
@@ -52,6 +54,21 @@ export async function onRequestPost({ request, env }) {
   if (!origin) return json({ error: "Origin not allowed." }, 403);
 
   const cors = { "Access-Control-Allow-Origin": origin, "Vary": "Origin" };
+  const db = getDB(env);
+  if (!db) return json({ error: "Request protection is not configured." }, 503, cors);
+
+  // Eight requests per IP per ten minutes; fail closed if D1 protection is unavailable.
+  try {
+    const rate = await enforceRateLimit(db, request, "/api/whatsapp-lead");
+    if (!rate.allowed) {
+      return json({ error: "Too many enquiries. Please wait and try again." }, 429, {
+        ...cors,
+        "retry-after": String(rate.retryAfter)
+      });
+    }
+  } catch {
+    return json({ error: "Request protection is temporarily unavailable. Please try again shortly." }, 503, cors);
+  }
   if (!env.WHATSAPP_ACCESS_TOKEN || !env.WHATSAPP_PHONE_NUMBER_ID || !env.WHATSAPP_RECIPIENT) {
     return json({ error: "WhatsApp notification is not configured yet." }, 503, cors);
   }
@@ -59,13 +76,14 @@ export async function onRequestPost({ request, env }) {
   let input;
   try {
     const raw = await request.text();
-    if (raw.length > 12000) return json({ error: "Enquiry is too large." }, 413, cors);
+    if (new TextEncoder().encode(raw).byteLength > 12000) return json({ error: "Enquiry is too large." }, 413, cors);
     input = JSON.parse(raw);
+    if (!input || typeof input !== "object" || Array.isArray(input)) return json({ error: "Invalid request body." }, 400, cors);
   } catch {
     return json({ error: "Invalid request body." }, 400, cors);
   }
 
-  const clean = (value, max = 500) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
+  const clean = (value, max = 500) => typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) : "";
   const fields = {
     name: clean(input.name, 100),
     phone: clean(input.phone, 40),
@@ -78,6 +96,8 @@ export async function onRequestPost({ request, env }) {
   if (!fields.name || !fields.phone || !fields.business || !fields.projectType || !fields.timeframe) {
     return json({ error: "Please complete the required enquiry fields." }, 400, cors);
   }
+  const phoneDigits = fields.phone.replace(/\D/g, "");
+  if (phoneDigits.length < 8 || phoneDigits.length > 15) return json({ error: "Please enter a valid phone number." }, 400, cors);
 
   const version = env.WHATSAPP_API_VERSION || "v27.0";
   const templateName = env.WHATSAPP_TEMPLATE_NAME || "nexora_new_lead";

@@ -15,6 +15,10 @@ on:
       - 'nexora-redesign.css'
       - 'nexora-motion.js'
       - 'vercel.json'
+      - '_headers'
+      - '.well-known/**'
+      - 'functions/**'
+      - 'cloudflare/**'
       - '.github/workflows/nexora-browser-security.yml'
       - 'tests/**'
   push:
