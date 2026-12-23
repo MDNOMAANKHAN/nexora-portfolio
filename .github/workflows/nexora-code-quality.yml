@@ -50,6 +50,9 @@ jobs:
       - name: Check patch whitespace
         run: git diff --check
 
+      - name: Run Nexora search visibility regression checks
+        run: node tests/nexora-search-visibility-smoke.mjs
+
       - name: Run existing Nexora source smoke tests
         run: |
           node tests/redesign-source-smoke.mjs
