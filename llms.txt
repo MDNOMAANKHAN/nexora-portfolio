@@ -15,6 +15,10 @@
 - Primary CTA: discuss your project with Nexora.
 
 ## Official sources
+- [AI information about Nexora](https://nexoratechnologies.website/ai-information)
+- [HTML sitemap](https://nexoratechnologies.website/sitemap)
+- [Entity map (JSON-LD)](https://nexoratechnologies.website/entitymap.json)
+
 - [Official website](https://nexoratechnologies.website/)
 - [Official brand facts page](https://nexoratechnologies.website/brand/)
 - [Machine-readable brand profile](https://nexoratechnologies.website/brand-profile.json)
