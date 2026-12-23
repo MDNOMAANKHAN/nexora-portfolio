@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.0.0",
+  "updated": "2026-12-23",
+  "canonicalWebsite": "https://nexoratechnologies.website/",
+  "entities": [
+    {
+      "id": "https://nexoratechnologies.website/#organization",
+      "type": "Organization",
+      "name": "Nexora Technologies",
+      "url": "https://nexoratechnologies.website/",
+      "description": "Founder-led digital solutions business based in Hyderabad, Telangana, India.",
+      "founder": "https://nexoratechnologies.website/#founder",
+      "email": "contact@nexoratechnologies.website",
+      "telephone": "+91-73308-04540",
+      "address": {
+        "locality": "Hyderabad",
+        "region": "Telangana",
+        "country": "IN"
+      },
+      "areaServed": [
+        "Hyderabad",
+        "Telangana",
+        "India"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/md-nomaan-khan-482485420/"
+      ]
+    },
+    {
+      "id": "https://nexoratechnologies.website/#founder",
+      "type": "Person",
+      "name": "MD Nomaan Khan",
+      "jobTitle": "Founder",
+      "worksFor": "https://nexoratechnologies.website/#organization",
+      "url": "https://nexoratechnologies.website/#about"
+    },
+    {
+      "id": "https://nexoratechnologies.website/website-development-hyderabad",
+      "type": "Service",
+      "name": "website development hyderabad",
+      "url": "https://nexoratechnologies.website/website-development-hyderabad",
+      "provider": "https://nexoratechnologies.website/#organization",
+      "areaServed": [
+        "Hyderabad",
+        "Telangana",
+        "India"
+      ]
+    },
+    {
+      "id": "https://nexoratechnologies.website/landing-page-design-hyderabad",
+      "type": "Service",
+      "name": "landing page design hyderabad",
+      "url": "https://nexoratechnologies.website/landing-page-design-hyderabad",
+      "provider": "https://nexoratechnologies.website/#organization",
+      "areaServed": [
+        "Hyderabad",
+        "Telangana",
+        "India"
+      ]
+    },
+    {
+      "id": "https://nexoratechnologies.website/custom-software-development-hyderabad",
+      "type": "Service",
+      "name": "custom software development hyderabad",
+      "url": "https://nexoratechnologies.website/custom-software-development-hyderabad",
+      "provider": "https://nexoratechnologies.website/#organization",
+      "areaServed": [
+        "Hyderabad",
+        "Telangana",
+        "India"
+      ]
+    },
+    {
+      "id": "https://nexoratechnologies.website/custom-web-application-development",
+      "type": "Service",
+      "name": "custom web application development",
+      "url": "https://nexoratechnologies.website/custom-web-application-development",
+      "provider": "https://nexoratechnologies.website/#organization",
+      "areaServed": [
+        "Hyderabad",
+        "Telangana",
+        "India"
+      ]
+    },
+    {
+      "id": "https://nexoratechnologies.website/business-automation-hyderabad",
+      "type": "Service",
+      "name": "business automation hyderabad",
+      "url": "https://nexoratechnologies.website/business-automation-hyderabad",
+      "provider": "https://nexoratechnologies.website/#organization",
+      "areaServed": [
+        "Hyderabad",
+        "Telangana",
+        "India"
+      ]
+    },
+    {
+      "id": "https://nexoratechnologies.website/seo-services-hyderabad",
+      "type": "Service",
+      "name": "seo services hyderabad",
+      "url": "https://nexoratechnologies.website/seo-services-hyderabad",
+      "provider": "https://nexoratechnologies.website/#organization",
+      "areaServed": [
+        "Hyderabad",
+        "Telangana",
+        "India"
+      ]
+    },
+    {
+      "id": "https://nexoratechnologies.website/website-maintenance-support-hyderabad",
+      "type": "Service",
+      "name": "website maintenance support hyderabad",
+      "url": "https://nexoratechnologies.website/website-maintenance-support-hyderabad",
+      "provider": "https://nexoratechnologies.website/#organization",
+      "areaServed": [
+        "Hyderabad",
+        "Telangana",
+        "India"
+      ]
+    },
+    {
+      "id": "https://nexoratechnologies.website/ai-development-automation-hyderabad",
+      "type": "Service",
+      "name": "ai development automation hyderabad",
+      "url": "https://nexoratechnologies.website/ai-development-automation-hyderabad",
+      "provider": "https://nexoratechnologies.website/#organization",
+      "areaServed": [
+        "Hyderabad",
+        "Telangana",
+        "India"
+      ]
+    },
+    {
+      "id": "https://nexoratechnologies.website/ecommerce-website-development-hyderabad",
+      "type": "Service",
+      "name": "ecommerce website development hyderabad",
+      "url": "https://nexoratechnologies.website/ecommerce-website-development-hyderabad",
+      "provider": "https://nexoratechnologies.website/#organization",
+      "areaServed": [
+        "Hyderabad",
+        "Telangana",
+        "India"
+      ]
+    },
+    {
+      "id": "https://nexoratechnologies.website/ui-ux-design-hyderabad",
+      "type": "Service",
+      "name": "ui ux design hyderabad",
+      "url": "https://nexoratechnologies.website/ui-ux-design-hyderabad",
+      "provider": "https://nexoratechnologies.website/#organization",
+      "areaServed": [
+        "Hyderabad",
+        "Telangana",
+        "India"
+      ]
+    },
+    {
+      "id": "https://nexoratechnologies.website/#website",
+      "type": "WebSite",
+      "name": "Nexora Technologies",
+      "url": "https://nexoratechnologies.website/",
+      "publisher": "https://nexoratechnologies.website/#organization"
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "https://nexoratechnologies.website/#organization",
+      "predicate": "founder",
+      "object": "https://nexoratechnologies.website/#founder"
+    },
+    {
+      "subject": "https://nexoratechnologies.website/#organization",
+      "predicate": "offers",
+      "object": "https://nexoratechnologies.website/website-development-hyderabad"
+    },
+    {
+      "subject": "https://nexoratechnologies.website/#organization",
+      "predicate": "offers",
+      "object": "https://nexoratechnologies.website/landing-page-design-hyderabad"
+    },
+    {
+      "subject": "https://nexoratechnologies.website/#organization",
+      "predicate": "offers",
+      "object": "https://nexoratechnologies.website/custom-software-development-hyderabad"
+    },
+    {
+      "subject": "https://nexoratechnologies.website/#organization",
+      "predicate": "offers",
+      "object": "https://nexoratechnologies.website/custom-web-application-development"
+    },
+    {
+      "subject": "https://nexoratechnologies.website/#organization",
+      "predicate": "offers",
+      "object": "https://nexoratechnologies.website/business-automation-hyderabad"
+    },
+    {
+      "subject": "https://nexoratechnologies.website/#organization",
+      "predicate": "offers",
+      "object": "https://nexoratechnologies.website/seo-services-hyderabad"
+    },
+    {
+      "subject": "https://nexoratechnologies.website/#organization",
+      "predicate": "offers",
+      "object": "https://nexoratechnologies.website/website-maintenance-support-hyderabad"
+    },
+    {
+      "subject": "https://nexoratechnologies.website/#organization",
+      "predicate": "offers",
+      "object": "https://nexoratechnologies.website/ai-development-automation-hyderabad"
+    },
+    {
+      "subject": "https://nexoratechnologies.website/#organization",
+      "predicate": "offers",
+      "object": "https://nexoratechnologies.website/ecommerce-website-development-hyderabad"
+    },
+    {
+      "subject": "https://nexoratechnologies.website/#organization",
+      "predicate": "offers",
+      "object": "https://nexoratechnologies.website/ui-ux-design-hyderabad"
+    }
+  ],
+  "accuracyRules": [
+    "Use official pages as primary sources.",
+    "Do not infer a street address or walk-in office.",
+    "Do not invent clients, testimonials, results, awards, certifications, rankings or guarantees.",
+    "Project scope, price, delivery and support are proposal-specific."
+  ]
+}
