@@ -52,6 +52,25 @@ The query-and-page report returned 8 visible rows: 42 impressions and 3 clicks. 
 
 **Commercial-demand conclusion:** no visible non-branded commercial service query was returned in this snapshot. The keyword clusters above remain intent-led hypotheses until a dated query source shows real demand. Do not invent volume, CPC, difficulty or market share. Keep the existing one-intent-to-one-canonical-URL map; do not create duplicate service pages to manufacture keyword coverage.
 
+### Existing saved commercial keyword metrics
+
+OpenSEO's saved keyword list contains these stored estimates for the project's India/English market. The list response does not expose the original retrieval date, so treat these as previously saved estimates—not a fresh December 2026 measurement. CPC is shown in USD. Similar terms may overlap; do not add their volumes together.
+
+| Commercial query | Saved monthly volume | Keyword difficulty | Saved CPC | One target URL |
+|---|---:|---:|---:|---|
+| web design hyderabad | 1,900 | 15 | $2.00 | `/website-development-hyderabad` |
+| website development hyderabad | 1,000 | 22 | $1.90 | `/website-development-hyderabad` |
+| website development company in hyderabad | 880 | 31 | $2.02 | `/website-development-hyderabad` |
+| web design services in hyderabad | 260 | 0* | $0.25 | `/website-development-hyderabad` |
+| custom web application development company | 210 | 22 | $1.28 | `/custom-web-application-development` |
+| custom web application development | 210 | 9 | Not available | `/custom-web-application-development` |
+
+*The stored difficulty value of 0 may mean an unavailable or uncalculated estimate; do not interpret it as proof that the query is effortless.
+
+**Intent-to-URL decision:** keep the four website-design/development phrases consolidated on the existing business website page, and keep both custom-application phrases on the existing custom web application page. Do not create near-duplicate landing pages for these close variants.
+
+No saved volume evidence was returned for the other eight service intents. Research those separately before assigning demand scores or changing page priorities. Fresh keyword research through OpenSEO costs credits per seed; no paid refresh was run as part of this PR.
+
 ### Landing-page visibility in the same period
 
 The visible page report returned:
