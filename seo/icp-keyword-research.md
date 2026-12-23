@@ -82,7 +82,7 @@ The separate Search Console generative-AI report returned 16 impressions and 7 c
 | UI/UX design | Unknown to Google; never crawled |
 | Services hub | Unknown to Google; never crawled |
 
-Both submitted XML sitemaps (`/sitemap.xml` and `/services-sitemap.xml`) were still pending, with zero reported errors and warnings and no last-downloaded timestamp. Pending does not prove the XML is invalid. Recheck public fetch/response and Search Console after the website release. URL Inspection is read-only here; it does not request indexing. A user with Search Console access must use URL Inspection and submit a request for indexing where appropriate.
+Both submitted XML sitemaps (`/sitemap.xml` and `/services-sitemap.xml`) were still pending, with zero reported errors and warnings and no last-downloaded timestamp. A live public fetch on 23 December succeeded: the primary sitemap resolved to a 24-URL list, the services sitemap to an 8-URL list, and `robots.txt` declared both sitemap URLs. The fetch tool did not expose the raw HTTP content-type header, so Google's pending status still needs follow-up; there is no evidence from this check that either URL is publicly inaccessible. URL Inspection is read-only here; it does not request indexing. A user with Search Console access must use URL Inspection and submit a request for indexing where appropriate.
 
 ### Next evidence-led actions
 
