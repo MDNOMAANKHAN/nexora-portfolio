@@ -33,6 +33,8 @@ for (const [name] of servicePages) {
     `homepage Organization knowsAbout includes ${name}`);
 }
 
+check(homepage.includes('href="/services"'), 'homepage links to the full services catalogue');
+
 const services = read('services.html');
 const servicesJsonLd = services.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 check(Boolean(servicesJsonLd), 'services collection JSON-LD block is present');
