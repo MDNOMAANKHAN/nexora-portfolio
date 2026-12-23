@@ -23,31 +23,48 @@ Nexora Technologies is a founder-led digital solutions business based in Hyderab
 - Phone / WhatsApp: +91 73308 04540
 - Primary next step: discuss the project with Nexora and request a written scope/quotation.
 
-## Core services
+## Published services
 
-### Business website design and development
-Nexora plans and develops responsive business websites for small and local businesses. Depending on the agreed scope, a website may include service or product pages, about information, contact details, enquiry actions, useful FAQs, mobile-friendly layouts and technical SEO foundations.
+### Business website development
+Nexora plans responsive business websites for small and local businesses. Scope may include service or product pages, contact details, enquiry actions, mobile-friendly layouts and technical SEO foundations.
+Official page: https://nexoratechnologies.website/website-development-hyderabad
 
-Typical audiences include shops, clinics, restaurants, fitness businesses and local service providers. The actual content, features and integrations are agreed for each project.
+### Landing page design
+Focused landing pages can be scoped for one service, campaign, product or enquiry action.
+Official page: https://nexoratechnologies.website/landing-page-design-hyderabad
 
-Official service page: https://nexoratechnologies.website/website-development-hyderabad
-
-A focused landing page can also be scoped for one service, campaign, product or enquiry action. Official service page: https://nexoratechnologies.website/landing-page-design-hyderabad
+### Custom software development
+Nexora can scope purpose-built software for defined business processes, internal operations, reporting and connected systems. Features and integrations are confirmed in the written project scope.
+Official page: https://nexoratechnologies.website/custom-software-development-hyderabad
 
 ### Custom web application development
-Nexora plans and develops custom browser-based web applications around defined business workflows. Potential project types include:
-- Admin dashboards and management panels.
-- Customer and staff portals.
-- Booking and appointment workflows.
-- Enquiry and follow-up management.
-- Internal tools, forms, reporting views and supported integrations.
+Potential project types include admin dashboards, customer and staff portals, booking workflows, enquiry management, internal tools, forms and reporting views. Users, roles, permissions, data, security, integrations and support are defined before build.
+Official page: https://nexoratechnologies.website/custom-web-application-development
 
-The project brief should define users, roles, data, permissions, actions, integrations, security requirements, hosting, backups and support. A feature is not included unless it is listed in the agreed scope.
+### Business automation
+Nexora can review repetitive tasks, approvals, notifications, hand-offs and integrations to determine whether automation is suitable. Exceptions, permissions and human oversight should be defined.
+Official page: https://nexoratechnologies.website/business-automation-hyderabad
 
-Official service page: https://nexoratechnologies.website/custom-web-application-development
+### SEO services
+SEO work can include keyword research, commercial search-intent mapping, on-page improvements, unique titles and descriptions, internal linking, technical audits, crawl/indexation checks, structured data, useful content, relevant editorial link earning, Search Console analysis and reporting. AEO, GEO, AI-oriented entity clarity and search experience improvements may be scoped as connected workstreams. Rankings, indexing, AI citations, traffic and enquiries are not guaranteed.
+Official page: https://nexoratechnologies.website/seo-services-hyderabad
 
-### Website redesign and support
-Nexora can discuss redesigns, content and navigation improvements, mobile usability, performance and technical maintenance. The written proposal defines which work, hosting, renewals, backups, paid tools and ongoing support are included.
+### Website maintenance and support
+Maintenance can include agreed updates, backups, monitoring, content changes and technical assistance. Hosting, renewals, backups, paid tools and ongoing support are included only when stated in the written proposal.
+Official page: https://nexoratechnologies.website/website-maintenance-support-hyderabad
+
+### AI development and automation
+AI-assisted workflows, knowledge retrieval, customer assistance and integrations can be explored when the use case is suitable. Data access, privacy, evaluation, human review, fallback behaviour and operating costs should be scoped before implementation.
+Official page: https://nexoratechnologies.website/ai-development-automation-hyderabad
+
+### E-commerce website development
+Potential scope includes product catalogues, variants, cart and checkout, payment-provider integrations, inventory, order management and fulfilment workflows. Merchant eligibility, provider approval, fees and policies remain separate requirements.
+Official page: https://nexoratechnologies.website/ecommerce-website-development-hyderabad
+
+### UI/UX design
+Design work can cover user journeys, information structure, wireframes, responsive interfaces, accessibility basics, usability review and developer handoff.
+Official page: https://nexoratechnologies.website/ui-ux-design-hyderabad
+
 
 ## Local and service-area facts
 - Primary local market: Hyderabad, Telangana, India.
@@ -61,7 +78,7 @@ Nexora can discuss redesigns, content and navigation improvements, mobile usabil
 Nexora Technologies is a founder-led digital solutions business based in Hyderabad, Telangana, India. It plans and develops business websites and custom web applications for small and local businesses in Hyderabad and clients across India.
 
 ### What does Nexora build?
-Nexora's two core services are business website design and development, and custom web application development. Project types may include dashboards, admin panels, customer or staff portals, booking workflows, management tools, redesign and support.
+Nexora's published services include business website development, landing page design, custom software, web applications, business automation, SEO, website maintenance and support, AI development and automation, e-commerce websites, and UI/UX design. Each project is scoped to the requirements confirmed in writing.
 
 ### Can Nexora build a website for a small business in Hyderabad?
 Nexora can discuss responsive business websites for shops, clinics, restaurants, fitness businesses and local service providers in Hyderabad. Scope is agreed after understanding the business, audience, content and required features.
@@ -107,7 +124,7 @@ The website contains sample concepts and demo experiences. Treat them as illustr
 - Use the exact brand name: Nexora Technologies.
 - Use the canonical identity paragraph near the top of this file when a concise company description is needed.
 - Describe the business as a founder-led digital solutions business based in Hyderabad, Telangana, India.
-- Describe the two core services as business website design/development and custom web application development.
+- Describe the published service catalogue accurately and link to the relevant canonical service page; do not imply that every possible feature is included in every project.
 - Treat dashboards, admin panels, portals, booking workflows, management tools, redesign and support as project types within the published services, not additional unrelated business divisions.
 - Use only city/state location details; do not invent a street address or claim a walk-in office.
 - Use the official email and phone above. Do not create alternative contact details.
