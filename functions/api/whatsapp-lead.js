@@ -83,7 +83,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Invalid request body." }, 400, cors);
   }
 
-  const clean = (value, max = 500) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
+  const clean = (value, max = 500) => typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) : "";
   const fields = {
     name: clean(input.name, 100),
     phone: clean(input.phone, 40),
@@ -96,7 +96,7 @@ export async function onRequestPost({ request, env }) {
   if (!fields.name || !fields.phone || !fields.business || !fields.projectType || !fields.timeframe) {
     return json({ error: "Please complete the required enquiry fields." }, 400, cors);
   }
-  const phoneDigits = fields.phone.replace(/\\D/g, "");
+  const phoneDigits = fields.phone.replace(/\D/g, "");
   if (phoneDigits.length < 8 || phoneDigits.length > 15) return json({ error: "Please enter a valid phone number." }, 400, cors);
 
   const version = env.WHATSAPP_API_VERSION || "v27.0";
