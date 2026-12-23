@@ -135,7 +135,7 @@ Decision question: What changed, what moved, and did qualified business outcomes
 
 Before each release, record date, URLs changed, intended outcome and expected metric movement. Review at 28-day and 90-day intervals, accounting for seasonality, algorithm changes, tracking changes and competitor activity. Do not attribute causality to one change without evidence.
 
-Do not invent a monthly success metric or claim GA4/GSC data is connected until the integration and data are verified.
+Search Console read access is verified through Windsor.ai for the URL-prefix property used in the snapshot above. The OpenSEO project currently reports Google Analytics as disconnected; conversion attribution and GA4 event quality therefore remain unverified. Do not invent a monthly success metric or claim GA4 conversion data is available.
 
 ## 7. AI search and assistant discoverability
 
@@ -152,7 +152,7 @@ Decision question: Can an assistant retrieve accurate Nexora facts, understand s
 
 ## Priority execution order
 
-1. **Measurement and crawl baseline:** confirm GSC/GA4 access, inspect sitemap fetch issue, crawl priority service URLs and capture baseline.
+1. **Measurement and crawl baseline:** use the verified Windsor.ai Search Console property for query/page monitoring; connect or otherwise verify GA4 before conversion attribution; inspect sitemap processing and crawl priority service URLs.
 2. **Intent-to-URL validation:** reconcile GSC query data with the table above; resolve cannibalization and missing high-intent answers without creating duplicates.
 3. **Service-page quality:** improve the pages with the strongest commercial opportunity and weakest answer/CTA clarity.
 4. **Technical reliability:** fix confirmed fetch, canonical, indexability, rendering, performance or mobile defects.
