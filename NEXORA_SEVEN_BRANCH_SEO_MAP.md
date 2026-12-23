@@ -193,3 +193,12 @@ Interpretation and action:
 4. Treat the baseline as a small-sample snapshot, not a forecast or proof that a particular change caused a result.
 
 The 3-month request was unavailable because the connected Windsor.ai trial only exposes the last 30 days of history. The figures above therefore use the available 28-day window.
+
+
+### Sitemap status snapshot — 23 December 2026
+
+A fresh Search Console sitemap-list read for the same URL-prefix property returned:
+- `/sitemap.xml`: submitted 22 December 2026, pending, no last-downloaded timestamp, 0 reported errors and 0 warnings.
+- `/services-sitemap.xml`: submitted 22 December 2026, pending, no last-downloaded timestamp, 0 reported errors and 0 warnings.
+
+This is not proof that the sitemap XML is invalid or that Google has rejected it. It means Search Console had not yet reported a download at the time checked. Verify the public HTTP response/content type and recheck the Search Console processing state before changing sitemap implementation or resubmitting repeatedly.
