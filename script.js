@@ -1,22 +1,43 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 const siteHeader = document.querySelector('.site-header');
+
 if (menuToggle && nav) {
   const setMenuOpen = (open) => {
     nav.classList.toggle('open', open);
     menuToggle.classList.toggle('is-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    document.body.classList.toggle('menu-open', open);
   };
+
+  // The button is a real toggle: tap once to open, tap again to close.
   menuToggle.addEventListener('click', () => {
     setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+
+  // Selecting a navigation destination closes the mobile menu.
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  // Close when the visitor taps outside the header/menu.
+  document.addEventListener('pointerdown', (event) => {
+    if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
+    if (!siteHeader?.contains(event.target)) setMenuOpen(false);
+  });
+
+  // Escape closes the menu and returns keyboard focus to the toggle.
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
       setMenuOpen(false);
       menuToggle.focus();
     }
+  });
+
+  // Reset the mobile menu when switching back to the desktop layout.
+  window.addEventListener('resize', () => {
+    if (window.matchMedia('(min-width: 681px)').matches) setMenuOpen(false);
   });
 }
 
