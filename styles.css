@@ -191,8 +191,11 @@ body:after{width:260px;height:260px;right:-140px;top:68%;background:#00bfe8;opac
   border-radius:13px;
   width:44px;
   height:44px;
-  display:grid;
-  place-items:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
   background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 16px rgba(0,0,0,.10);
   transition:transform .22s ease,background .22s ease,box-shadow .22s ease;
